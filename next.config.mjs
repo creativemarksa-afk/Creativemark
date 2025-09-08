@@ -1,4 +1,13 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
+const nextConfig = {
+  i18n: {
+    locales: ['en', 'ar'],    // supported languages
+    defaultLocale: 'en',      // default language
+  },
+  images: {
+    domains: ['images.unsplash.com'],
+  },
+  reactStrictMode: true,      // optional, good for dev
+};
 
 export default nextConfig;

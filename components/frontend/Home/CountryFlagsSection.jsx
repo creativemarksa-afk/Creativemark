@@ -1,0 +1,216 @@
+"use client";
+
+import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+
+const flagsData = [
+  {
+    id: 'saudi-arabia',
+    name: 'Saudi Arabia',
+    flagImage: 'https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/sa.svg',
+  },
+  {
+    id: 'united-arab-emirates',
+    name: 'United Arab Emirates',
+    flagImage: 'https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/ae.svg',
+  },
+  {
+    id: 'kuwait',
+    name: 'Kuwait',
+    flagImage: 'https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/kw.svg',
+  },
+  {
+    id: 'qatar',
+    name: 'Qatar',
+    flagImage: 'https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/qa.svg',
+  },
+  {
+    id: 'bahrain',
+    name: 'Bahrain',
+    flagImage: 'https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/bh.svg',
+  },
+  {
+    id: 'oman',
+    name: 'Oman',
+    flagImage: 'https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/om.svg',
+  },
+];
+
+const CountryFlagsSection = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const totalCards = flagsData.length;
+  const carouselRef = useRef(null);
+  const intervalRef = useRef(null);
+
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragStartX, setDragStartX] = useState(0);
+  const [dragDelta, setDragDelta] = useState(0);
+
+  const startAutoSlide = () => {
+    intervalRef.current = setInterval(() => {
+      setActiveIndex((prevIndex) => prevIndex + 1);
+    }, 3000);
+  };
+
+  const stopAutoSlide = () => {
+    clearInterval(intervalRef.current);
+  };
+
+  useEffect(() => {
+    startAutoSlide();
+    return () => stopAutoSlide();
+  }, []);
+
+  useEffect(() => {
+    if (activeIndex >= totalCards) {
+      setTimeout(() => {
+        if (carouselRef.current) {
+          carouselRef.current.style.transition = 'none';
+          setActiveIndex(0);
+        }
+      }, 700);
+    }
+  }, [activeIndex, totalCards]);
+
+  const getTransformValue = () => {
+    if (!carouselRef.current) return 'translateX(0)';
+    const cardElement = carouselRef.current.querySelector('.flag-card');
+    if (!cardElement) return 'translateX(0)';
+
+    const cardWidth = cardElement.offsetWidth;
+    const gap = 32;
+
+    const baseTransform = -activeIndex * (cardWidth + gap);
+    const liveTransform = baseTransform + dragDelta;
+    return `translateX(${liveTransform}px)`;
+  };
+
+  const handleDragStart = (e) => {
+    stopAutoSlide();
+    setIsDragging(true);
+    setDragStartX(e.touches ? e.touches[0].clientX : e.clientX);
+    if (carouselRef.current) {
+        carouselRef.current.style.transition = 'none';
+    }
+  };
+
+  const handleDragMove = (e) => {
+    if (!isDragging) return;
+    const currentX = e.touches ? e.touches[0].clientX : e.clientX;
+    const delta = currentX - dragStartX;
+    setDragDelta(delta);
+  };
+
+  const handleDragEnd = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    
+    const swipeThreshold = 50;
+    if (dragDelta < -swipeThreshold) {
+      setActiveIndex((prevIndex) => prevIndex + 1);
+    } else if (dragDelta > swipeThreshold) {
+      setActiveIndex((prevIndex) => (prevIndex === 0 ? totalCards - 1 : prevIndex - 1));
+    }
+    
+    setDragDelta(0);
+    startAutoSlide();
+    
+    if (carouselRef.current) {
+      carouselRef.current.style.transition = 'transform 700ms ease-in-out';
+    }
+  };
+
+  const handleTransitionEnd = () => {
+    if (activeIndex >= totalCards) {
+      if (carouselRef.current) {
+        carouselRef.current.style.transition = 'transform 700ms ease-in-out';
+      }
+    }
+  };
+
+  const handleNext = () => {
+    stopAutoSlide();
+    setActiveIndex((prevIndex) => prevIndex + 1);
+    startAutoSlide();
+  };
+
+  const handlePrev = () => {
+    stopAutoSlide();
+    setActiveIndex((prevIndex) => (prevIndex === 0 ? totalCards - 1 : prevIndex - 1));
+    startAutoSlide();
+  };
+
+  return (
+    <section className="relative w-full py-20 px-6 bg-[#1a1a1a] min-h-[600px] flex flex-col justify-center items-center overflow-hidden">
+      {/* Background Dots/Grid */}
+      <div className="absolute inset-0 z-0 opacity-10" style={{
+        backgroundImage: `radial-gradient(#ffffff33 1px, transparent 1px), radial-gradient(#ffffff33 1px, transparent 1px)`,
+        backgroundSize: `40px 40px`,
+        backgroundPosition: `0 0, 20px 20px`
+      }} />
+
+      <div className="relative z-10 w-full max-w-7xl mx-auto text-white">
+        <h2 className="text-5xl md:text-6xl font-bold text-center mb-16" style={{ color: '#ffd17a' }}>
+          Countries
+        </h2>
+
+        {/* Carousel Container */}
+        <div className="relative w-full">
+            <div className="w-full overflow-hidden">
+                <div
+                    ref={carouselRef}
+                    className={`flex gap-8 ${isDragging ? '' : 'transition-transform duration-700 ease-in-out'}`}
+                    style={{ transform: getTransformValue() }}
+                    onTransitionEnd={handleTransitionEnd}
+                    onMouseDown={handleDragStart}
+                    onMouseMove={handleDragMove}
+                    onMouseUp={handleDragEnd}
+                    onMouseLeave={handleDragEnd}
+                    onTouchStart={handleDragStart}
+                    onTouchMove={handleDragMove}
+                    onTouchEnd={handleDragEnd}
+                >
+                    {[...flagsData, ...flagsData].map((flag, index) => (
+                        <div
+                            key={`${flag.id}-${index}`}
+                            className="relative flex-shrink-0 w-full md:w-[calc(25%-24px)] lg:w-[calc(16.66%-26.66px)] flex flex-col items-center
+                                       transition-transform duration-300 ease-in-out hover:scale-105 cursor-pointer overflow-hidden flag-card"
+                        >
+                            <div className="relative w-full h-32 overflow-hidden group">
+                                <Image
+                                    src={flag.flagImage}
+                                    alt={flag.name}
+                                    layout="fill"
+                                    objectFit="contain"
+                                />
+                                {/* Overlay with Text */}
+                                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                    <h3 className="text-xl font-semibold text-center text-white opacity-0 group-hover:opacity-100 transition-all duration-500 transform group-hover:scale-100 scale-90">
+                                        {flag.name}
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+        </div>
+
+        {/* Navigation Dots */}
+        <div className="flex justify-center items-center mt-12 space-x-2">
+            {flagsData.map((_, index) => (
+                <div
+                    key={index}
+                    className={`w-3 h-3 rounded-full cursor-pointer transition-all duration-300
+                               ${(activeIndex % totalCards) === index ? 'bg-[#ffd17a] w-5' : 'bg-gray-500'}`}
+                />
+            ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default CountryFlagsSection;
