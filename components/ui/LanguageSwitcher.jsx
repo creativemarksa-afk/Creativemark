@@ -5,16 +5,32 @@ import { useTranslation } from "react-i18next";
 export default function LanguageSwitcher() {
   const { i18n } = useTranslation();
 
-  const toggleLanguage = () => {
-    i18n.changeLanguage(i18n.language === "en" ? "ar" : "en");
-  };
+  const isArabic = i18n.language === "ar";
+  const buttonDir = isArabic ? "rtl" : "ltr";
 
   return (
-    <button
-      onClick={toggleLanguage}
-      className="px-3 py-1 border rounded-md bg-gray-100 hover:bg-gray-200"
-    >
-      {i18n.language === "en" ? "العربية" : "English"}
-    </button>
+    <div className="fixed top-5 right-5 z-50">
+      <button
+        onClick={() => i18n.changeLanguage(isArabic ? "en" : "ar")}
+        className="
+        hidden
+        md:inline-block
+          px-6 py-2 
+          bg-white/10 
+          backdrop-blur-sm 
+          text-[#ffd17a] 
+          text-sm font-bold 
+          mt-2
+          shadow-lg 
+          hover:bg-[#ffd17a] 
+          hover:text-white
+          transition-all 
+          duration-300
+        "
+        dir={buttonDir}
+      >
+        {isArabic ? "English" : "العربية"}
+      </button>
+    </div>
   );
 }

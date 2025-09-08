@@ -1,8 +1,10 @@
+"use client";
+
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import logo from '../../../public/images/CreativeMark.png';
-
+import LanguageSwitcher from '../../ui/LanguageSwitcher';
 
 const slides = [
   {
@@ -44,11 +46,11 @@ const slides = [
 ];
 
 const navigationItems = [
-  { name: 'Home', href: '#' },
-  { name: 'Services', href: '#services' },
-  { name: 'Portfolio', href: '#portfolio' },
-  { name: 'About', href: '#about' },
-  { name: 'Contact', href: '#contact' }
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services' },
+  { name: 'Portfolio', href: '/portfolio' },
+  { name: 'About', href: '/about' },
+  { name: 'Contact', href: '/contact' }
 ];
 
 const Hero = () => {
@@ -102,38 +104,37 @@ const Hero = () => {
       <nav className="absolute top-0 left-0 w-full z-40 py-4 bg-transparent backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-           {/* Logo */}
-        <div className="flex-shrink-0">
-          <Image
-            src={logo} // Replace with the actual path to your logo image
-            alt="Company Logo"
-            width={80} // Adjust width as needed
-            height={40} // Adjust height as needed
-          />
-        </div>
+            {/* Logo */}
+            <div className="flex-shrink-0">
+              <Image
+                src={logo} // Replace with the actual path to your logo image
+                alt="Company Logo"
+                width={80} // Adjust width as needed
+                height={40} // Adjust height as needed
+              />
+            </div>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:block">
-              <div className="flex items-center space-x-8">
-                {navigationItems.map((item) => (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    className="text-white hover:opacity-80 px-3 py-2 text-xl font-bold transition-opacity duration-200 uppercase tracking-wider"
-                  >
-                    {item.name}
-                  </a>
-                ))}
-              </div>
+            <div className="hidden md:flex items-center space-x-8">
+              {navigationItems.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="text-white hover:opacity-80 px-3 py-2 text-xl font-bold transition-opacity duration-200 uppercase tracking-wider"
+                >
+                  {item.name}
+                </a>
+              ))}
             </div>
 
             {/* Mobile menu button */}
-            <div className="md:hidden">
+            <div className="md:hidden flex items-center">
+              <LanguageSwitcher />
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="text-white hover:opacity-80 transition-opacity duration-200"
+                className="text-white hover:opacity-80 transition-opacity duration-200 ml-4"
               >
-                {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                {mobileMenuOpen ? <X size={20} /> : <Menu size={30} />}
               </button>
             </div>
           </div>
@@ -142,7 +143,7 @@ const Hero = () => {
 
       {/* Mobile Navigation Menu */}
       <div 
-        className={`fixed top-0 right-0 h-full w-80 z-50 transform transition-transform duration-300 ease-in-out md:hidden ${
+        className={`fixed top-0 right-0 h-full w-full z-50 transform transition-transform duration-300 ease-in-out md:hidden ${
           mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
         style={{ backgroundColor: '#242021' }}
@@ -155,7 +156,7 @@ const Hero = () => {
               onClick={() => setMobileMenuOpen(false)}
               className="text-white hover:opacity-80 transition-opacity duration-200"
             >
-              <X size={24} />
+              <X size={30} />
             </button>
           </div>
 
@@ -198,8 +199,6 @@ const Hero = () => {
           onClick={() => setMobileMenuOpen(false)}
         />
       )}
-
-     
     </>
   );
 };

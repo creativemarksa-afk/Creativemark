@@ -10,7 +10,7 @@ const projectsData = [
     englishTitle: 'User Experience Design',
     description: 'مشروع لتصميم واجهات وتجارب مستخدم مبتكرة لموقع تجارة إلكترونية.',
     englishDescription: 'An innovative e-commerce user interface and user experience design project.',
-    mainImage: 'https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    mainImage: 'https://plus.unsplash.com/premium_photo-1661281203773-833d30e370ee?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     gallery: [
       'https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDBwYWdlfHx8fGVufDB8fHx8fA%3D%3D',
       'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
@@ -23,7 +23,7 @@ const projectsData = [
     englishTitle: 'Digital Marketing Campaign',
     description: 'حملة إعلانية مبتكرة على وسائل التواصل الاجتماعي لزيادة الوعي بالعلامة التجارية.',
     englishDescription: 'A creative social media advertising campaign to boost brand awareness.',
-    mainImage: 'https://images.unsplash.com/photo-1563986768603-fd2bb0ff7194?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    mainImage: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     gallery: [
       'https://images.unsplash.com/photo-1563986768603-fd2bb0ff7194?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
       'https://images.unsplash.com/photo-1493264016723-3e3d23712313?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
@@ -36,7 +36,7 @@ const projectsData = [
     englishTitle: 'Professional Product Photography',
     description: 'سلسلة من الصور عالية الجودة لمنتجات شركة ناشئة في مجال الأزياء.',
     englishDescription: 'A series of high-quality product photos for a fashion startup company.',
-    mainImage: 'https://images.unsplash.com/photo-1510414842594-a6157d22c53d?q=80&w=1951&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    mainImage: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     gallery: [
       'https://images.unsplash.com/photo-1510414842594-a6157d22c53d?q=80&w=1951&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
       'https://images.unsplash.com/photo-1520052205864-92d242b3a76b?q=80&w=2069&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',

@@ -2,7 +2,6 @@
 "use client";
 
 import Navbar from "./Navbar";
-import LanguageSwitcher from "../../ui/LanguageSwitcher";
 
 export default function Header() {
   return (

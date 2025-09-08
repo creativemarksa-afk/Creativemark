@@ -2,8 +2,10 @@
 
 import React from 'react';
 import { Mail, Phone, MapPin } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const ContactSection = () => {
+  const { t } = useTranslation();
   return (
     <section className="relative w-full py-24 px-6 bg-[#1a1a1a] text-white overflow-hidden">
       {/* Geometric Background Pattern */}
@@ -30,11 +32,11 @@ const ContactSection = () => {
         <div className="text-center mb-20">
           <div className="flex items-center justify-center gap-4 mb-6">
             <div className="w-16 h-1 bg-[#ffd17a]" />
-            <span className="text-sm font-medium text-gray-400 uppercase tracking-widest">Get In Touch</span>
+            <span className="text-sm font-medium text-gray-400 uppercase tracking-widest">{t("get_in_touch")}</span>
             <div className="w-16 h-1 bg-[#ffd17a]" />
           </div>
           <h2 className="text-6xl md:text-8xl font-bold uppercase tracking-tight" style={{ color: '#ffd17a' }}>
-            Contact Us
+            {t('contact_us')}
           </h2>
         </div>
 
@@ -53,7 +55,7 @@ const ContactSection = () => {
                   <Mail size={24} />
                 </div>
                 <div>
-                  <h4 className="text-xl font-semibold mb-1">Email Address</h4>
+                  <h4 className="text-xl font-semibold mb-1">{t("email")}</h4>
                   <p className="text-gray-300">
                     info@example.com
                   </p>
@@ -66,7 +68,7 @@ const ContactSection = () => {
                   <Phone size={24} />
                 </div>
                 <div>
-                  <h4 className="text-xl font-semibold mb-1">Phone Number</h4>
+                  <h4 className="text-xl font-semibold mb-1">{t("phone")}</h4>
                   <p className="text-gray-300">
                     +123 456 7890
                   </p>
@@ -79,7 +81,7 @@ const ContactSection = () => {
                   <MapPin size={24} />
                 </div>
                 <div>
-                  <h4 className="text-xl font-semibold mb-1">Our Location</h4>
+                  <h4 className="text-xl font-semibold mb-1">{t("our-location")}</h4>
                   <p className="text-gray-300">
                     123 Digital Street, Creative City, 45678
                   </p>
@@ -93,24 +95,24 @@ const ContactSection = () => {
             <form className="space-y-6">
               {/* Name Input */}
               <div>
-                <label htmlFor="name" className="sr-only">Name</label>
+                <label htmlFor="name" className="sr-only">{t("name")}</label>
                 <input 
                   type="text" 
                   id="name" 
                   name="name"
-                  placeholder="Your Name"
+                  placeholder={t("name")}
                   className="w-full p-4 bg-transparent border-b border-gray-600 text-white placeholder-gray-500 focus:outline-none focus:border-[#ffd17a] transition-colors"
                 />
               </div>
 
               {/* Email Input */}
               <div>
-                <label htmlFor="email" className="sr-only">Email</label>
+                <label htmlFor="email" className="sr-only">{t("email")}</label>
                 <input 
                   type="email" 
                   id="email" 
                   name="email"
-                  placeholder="Email Address"
+                  placeholder={t("email")}
                   className="w-full p-4 bg-transparent border-b border-gray-600 text-white placeholder-gray-500 focus:outline-none focus:border-[#ffd17a] transition-colors"
                 />
               </div>
@@ -122,7 +124,7 @@ const ContactSection = () => {
                   type="tel" 
                   id="phone" 
                   name="phone"
-                  placeholder="Phone Number"
+                  placeholder={t("phone")}
                   className="w-full p-4 bg-transparent border-b border-gray-600 text-white placeholder-gray-500 focus:outline-none focus:border-[#ffd17a] transition-colors"
                 />
               </div>
@@ -134,7 +136,7 @@ const ContactSection = () => {
                   id="message" 
                   name="message"
                   rows="4"
-                  placeholder="Your Message"
+                  placeholder={t("message")}
                   className="w-full p-4 bg-transparent border-b border-gray-600 text-white placeholder-gray-500 focus:outline-none focus:border-[#ffd17a] transition-colors resize-none"
                 />
               </div>
@@ -145,7 +147,7 @@ const ContactSection = () => {
                   type="submit"
                   className="px-8 py-4 bg-[#ffd17a] text-black font-semibold uppercase tracking-wider transition-transform transform hover:scale-105"
                 >
-                  Send Message
+                  {t("send_message")}
                 </button>
               </div>
             </form>

@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const flagsData = [
   {
@@ -38,6 +39,7 @@ const flagsData = [
 ];
 
 const CountryFlagsSection = () => {
+  const { t } = useTranslation();
   const [activeIndex, setActiveIndex] = useState(0);
   const totalCards = flagsData.length;
   const carouselRef = useRef(null);
@@ -152,7 +154,7 @@ const CountryFlagsSection = () => {
 
       <div className="relative z-10 w-full max-w-7xl mx-auto text-white">
         <h2 className="text-5xl md:text-6xl font-bold text-center mb-16" style={{ color: '#ffd17a' }}>
-          Countries
+          {t('countries')}
         </h2>
 
         {/* Carousel Container */}
