@@ -125,7 +125,7 @@ const Hero = () => {
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-black/60 via-black/40 to-black/70 z-20" />
 
         {/* Content */}
-        <div className="relative z-30 flex flex-col items-center justify-center h-full text-white">
+        <div className="relative z-30 mt-14 md:mt-10 flex flex-col items-center justify-center h-full text-white">
           <div className="text-center space-y-8 max-w-5xl mx-auto px-4">
             {slides.map((slide, index) => (
               <div
@@ -136,7 +136,7 @@ const Hero = () => {
                     : 'opacity-0 translate-y-8 absolute'
                 }`}
               >
-                <h1 className="text-6xl md:text-8xl font-bold tracking-tight uppercase leading-none">
+                <h1 className="text-4xl md:text-8xl font-bold tracking-tight uppercase leading-none">
                   {slide.title}
                   <span 
                     className="block text-2xl md:text-4xl font-light mt-6 tracking-wider"
@@ -145,16 +145,10 @@ const Hero = () => {
                     {slide.subtitle}
                   </span>
                 </h1>
-                <p className="text-lg md:text-xl text-gray-200 font-light tracking-wide uppercase">
+                <p className="text-base md:text-xl text-gray-200 font-light tracking-wide uppercase">
                   {slide.description}
                 </p>
                 <div className="pt-6">
-                  <button 
-                    className="px-10 py-4 text-sm font-bold text-black uppercase tracking-widest transition-opacity duration-200 hover:opacity-90"
-                    style={{ backgroundColor: '#ffd17a' }}
-                  >
-                    Learn More
-                  </button>
                 </div>
               </div>
             ))}

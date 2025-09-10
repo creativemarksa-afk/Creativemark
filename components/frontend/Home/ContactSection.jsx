@@ -43,52 +43,65 @@ const ContactSection = () => {
         {/* Two-Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
           {/* Contact Details Column */}
-          <div className="p-8 lg:p-12 bg-[#2a2a2a] border border-[#ffd17a] transition-all duration-300 hover:scale-[1.02] shadow-xl">
-            <h3 className="text-4xl lg:text-5xl font-bold mb-8 text-[#ffd17a]">
-              Our Details
-            </h3>
-            
-            <div className="space-y-8">
-              {/* Email */}
-              <div className="flex items-start gap-6">
-                <div className="p-4 rounded-full bg-[#ffd17a]/20 text-[#ffd17a]">
-                  <Mail size={24} />
-                </div>
-                <div>
-                  <h4 className="text-xl font-semibold mb-1">{t("email")}</h4>
-                  <p className="text-gray-300">
-                    info@example.com
-                  </p>
-                </div>
-              </div>
+         {/* Contact Details Column */}
+<div className="p-8 lg:p-12 bg-[#2a2a2a] border border-[#ffd17a] transition-all duration-300 hover:scale-[1.02] shadow-xl">
+  <h3 className="text-4xl lg:text-5xl font-bold mb-8 text-[#ffd17a]">
+    {t("contact_information")}
+  </h3>
+  
+  <div className="space-y-8">
+    {/* Email */}
+    <div className="flex items-start gap-6">
+      <div className="p-4 rounded-full bg-[#ffd17a]/20 text-[#ffd17a]">
+        <Mail size={24} />
+      </div>
+      <div>
+        <h4 className="text-xl font-semibold mb-1">{t("email")}</h4>
+        <p className="text-gray-300">
+          <a href="mailto:info@creativemark1" className="hover:underline">
+            info@creativemark1
+          </a>
+        </p>
+      </div>
+    </div>
 
-              {/* Phone */}
-              <div className="flex items-start gap-6">
-                <div className="p-4 rounded-full bg-[#ffd17a]/20 text-[#ffd17a]">
-                  <Phone size={24} />
-                </div>
-                <div>
-                  <h4 className="text-xl font-semibold mb-1">{t("phone")}</h4>
-                  <p className="text-gray-300">
-                    +123 456 7890
-                  </p>
-                </div>
-              </div>
+    {/* Phone */}
+    <div className="flex items-start gap-6">
+      <div className="p-4 rounded-full bg-[#ffd17a]/20 text-[#ffd17a]">
+        <Phone size={24} />
+      </div>
+      <div>
+        <h4 className="text-xl font-semibold mb-1">{t("phone")}</h4>
+        <p className="text-gray-300">
+          <a href="tel:+966539683334" className="hover:underline">
+            +966 539683334
+          </a>
+        </p>
+      </div>
+    </div>
 
-              {/* Address */}
-              <div className="flex items-start gap-6">
-                <div className="p-4 rounded-full bg-[#ffd17a]/20 text-[#ffd17a]">
-                  <MapPin size={24} />
-                </div>
-                <div>
-                  <h4 className="text-xl font-semibold mb-1">{t("our-location")}</h4>
-                  <p className="text-gray-300">
-                    123 Digital Street, Creative City, 45678
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+    {/* Address */}
+    <div className="flex items-start gap-6">
+      <div className="p-4 rounded-full bg-[#ffd17a]/20 text-[#ffd17a]">
+        <MapPin size={24} />
+      </div>
+      <div>
+        <h4 className="text-xl font-semibold mb-1">{t("our-location")}</h4>
+        <p className="text-gray-300">
+          <a 
+            href="https://maps.app.goo.gl/1hxVe5YzttHCwWUk9?g_st=aw" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="hover:underline"
+          >
+            Al Olaya, Shuraih Al Qadi, Riyadh, 9386
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
 
           {/* Contact Form Column */}
           <div className="w-full">

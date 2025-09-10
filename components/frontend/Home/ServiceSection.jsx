@@ -10,14 +10,14 @@ const servicesDataRaw = [
     id: 'business-consulting',
     titleKey: 'business-consulting-title',
     descriptionKey: 'business-consulting-desc',
-    image: 'https://images.unsplash.com/photo-1510414842594-a6157d22c53d?q=80&w=1951&auto=format&fit=crop&ixlib=rb-4.0.3',
+    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     category: '01'
   },
   {
     id: 'feasibility-studies',
     titleKey: 'feasibility-studies-title',
     descriptionKey: 'feasibility-studies-desc',
-    image: 'https://images.unsplash.com/photo-1557804473-b31c26b7b629?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.0.3',
+    image: 'https://plus.unsplash.com/premium_photo-1726743809701-67e8600f7670?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     category: '02'
   },
   {
@@ -31,7 +31,7 @@ const servicesDataRaw = [
     id: 'digital-marketing',
     titleKey: 'digital-marketing-title',
     descriptionKey: 'digital-marketing-desc',
-    image: 'https://images.unsplash.com/photo-1563986768603-fd2bb0ff7194?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.0.3',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1115&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     category: '04'
   },
 ];
@@ -147,7 +147,7 @@ const ServicesSection = () => {
               <div className="w-16 h-1 bg-[#ffd17a]" />
               <span className="text-sm font-medium text-gray-400 uppercase tracking-widest">{t("our_services")}</span>
             </div>
-            <h2 className="text-6xl md:text-8xl font-bold uppercase tracking-tight" style={{ color: '#ffd17a' }}>
+            <h2 className="text-4xl md:text-8xl font-bold uppercase tracking-tight" style={{ color: '#ffd17a' }}>
               {t("our_services")}
             </h2>
           </div>

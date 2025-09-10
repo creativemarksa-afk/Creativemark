@@ -9,12 +9,12 @@ export default function LanguageSwitcher() {
   const buttonDir = isArabic ? "rtl" : "ltr";
 
   return (
-    <div className="fixed top-5 right-5 z-50">
+    <div className="fixed bottom-25 md:bottom-30 right-5 z-50">
       <button
         onClick={() => i18n.changeLanguage(isArabic ? "en" : "ar")}
         className="
-        hidden
-        md:inline-block
+        
+        inline-block
           px-6 py-2 
           bg-white/10 
           backdrop-blur-sm 

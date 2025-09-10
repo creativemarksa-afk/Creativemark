@@ -127,7 +127,7 @@ const VisionSection = () => {
                   </h3>
 
                   {/* Description */}
-                  <p className={`text-lg leading-relaxed transition-all duration-300
+                  <p className={`text-base leading-relaxed transition-all duration-300
                     ${activeCardId === card.id ? 'text-gray-200' : 'text-gray-300'}`}>
                     {card.description}
                   </p>

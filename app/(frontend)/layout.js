@@ -5,6 +5,8 @@ import Header from "../../components/frontend/Home/Header";
 import { I18nextProvider } from "react-i18next";
 import i18n from "../../lib/i18n"; // create this file with your translations
 import Footer from "../../components/frontend/Home/Footer";
+import LanguageSwitcher from "../../components/ui/LanguageSwitcher";
+import WhatsappLink from "../../components/ui/WhatsappLink";
 
 export default function FrontendLayout({ children }) {
   return (
@@ -27,6 +29,8 @@ export default function FrontendLayout({ children }) {
               {children}
             </main>
 
+<LanguageSwitcher />
+       <WhatsappLink/>
             {/* Footer */}
             <Footer/>
           </div>
