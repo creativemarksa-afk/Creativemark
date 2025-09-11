@@ -2,7 +2,7 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "CreativeMark - Frontend & Admin Solutions",
+  title: "CreativeMark - Empowering Entrepreneurs",
   description: "CreativeMark empowers entrepreneurs with 7+ years of experience in company formation, brand development, and business growth, providing technical support and creative guidance to help startups stand out.",
   keywords: ["CreativeMark", "company formation", "brand development", "business growth", "startup support", "entrepreneur solutions"],
   authors: [{ name: "CreativeMark Team", url: "https://creativemark.vercel.app/" }],
