@@ -5,8 +5,12 @@ import React, { useState } from "react";
 import "../globals.css";
 
 import { usePathname } from "next/navigation";
+import { useTranslation } from "react-i18next";
+
 
 export default function AdminLayout({ children }) {
+   const { t, i18n } = useTranslation();
+    const isArabic = i18n.language === "ar";
   const pathname = usePathname();
   const isLoginPage = pathname === "/admin";
 

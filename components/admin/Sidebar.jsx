@@ -1,73 +1,91 @@
+// src/components/AdminSidebar.jsx
 "use client";
-import React from "react";
-import { FiHome, FiUsers, FiSettings, FiX, FiChevronLeft, FiChevronRight, FiMenu } from "react-icons/fi";
-import Link from "next/link";
 
-export default function Sidebar({ isSidebarOpen, isMobile, toggleSidebar }) {
-  const menuItems = [
-    { name: "Dashboard", href: "/admin/dashboard", icon: <FiHome />, count: 5 },
-    { name: "Blogs", href: "/admin/blogs", icon: <FiUsers />, count: 12 },
-    { name: "Projects", href: "/admin/projects", icon: <FiSettings /> },
-  ];
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import {
+  Home,
+  Feather,
+  LayoutGrid,
+  Settings,
+  Menu,
+  X,
+  LogOut,
+  Users,
+  Briefcase,
+} from 'lucide-react';
+
+import LogoutButton from '../ui/LogoutButton';
+
+const navItems = [
+  { name: 'Dashboard', href: '/admin/dashboard', icon: Home },
+  { name: 'Blogs', href: '/admin/blogs', icon: Feather },
+  { name: 'Projects', href: '/admin/projects', icon: Briefcase },
+  { name: 'Settings', href: '/admin/settings', icon: Settings },
+];
+
+const Sidebar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <>
-      {/* Sidebar Container */}
-      <aside
-        className={`fixed top-0 left-0 h-screen transition-all duration-300 ease-in-out border-r border-white/10 z-50 ${
-          isSidebarOpen ? 'translate-x-0 w-64' : '-translate-x-full w-64'
-        } ${isMobile ? 'md:hidden' : 'md:translate-x-0'}`}
-        style={{
-          backgroundColor: "#111",
-        }}
+      {/* Mobile Toggle Button */}
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="fixed top-6 left-4 z-70 p-2 text-[#ffd17a] rounded-lg md:hidden"
       >
-        {/* Desktop Header */}
-        <div className={`flex items-center justify-between p-6 border-b border-white/10`}>
+        {isOpen ? <X size={35} /> : <Menu size={35} />}
+      </button>
+
+      {/* Sidebar */}
+      <aside
+        className={`fixed inset-y-0 left-0 z-60 md:z-40 w-64 bg-[#2a2a2a] border-r border-[#ffd17a]/10 p-6 flex flex-col transition-transform duration-300 ease-in-out md:translate-x-0 ${
+          isOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        {/* Logo and Title */}
+        <div className="flex items-center justify-between mb-10">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
-              <span className="text-white font-bold">A</span>
-            </div>
-            <div>
-              <h2 className="text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                Admin
-              </h2>
-              <p className="text-xs text-gray-400">CreativeMark</p>
-            </div>
+            <h1 className="text-xl py-2 px-10 font-bold text-white tracking-wide">
+              CreativeMark
+            </h1>
           </div>
-         
         </div>
 
-        {/* Navigation Menu */}
-        <nav className="flex-1 px-4 py-6 space-y-2">
-          {menuItems.map((item, index) => (
-            <Link
-              href={item.href}
-              key={item.name}
-              className="group relative flex items-center gap-4 p-3 rounded-xl cursor-pointer transition-all duration-200 hover:bg-white/10 hover:scale-105 hover:shadow-lg"
-              onClick={() => {
-                if (isMobile) toggleSidebar();
-              }}
-            >
-              <div className="relative p-2 bg-white/5 rounded-lg group-hover:bg-blue-500/20 transition-colors duration-200">
-                <span className="text-lg text-gray-300 group-hover:text-blue-400 transition-colors duration-200">
-                  {item.icon}
-                </span>
-              </div>
-              <div className="flex-1 flex items-center justify-between">
-                <span className="font-medium text-gray-200 group-hover:text-white transition-colors duration-200">
-                  {item.name}
-                </span>
-                {item.count && (
-                  <span className="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs rounded-full font-semibold border border-blue-500/30">
-                    {item.count}
-                  </span>
-                )}
-              </div>
-              <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500 to-purple-600 rounded-r-full scale-y-0 group-hover:scale-y-100 transition-transform duration-200 origin-center"></div>
-            </Link>
-          ))}
+        {/* Navigation */}
+        <nav className="flex-1">
+          <ul className="space-y-2">
+            {navItems.map((item) => (
+              <li key={item.name}>
+                <Link
+                  href={item.href}
+                  onClick={() => setIsOpen(false)}
+                  className={`flex items-center space-x-4 px-4 py-3 rounded-lg transition-colors duration-200 group ${
+                    pathname === item.href
+                      ? 'bg-[#ffd17a] text-black font-semibold'
+                      : 'text-gray-400 hover:bg-gray-700/50 hover:text-white'
+                  }`}
+                >
+                  <item.icon
+                    size={20}
+                    className={pathname === item.href ? 'text-black' : 'text-gray-500 group-hover:text-white'}
+                  />
+                  <span>{item.name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
+
+        {/* Logout Button */}
+        <div className="mt-auto pt-6 border-t border-[#ffd17a]/10">
+          <LogoutButton/>
+        </div>
       </aside>
     </>
   );
-}
+};
+
+export default Sidebar;

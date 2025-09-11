@@ -8,7 +8,7 @@ export default function WhatsAppButton() {
 
   return (
     <a
-      href="https://wa.me/+966573672733"
+      href="https://wa.me/+966539683334"
       className="fixed bottom-5 right-5 z-50 p-4 bg-[#25D366]/80 backdrop-blur-sm text-white rounded-full shadow-lg hover:bg-[#25D366] transition-all duration-300"
       aria-label={i18n.language === "ar" ? "تواصل معنا عبر واتساب" : "Contact us on WhatsApp"}
       target="_blank"

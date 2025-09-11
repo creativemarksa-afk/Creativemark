@@ -1,81 +1,33 @@
-// src/components/BlogPage.jsx
+
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
+import React, { useState, useEffect } from "react";
 import Swal from "sweetalert2";
 
-// Inline SVG for the clock icon
+// Icons
 const ClockIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="lucide lucide-clock"
-  >
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="12" cy="12" r="10" />
     <polyline points="12 6 12 12 16 14" />
   </svg>
 );
 
-// Inline SVG for the plus icon
 const PlusIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="lucide lucide-plus"
-  >
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M5 12h14" />
     <path d="M12 5v14" />
   </svg>
 );
 
-// Inline SVG for the edit icon
 const EditIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="lucide lucude-edit"
-  >
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
     <path d="M15 5l4 4" />
   </svg>
 );
 
-// Inline SVG for the trash icon
 const TrashIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="lucide lucide-trash-2"
-  >
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M3 6h18" />
     <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
     <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
@@ -84,30 +36,44 @@ const TrashIcon = () => (
   </svg>
 );
 
-// Search icon
 const SearchIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="11" cy="11" r="8" />
     <path d="m21 21-4.35-4.35" />
   </svg>
 );
 
-// Dashboard icon
-const DashboardIcon = () => (
+const FilterIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+  </svg>
+);
+
+const GridIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect width="7" height="7" x="3" y="3" />
+    <rect width="7" height="7" x="14" y="3" />
+    <rect width="7" height="7" x="14" y="14" />
+    <rect width="7" height="7" x="3" y="14" />
+  </svg>
+);
+
+const ListIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="8" x2="21" y1="6" y2="6" />
+    <line x1="8" x2="21" y1="12" y2="12" />
+    <line x1="8" x2="21" y1="18" y2="18" />
+    <line x1="3" x2="3.01" y1="6" y2="6" />
+    <line x1="3" x2="3.01" y1="12" y2="12" />
+    <line x1="3" x2="3.01" y1="18" y2="18" />
+  </svg>
+);
+
+const CloseIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
+    width="28"
+    height="28"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -115,20 +81,25 @@ const DashboardIcon = () => (
     strokeLinecap="round"
     strokeLinejoin="round"
   >
-    <rect width="7" height="9" x="3" y="3" />
-    <rect width="7" height="5" x="14" y="3" />
-    <rect width="7" height="9" x="14" y="12" />
-    <rect width="7" height="5" x="3" y="16" />
+    <path d="M18 6L6 18" />
+    <path d="M6 6L18 18" />
   </svg>
 );
 
-export default function AllBlogsPage() {
+export default function BlogPage() {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [showEditModal, setShowEditModal] = useState(false);
+  const [showAddModal, setShowAddModal] = useState(false);
   const [currentBlog, setCurrentBlog] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
+  const [viewMode, setViewMode] = useState("grid");
+  const [isModalClosing, setIsModalClosing] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const blogsPerPage = 8;
+
+  // Edit form state
   const [editFormData, setEditFormData] = useState({
     eng_title: "",
     arabic_title: "",
@@ -136,28 +107,54 @@ export default function AllBlogsPage() {
     arabic_description: "",
     category_eng: "",
     category_arb: "",
+    imageFile: null,
+    imageUrl: "",
   });
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const blogsPerPage = 8;
 
-  // Fetch Blogs
-  const fetchBlogs = async (page) => {
-    try {
-      setLoading(true);
-      const response = await fetch(`/api/blogs?page=${page}&limit=${blogsPerPage}`, { method: "GET" });
-      if (!response.ok) throw new Error("Failed to fetch blogs.");
-      const { data, totalCount } = await response.json();
-      setBlogs(data || []);
-      setTotalPages(Math.ceil(totalCount / blogsPerPage));
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
+  // Add form state
+  const [addFormData, setAddFormData] = useState({
+    eng_title: "",
+    arabic_title: "",
+    eng_description: "",
+    arabic_description: "",
+    category_eng: "",
+    category_arb: "",
+    image: null,
+  });
+
+  // Fetch blogs
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch("/api/blogs", {
+          method: "GET",
+          headers: { "Content-Type": "application/json" },
+        });
+        const result = await response.json();
+        if (response.ok) {
+          setBlogs(result.data || []);
+        } else {
+          throw new Error(result.error || "Failed to fetch blogs");
+        }
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchBlogs();
+  }, []);
+
+  const closeModal = (modalSetter) => {
+    setIsModalClosing(true);
+    setTimeout(() => {
+      modalSetter(false);
+      setIsModalClosing(false);
+    }, 200);
   };
 
-  // Delete Blog with SweetAlert
+  // Delete blog
   const handleDelete = async (id) => {
     Swal.fire({
       title: "Are you sure?",
@@ -168,7 +165,7 @@ export default function AllBlogsPage() {
       cancelButtonColor: "#666",
       confirmButtonText: "Yes, delete it!",
       background: "#2a2a2a",
-      color: "#ffffff"
+      color: "#ffffff",
     }).then(async (result) => {
       if (result.isConfirmed) {
         try {
@@ -177,50 +174,56 @@ export default function AllBlogsPage() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ id }),
           });
-
-          if (!response.ok) throw new Error("Failed to delete blog");
-
-          setBlogs(blogs.filter((b) => b.id !== id));
-
-          Swal.fire({
-            title: "Deleted!",
-            text: "Blog has been deleted.",
-            icon: "success",
-            background: "#2a2a2a",
-            color: "#ffffff"
-          });
+          const result = await response.json();
+          if (response.ok) {
+            setBlogs(blogs.filter((b) => b.id !== id));
+            Swal.fire({
+              title: "Deleted!",
+              text: "Blog has been deleted.",
+              icon: "success",
+              background: "#2a2a2a",
+              color: "#ffffff",
+            });
+          } else {
+            throw new Error(result.error || "Failed to delete blog");
+          }
         } catch (err) {
           Swal.fire({
             title: "Error!",
             text: err.message,
             icon: "error",
             background: "#2a2a2a",
-            color: "#ffffff"
+            color: "#ffffff",
           });
         }
       }
     });
   };
 
-  // Edit Blog
+  // Open edit modal
   const handleEdit = (blog) => {
     setCurrentBlog(blog);
     setEditFormData({
       eng_title: blog.eng_title,
-      arabic_title: blog.arabic_title,
+      arb_title: blog.arb_title,
       eng_description: blog.eng_description,
-      arabic_description: blog.arabic_description,
+      arb_description: blog.arb_description,
       category_eng: blog.category_eng,
       category_arb: blog.category_arb,
+      imageFile: null,
+      imageUrl: blog.image || "",
     });
     setShowEditModal(true);
   };
 
-  const handleEditChange = (e) => {
-    setEditFormData({ ...editFormData, [e.target.name]: e.target.value });
+  // Handle file changes for edit
+  const handleEditFileChange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    setEditFormData({ ...editFormData, imageFile: file });
   };
 
-  // Save Edit Blog with SweetAlert
+  // Handle edit form submission
   const handleEditSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -232,63 +235,134 @@ export default function AllBlogsPage() {
       formData.append("arabicDesc", editFormData.arabic_description);
       formData.append("engCat", editFormData.category_eng);
       formData.append("arbCat", editFormData.category_arb);
+      if (editFormData.imageFile) {
+        formData.append("image", editFormData.imageFile);
+      }
 
       const response = await fetch("/api/blogs", {
         method: "PATCH",
         body: formData,
       });
-
-      if (!response.ok) throw new Error("Failed to update blog.");
-
-      const updatedBlog = await response.json();
-
-      setBlogs(
-        blogs.map((b) =>
-          b.id === updatedBlog.data[0].id ? updatedBlog.data[0] : b
-        )
-      );
-
-      setShowEditModal(false);
-      setCurrentBlog(null);
-
-      Swal.fire({
-        title: "Success!",
-        text: "Blog updated successfully.",
-        icon: "success",
-        background: "#2a2a2a",
-        color: "#ffffff"
-      });
+      const result = await response.json();
+      if (response.ok) {
+        setBlogs(blogs.map((b) => (b.id === currentBlog.id ? result.data[0] : b)));
+        closeModal(setShowEditModal);
+        setCurrentBlog(null);
+        Swal.fire({
+          title: "Success!",
+          text: "Blog updated successfully.",
+          icon: "success",
+          background: "#2a2a2a",
+          color: "#ffffff",
+        });
+      } else {
+        throw new Error(result.error || "Failed to update blog");
+      }
     } catch (err) {
       Swal.fire({
         title: "Error!",
         text: err.message,
         icon: "error",
         background: "#2a2a2a",
-        color: "#ffffff"
+        color: "#ffffff",
       });
     }
   };
 
-  const handlePageChange = (pageNumber) => {
-    setCurrentPage(pageNumber);
+  // Handle file changes for add
+  const handleAddFileChange = (e, field) => {
+    if (e.target.type === "file") {
+      const file = e.target.files[0];
+      if (!file) return;
+      setAddFormData({ ...addFormData, image: file });
+    } else {
+      setAddFormData({ ...addFormData, [field]: e.target.value });
+    }
   };
 
-  // Filter blogs based on search
-  const filteredBlogs = blogs.filter(blog =>
-    blog.eng_title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    blog.category_eng.toLowerCase().includes(searchTerm.toLowerCase())
+  // Add blog submit
+  const handleAddSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const formData = new FormData();
+      formData.append("engTitle", addFormData.eng_title);
+      formData.append("arabicTitle", addFormData.arabic_title);
+      formData.append("engDesc", addFormData.eng_description);
+      formData.append("arabicDesc", addFormData.arabic_description);
+      formData.append("engCat", addFormData.category_eng);
+      formData.append("arbCat", addFormData.category_arb);
+      if (addFormData.image) {
+        formData.append("image", addFormData.image);
+      }
+
+      const response = await fetch("/api/blogs", {
+        method: "POST",
+        body: formData,
+      });
+      const result = await response.json();
+      if (response.ok) {
+        setBlogs([result.data[0], ...blogs]);
+        closeModal(setShowAddModal);
+        setAddFormData({
+          eng_title: "",
+          arabic_title: "",
+          eng_description: "",
+          arabic_description: "",
+          category_eng: "",
+          category_arb: "",
+          image: null,
+        });
+        Swal.fire({
+          title: "Success!",
+          text: "Blog added successfully.",
+          icon: "success",
+          background: "#2a2a2a",
+          color: "#ffffff",
+        });
+      } else {
+        throw new Error(result.error || "Failed to add blog");
+      }
+    } catch (err) {
+      Swal.fire({
+        title: "Error!",
+        text: err.message,
+        icon: "error",
+        background: "#2a2a2a",
+        color: "#ffffff",
+      });
+    }
+  };
+
+  const filteredBlogs = blogs.filter(
+    (b) =>
+      b.eng_title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      b.arabic_title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      b.category_eng.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      b.category_arb.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  useEffect(() => {
-    fetchBlogs(currentPage);
-  }, [currentPage]);
+  const totalPages = Math.ceil(filteredBlogs.length / blogsPerPage);
+  const paginatedBlogs = filteredBlogs.slice(
+    (currentPage - 1) * blogsPerPage,
+    currentPage * blogsPerPage
+  );
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center min-h-screen bg-[#1a1a1a]">
-        <div className="flex flex-col items-center space-y-4">
-          <div className="w-12 h-12 border-4 border-[#ffd17a]/20 border-t-[#ffd17a] animate-spin"></div>
-          <p className="text-xl text-[#ffd17a] font-medium">Loading dashboard...</p>
+      <div className="flex justify-center items-center min-h-screen">
+        <div className="flex flex-col items-center space-y-6">
+          <div className="relative">
+            <div className="w-16 h-16 border-4 border-zinc-800 border-t-[#ffd17a] animate-spin"></div>
+            <div className="absolute inset-0 w-16 h-16 border-4 border-transparent border-r-[#ffd17a] animate-spin animation-delay-150"></div>
+          </div>
+          <div className="text-center">
+            <p className="text-2xl text-[#ffd17a] font-light tracking-wider">LOADING</p>
+            <div className="flex space-x-1 mt-2">
+              <div className="w-2 h-2 bg-[#ffd17a] animate-pulse"></div>
+              <div className="w-2 h-2 bg-[#ffd17a] animate-pulse animation-delay-150"></div>
+              <div className="w-2 h-2 bg-[#ffd17a] animate-pulse animation-delay-300"></div>
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -296,12 +370,12 @@ export default function AllBlogsPage() {
 
   if (error) {
     return (
-      <div className="flex justify-center items-center min-h-screen bg-[#1a1a1a]">
-        <div className="text-center">
-          <p className="text-red-400 text-xl mb-4">Error: {error}</p>
-          <button 
-            onClick={() => fetchBlogs(currentPage)}
-            className="px-6 py-3 bg-[#ffd17a] text-black font-semibold hover:bg-[#ffd17a]/90 transition-colors"
+      <div className="flex justify-center items-center min-h-screen bg-black px-4">
+        <div className="text-center max-w-md">
+          <p className="text-red-400 text-lg sm:text-xl mb-4">Error: {error}</p>
+          <button
+            onClick={() => window.location.reload()}
+            className="px-6 py-3 bg-[#ffd17a] text-black font-semibold hover:bg-[#ffd17a]/90 transition-colors uppercase tracking-wider"
           >
             Retry
           </button>
@@ -311,366 +385,487 @@ export default function AllBlogsPage() {
   }
 
   return (
-    <div className="bg-[#1a1a1a] text-white min-h-screen">
-      
-      {/* Dashboard Header */}
-      <div className="bg-[#2a2a2a] border-b border-[#ffd17a]/10">
-        <div className="max-w-7xl mx-auto px-6 py-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <div className="p-3 bg-[#ffd17a]/10 border border-[#ffd17a]/30">
-                <DashboardIcon />
-              </div>
+    <div className=" text-white min-h-screen font-mono">
+      {/* Header */}
+      <div className="bg-zinc-900 border-b-2 border-[#ffd17a]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          {/* Top section */}
+          <div className="py-8 border-b border-zinc-800">
+            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
               <div>
-                <h1 className="text-3xl font-bold text-[#ffd17a] tracking-tight">Blog Management</h1>
-                <p className="text-gray-400 text-sm mt-1">Manage your blog posts and content</p>
+                <h1 className="text-4xl lg:text-5xl font-light text-[#ffd17a] tracking-wider uppercase">
+                  Blogs
+                </h1>
+                <p className="text-zinc-400 mt-2 font-light">Management Dashboard</p>
+              </div>
+              <div className="flex items-center gap-4">
+                <span className="text-zinc-500 text-sm uppercase tracking-wider">
+                  {filteredBlogs.length} Blogs
+                </span>
               </div>
             </div>
-            <div className="hidden md:flex items-center space-x-4 text-sm text-gray-400">
-              <span>Dashboard</span>
-              <span>/</span>
-              <span className="text-[#ffd17a]">Blogs</span>
+          </div>
+
+          {/* Controls section */}
+          <div className="py-6">
+            <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+              {/* Search and filters */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 flex-1">
+                <div className="relative flex-1 max-w-md">
+                  <input
+                    type="text"
+                    placeholder="SEARCH BLOGS"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="w-full h-12 pl-12 pr-4 bg-black border-2 border-zinc-800 text-white placeholder-zinc-600 focus:outline-none focus:border-[#ffd17a] transition-colors duration-200 font-mono tracking-wider uppercase"
+                  />
+                </div>
+                                  <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-600" />
+
+                <button className="flex items-center justify-center gap-2 h-12 px-6 border-2 border-zinc-800 text-zinc-400 hover:border-[#ffd17a] hover:text-[#ffd17a] transition-colors duration-200 uppercase tracking-wider">
+                  <FilterIcon />
+                  <span className="hidden sm:inline">Filter</span>
+                </button>
+              </div>
+
+              {/* View toggle and add button */}
+              <div className="flex items-center gap-4">
+                <div className="flex border-2 border-zinc-800">
+                  <button
+                    onClick={() => setViewMode("grid")}
+                    className={`h-12 px-4 flex items-center justify-center transition-colors duration-200 ${
+                      viewMode === "grid" ? "bg-[#ffd17a] text-black" : "text-zinc-400 hover:text-[#ffd17a]"
+                    }`}
+                  >
+                    <GridIcon />
+                  </button>
+                  <button
+                    onClick={() => setViewMode("list")}
+                    className={`h-12 px-4 flex items-center justify-center transition-colors duration-200 ${
+                      viewMode === "list" ? "bg-[#ffd17a] text-black" : "text-zinc-400 hover:text-[#ffd17a]"
+                    }`}
+                  >
+                    <ListIcon />
+                  </button>
+                </div>
+                <button
+                  onClick={() => setShowAddModal(true)}
+                  className="flex items-center justify-center gap-3 h-12 px-8 bg-[#ffd17a] text-black hover:bg-[#ffd17a]/90 transition-colors duration-200 uppercase tracking-wider font-medium"
+                >
+                  <PlusIcon />
+                  <span className="hidden sm:inline">New Blog</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-6 py-8">
-        
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-[#2a2a2a] p-6 border border-[#ffd17a]/10">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-400 text-sm font-medium uppercase tracking-wider">Total Blogs</p>
-                <p className="text-3xl font-bold text-[#ffd17a] mt-1">{blogs.length}</p>
-              </div>
-              <div className="w-12 h-12 bg-[#ffd17a]/10 flex items-center justify-center">
-                <DashboardIcon />
-              </div>
-            </div>
-          </div>
-          
-          <div className="bg-[#2a2a2a] p-6 border border-[#ffd17a]/10">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-400 text-sm font-medium uppercase tracking-wider">Categories</p>
-                <p className="text-3xl font-bold text-[#ffd17a] mt-1">
-                  {new Set(blogs.map(blog => blog.category_eng)).size}
-                </p>
-              </div>
-              <div className="w-12 h-12 bg-[#ffd17a]/10 flex items-center justify-center">
-                <DashboardIcon />
-              </div>
-            </div>
-          </div>
-          
-          <div className="bg-[#2a2a2a] p-6 border border-[#ffd17a]/10">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-400 text-sm font-medium uppercase tracking-wider">This Month</p>
-                <p className="text-3xl font-bold text-[#ffd17a] mt-1">
-                  {blogs.filter(blog => {
-                    const blogDate = new Date(blog.created_at);
-                    const currentDate = new Date();
-                    return blogDate.getMonth() === currentDate.getMonth() && 
-                           blogDate.getFullYear() === currentDate.getFullYear();
-                  }).length}
-                </p>
-              </div>
-              <div className="w-12 h-12 bg-[#ffd17a]/10 flex items-center justify-center">
-                <ClockIcon />
-              </div>
-            </div>
-          </div>
-        </div>
+      {/* Blogs Content */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
+        {viewMode === "grid" ? (
+          /* Grid View */
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            {paginatedBlogs.map((blog) => (
+              <div key={blog.id} className="group">
+                <div className="bg-zinc-900 border-2 border-zinc-800 hover:border-[#ffd17a] transition-all duration-300">
+                  {/* Image */}
+                  <div className="relative overflow-hidden h-48">
+                    <img
+                      src={blog.image || "/placeholder.jpg"}
+                      alt={blog.eng_title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300"></div>
+                  </div>
 
-        {/* Controls */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
-          <div className="relative flex-1 max-w-md">
-            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-              <SearchIcon />
-            </div>
-            <input
-              type="text"
-              placeholder="Search blogs..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 bg-[#2a2a2a] border border-[#ffd17a]/20 text-white placeholder-gray-400 focus:outline-none focus:border-[#ffd17a] transition-colors"
-            />
-          </div>
-          <a
-            href="/admin/addblog"
-            className="px-8 py-3 bg-[#ffd17a] text-black font-semibold uppercase tracking-wider transition-all hover:bg-[#ffd17a]/90 flex items-center gap-2 border-2 border-[#ffd17a]"
-          >
-            <PlusIcon /> New Blog Post
-          </a>
-        </div>
+                  {/* Content */}
+                  <div className="p-6">
+                    <h3 className="text-xl font-light text-[#ffd17a] mb-2 uppercase tracking-wider">
+                      {blog.eng_title}
+                    </h3>
+                    <p className="text-zinc-400 text-sm mb-4 line-clamp-2">
+                      {blog.eng_description}
+                    </p>
 
-        {/* Blogs Table */}
-        <div className="bg-[#2a2a2a] border border-[#ffd17a]/10 overflow-hidden">
-          
-          {/* Table Header */}
-          <div className="bg-[#333333] border-b border-[#ffd17a]/10 px-6 py-4">
-            <h2 className="text-xl font-bold text-[#ffd17a] uppercase tracking-wide">Blog Posts</h2>
-          </div>
+                    {/* Category */}
+                    <div className="flex gap-2 mb-4">
+                      <span className="inline-block px-3 py-1 bg-[#ffd17a]/10 border border-[#ffd17a]/30 text-[#ffd17a] text-xs font-medium uppercase tracking-wider">
+                        {blog.category_eng}
+                      </span>
+                    </div>
 
-          {/* Table Content */}
-          <div className="overflow-x-auto">
-            <table className="min-w-full">
-              <thead>
-                <tr className="border-b border-[#ffd17a]/10 bg-[#333333]/50">
-                  <th className="px-6 py-4 text-left font-semibold text-gray-300 uppercase tracking-wider text-sm">Title</th>
-                  <th className="px-6 py-4 text-left font-semibold text-gray-300 uppercase tracking-wider text-sm">Category</th>
-                  <th className="px-6 py-4 text-left font-semibold text-gray-300 uppercase tracking-wider text-sm hidden sm:table-cell">Created</th>
-                  <th className="px-6 py-4 text-center font-semibold text-gray-300 uppercase tracking-wider text-sm">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredBlogs.map((blog, index) => (
-                  <tr
-                    key={blog.id}
-                    className={`border-b border-[#ffd17a]/5 hover:bg-[#333333]/30 transition-colors duration-200 ${
-                      index % 2 === 0 ? 'bg-[#2a2a2a]' : 'bg-[#2a2a2a]/50'
-                    }`}
-                  >
-                    <td className="px-6 py-5">
-                      <div className="flex items-start space-x-4">
-                        <div className="flex-shrink-0 w-2 h-12 bg-[#ffd17a]"></div>
-                        <div>
-                          <div className="font-semibold text-white text-lg leading-tight mb-1">
+                    {/* Meta */}
+                    <div className="flex items-center justify-between text-xs text-zinc-500 mb-4 uppercase tracking-wider">
+                      <span>{new Date(blog.created_at).toLocaleDateString()}</span>
+                    </div>
+
+                    {/* Actions */}
+                    <div className="flex justify-end gap-2">
+                      <button
+                        onClick={() => handleEdit(blog)}
+                        className="h-10 px-4 border border-zinc-700 text-zinc-400 hover:border-[#ffd17a] hover:text-[#ffd17a] transition-colors duration-200 flex items-center justify-center"
+                      >
+                        <EditIcon />
+                      </button>
+                      <button
+                        onClick={() => handleDelete(blog.id)}
+                        className="h-10 px-4 border border-zinc-700 text-zinc-400 hover:border-red-500 hover:text-red-500 transition-colors duration-200 flex items-center justify-center"
+                      >
+                        <TrashIcon />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          /* List View */
+          <div className="space-y-6">
+            {paginatedBlogs.map((blog) => (
+              <div key={blog.id} className="bg-zinc-900 border-2 border-zinc-800 hover:border-[#ffd17a] transition-colors duration-300">
+                <div className="p-6">
+                  <div className="flex flex-col lg:flex-row gap-6">
+                    {/* Image */}
+                    <div className="lg:w-64 h-40 lg:h-32 overflow-hidden">
+                      <img
+                        src={blog.image || "/placeholder.jpg"}
+                        alt={blog.eng_title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+
+                    {/* Content */}
+                    <div className="flex-1">
+                      <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+                        <div className="flex-1">
+                          <h3 className="text-2xl font-light text-[#ffd17a] mb-2 uppercase tracking-wider">
                             {blog.eng_title}
+                          </h3>
+                          <p className="text-zinc-400 mb-4 line-clamp-2">
+                            {blog.eng_description}
+                          </p>
+
+                          {/* Category */}
+                          <div className="flex gap-2 mb-4">
+                            <span className="inline-block px-3 py-1 bg-[#ffd17a]/10 border border-[#ffd17a]/30 text-[#ffd17a] text-xs font-medium uppercase tracking-wider">
+                              {blog.category_eng}
+                            </span>
                           </div>
-                          <div className="text-gray-400 text-sm line-clamp-2">
-                            {blog.eng_description.substring(0, 100)}...
+                        </div>
+
+                        {/* Meta and Actions */}
+                        <div className="flex flex-col items-end gap-4">
+                          <span className="text-xs text-zinc-500 uppercase tracking-wider">
+                            {new Date(blog.created_at).toLocaleDateString()}
+                          </span>
+                          <div className="flex gap-2">
+                            <button
+                              onClick={() => handleEdit(blog)}
+                              className="h-10 px-4 border border-zinc-700 text-zinc-400 hover:border-[#ffd17a] hover:text-[#ffd17a] transition-colors duration-200 flex items-center justify-center"
+                            >
+                              <EditIcon />
+                            </button>
+                            <button
+                              onClick={() => handleDelete(blog.id)}
+                              className="h-10 px-4 border border-zinc-700 text-zinc-400 hover:border-red-500 hover:text-red-500 transition-colors duration-200 flex items-center justify-center"
+                            >
+                              <TrashIcon />
+                            </button>
                           </div>
                         </div>
                       </div>
-                    </td>
-                    <td className="px-6 py-5">
-                      <span className="inline-block px-3 py-1 bg-[#ffd17a]/10 border border-[#ffd17a]/30 text-[#ffd17a] text-sm font-medium uppercase tracking-wider">
-                        {blog.category_eng}
-                      </span>
-                    </td>
-                    <td className="px-6 py-5 text-gray-400 text-sm hidden sm:table-cell">
-                      <div className="flex items-center space-x-2">
-                        <ClockIcon />
-                        <span>{new Date(blog.created_at).toLocaleDateString()}</span>
-                      </div>
-                    </td>
-                    <td className="px-6 py-5">
-                      <div className="flex items-center justify-center space-x-3">
-                        <button
-                          onClick={() => handleEdit(blog)}
-                          className="group p-3 bg-[#ffd17a]/10 border border-[#ffd17a]/30 text-[#ffd17a] hover:bg-[#ffd17a] hover:text-black transition-all duration-200"
-                          title="Edit blog"
-                        >
-                          <EditIcon />
-                        </button>
-                        <button
-                          onClick={() => handleDelete(blog.id)}
-                          className="group p-3 bg-red-400/10 border border-red-400/30 text-red-400 hover:bg-red-400 hover:text-white transition-all duration-200"
-                          title="Delete blog"
-                        >
-                          <TrashIcon />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {filteredBlogs.length === 0 && !loading && (
-            <div className="px-6 py-12 text-center">
-              <div className="w-16 h-16 mx-auto mb-4 bg-[#ffd17a]/10 flex items-center justify-center">
-                <DashboardIcon />
+                    </div>
+                  </div>
+                </div>
               </div>
-              <h3 className="text-xl font-semibold text-gray-300 mb-2">No blogs found</h3>
-              <p className="text-gray-400 mb-6">
-                {searchTerm ? 'No blogs match your search criteria.' : 'Get started by creating your first blog post.'}
-              </p>
-              {!searchTerm && (
-                <a
-                  href="/admin/addblog"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#ffd17a] text-black font-semibold uppercase tracking-wider hover:bg-[#ffd17a]/90 transition-colors"
-                >
-                  <PlusIcon /> Create Blog Post
-                </a>
-              )}
+            ))}
+          </div>
+        )}
+
+        {/* Empty state */}
+        {filteredBlogs.length === 0 && (
+          <div className="text-center py-20">
+            <div className="w-24 h-24 mx-auto mb-6 border-4 border-zinc-800 flex items-center justify-center">
+              <SearchIcon className="w-8 h-8 text-zinc-600" />
             </div>
-          )}
-        </div>
-        
+            <h3 className="text-xl text-zinc-500 mb-2 uppercase tracking-wider">No Blogs Found</h3>
+            <p className="text-zinc-600">Try adjusting your search criteria</p>
+          </div>
+        )}
+
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="mt-8 flex justify-center items-center space-x-2">
-            <button
-              onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
-              disabled={currentPage === 1}
-              className="px-4 py-2 bg-[#2a2a2a] border border-[#ffd17a]/20 text-gray-400 hover:text-[#ffd17a] hover:border-[#ffd17a] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Previous
-            </button>
-            
+          <div className="flex justify-center gap-2 mt-8">
             {Array.from({ length: totalPages }, (_, i) => (
               <button
-                key={i + 1}
-                onClick={() => handlePageChange(i + 1)}
-                className={`px-4 py-2 font-semibold transition-colors border ${
-                  currentPage === i + 1
-                    ? 'bg-[#ffd17a] text-black border-[#ffd17a]'
-                    : 'bg-[#2a2a2a] text-gray-400 border-[#ffd17a]/20 hover:text-[#ffd17a] hover:border-[#ffd17a]'
+                key={i}
+                onClick={() => setCurrentPage(i + 1)}
+                className={`h-10 px-4 border-2 border-zinc-800 text-zinc-400 hover:border-[#ffd17a] hover:text-[#ffd17a] transition-colors duration-200 ${
+                  currentPage === i + 1 ? "bg-[#ffd17a] text-black" : ""
                 }`}
               >
                 {i + 1}
               </button>
             ))}
-            
-            <button
-              onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
-              disabled={currentPage === totalPages}
-              className="px-4 py-2 bg-[#2a2a2a] border border-[#ffd17a]/20 text-gray-400 hover:text-[#ffd17a] hover:border-[#ffd17a] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Next
-            </button>
           </div>
         )}
       </div>
 
       {/* Edit Modal */}
       {showEditModal && currentBlog && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
-          <div className="bg-[#2a2a2a] w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-[#ffd17a]/20">
-            
-            {/* Modal Header */}
-            <div className="bg-[#333333] border-b border-[#ffd17a]/20 px-8 py-6 flex items-center justify-between">
-              <div>
-                <h3 className="text-2xl font-bold text-[#ffd17a] uppercase tracking-wider">Edit Blog Post</h3>
-                <p className="text-gray-400 text-sm mt-1">Update blog information and content</p>
-              </div>
+        <div
+          className={`fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 transition-opacity duration-200 ${
+            isModalClosing ? "opacity-0" : "opacity-100"
+          }`}
+        >
+          <div
+            className={`bg-zinc-900 w-full max-w-4xl max-h-[90vh] overflow-y-auto border-2 border-[#ffd17a] transition-all duration-200 ${
+              isModalClosing ? "scale-95" : "scale-100"
+            }`}
+          >
+            {/* Header */}
+            <div className="border-b-2 border-zinc-800 p-6 flex items-center justify-between">
+              <h2 className="text-2xl font-light text-[#ffd17a] uppercase tracking-wider">Edit Blog</h2>
               <button
-                onClick={() => setShowEditModal(false)}
-                className="text-gray-400 hover:text-white text-2xl font-bold leading-none"
+                onClick={() => closeModal(setShowEditModal)}
+                className="text-zinc-400 hover:text-white transition-colors"
               >
-                ×
+                <CloseIcon />
               </button>
             </div>
 
-            {/* Modal Content */}
-            <div className="p-8">
-              <form onSubmit={handleEditSubmit} className="space-y-8">
-                
-                {/* Title Fields */}
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="block text-sm font-semibold text-gray-300 uppercase tracking-wider">
-                      English Title
-                    </label>
-                    <input
-                      type="text"
-                      name="eng_title"
-                      value={editFormData.eng_title}
-                      onChange={handleEditChange}
-                      className="w-full px-4 py-3 bg-[#1a1a1a] border-2 border-[#ffd17a]/20 text-white focus:outline-none focus:border-[#ffd17a] transition-colors"
-                      required
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="block text-sm font-semibold text-gray-300 uppercase tracking-wider text-right">
-                      Arabic Title
-                    </label>
-                    <input
-                      type="text"
-                      name="arabic_title"
-                      value={editFormData.arabic_title}
-                      onChange={handleEditChange}
-                      className="w-full px-4 py-3 bg-[#1a1a1a] border-2 border-[#ffd17a]/20 text-white focus:outline-none focus:border-[#ffd17a] transition-colors text-right"
-                      required
-                    />
-                  </div>
+            {/* Form */}
+            <form onSubmit={handleEditSubmit} className="p-6 space-y-6">
+              <div className="grid lg:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">English Title</label>
+                  <input
+                    name="eng_title"
+                    value={editFormData.eng_title}
+                    onChange={(e) => setEditFormData({ ...editFormData, eng_title: e.target.value })}
+                    className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+                    required
+                  />
                 </div>
+                <div>
+                  <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Arabic Title</label>
+                  <input
+                    name="arabic_title"
+                    value={editFormData.arb_title}
+                    onChange={(e) => setEditFormData({ ...editFormData, arb_title: e.target.value })}
+                    className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+                    dir="rtl"
+                    required
+                  />
+                </div>
+              </div>
 
-                {/* Category Fields */}
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="block text-sm font-semibold text-gray-300 uppercase tracking-wider">
-                      English Category
-                    </label>
-                    <input
-                      type="text"
-                      name="category_eng"
-                      value={editFormData.category_eng}
-                      onChange={handleEditChange}
-                      className="w-full px-4 py-3 bg-[#1a1a1a] border-2 border-[#ffd17a]/20 text-white focus:outline-none focus:border-[#ffd17a] transition-colors"
-                      required
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="block text-sm font-semibold text-gray-300 uppercase tracking-wider text-right">
-                      Arabic Category
-                    </label>
-                    <input
-                      type="text"
-                      name="category_arb"
-                      value={editFormData.category_arb}
-                      onChange={handleEditChange}
-                      className="w-full px-4 py-3 bg-[#1a1a1a] border-2 border-[#ffd17a]/20 text-white focus:outline-none focus:border-[#ffd17a] transition-colors text-right"
-                      required
-                    />
-                  </div>
+              <div className="grid lg:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">English Category</label>
+                  <input
+                    name="category_eng"
+                    value={editFormData.category_eng}
+                    onChange={(e) => setEditFormData({ ...editFormData, category_eng: e.target.value })}
+                    className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+                    required
+                  />
                 </div>
+                <div>
+                  <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Arabic Category</label>
+                  <input
+                    name="category_arb"
+                    value={editFormData.category_arb}
+                    onChange={(e) => setEditFormData({ ...editFormData, category_arb: e.target.value })}
+                    className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+                    dir="rtl"
+                    required
+                  />
+                </div>
+              </div>
 
-                {/* Description Fields */}
-                <div className="space-y-6">
-                  <div className="space-y-2">
-                    <label className="block text-sm font-semibold text-gray-300 uppercase tracking-wider">
-                      English Description
-                    </label>
-                    <textarea
-                      name="eng_description"
-                      value={editFormData.eng_description}
-                      onChange={handleEditChange}
-                      rows={6}
-                      className="w-full px-4 py-3 bg-[#1a1a1a] border-2 border-[#ffd17a]/20 text-white focus:outline-none focus:border-[#ffd17a] transition-colors resize-none"
-                      required
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="block text-sm font-semibold text-gray-300 uppercase tracking-wider text-right">
-                      Arabic Description
-                    </label>
-                    <textarea
-                      name="arabic_description"
-                      value={editFormData.arabic_description}
-                      onChange={handleEditChange}
-                      rows={6}
-                      className="w-full px-4 py-3 bg-[#1a1a1a] border-2 border-[#ffd17a]/20 text-white focus:outline-none focus:border-[#ffd17a] transition-colors resize-none text-right"
-                      required
-                    />
-                  </div>
-                </div>
+              <div>
+                <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">English Description</label>
+                <textarea
+                  name="eng_description"
+                  value={editFormData.eng_description}
+                  onChange={(e) => setEditFormData({ ...editFormData, eng_description: e.target.value })}
+                  rows={4}
+                  className="w-full px-4 py-3 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+                  required
+                />
+              </div>
 
-                {/* Modal Footer */}
-                <div className="flex justify-end space-x-4 pt-6 border-t border-[#ffd17a]/20">
-                  <button
-                    type="button"
-                    onClick={() => setShowEditModal(false)}
-                    className="px-8 py-3 bg-[#1a1a1a] border border-gray-600 text-gray-300 font-semibold uppercase tracking-wider hover:bg-gray-700 hover:text-white transition-colors"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-8 py-3 bg-[#ffd17a] text-black font-bold uppercase tracking-wider hover:bg-[#ffd17a]/90 transition-colors border-2 border-[#ffd17a]"
-                  >
-                    Save Changes
-                  </button>
+              <div>
+                <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Arabic Description</label>
+                <textarea
+                  name="arabic_description"
+                  value={editFormData.arb_description}
+                  onChange={(e) => setEditFormData({ ...editFormData, arb_description: e.target.value })}
+                  rows={4}
+                  className="w-full px-4 py-3 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+                  dir="rtl"
+                  required
+                />
+              </div>
+
+              {editFormData.imageUrl && (
+                <div>
+                  <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Current Image</label>
+                  <img src={editFormData.imageUrl} alt="Current" className="w-32 h-32 object-cover border-2 border-zinc-800" />
                 </div>
-              </form>
+              )}
+
+              <div>
+                <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Image</label>
+                <input
+                  type="file"
+                  onChange={handleEditFileChange}
+                  className="w-full px-4 py-3 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200 file:mr-4 file:py-2 file:px-4 file:border-0 file:bg-[#ffd17a]/20 file:text-[#ffd17a] hover:file:bg-[#ffd17a]/30"
+                />
+              </div>
+
+              {/* Actions */}
+              <div className="flex justify-end gap-4 pt-6 border-t-2 border-zinc-800">
+                <button
+                  type="button"
+                  onClick={() => closeModal(setShowEditModal)}
+                  className="h-12 px-8 border-2 border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-white transition-colors duration-200 uppercase tracking-wider"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="h-12 px-8 bg-[#ffd17a] text-black hover:bg-[#ffd17a]/90 transition-colors duration-200 uppercase tracking-wider font-medium"
+                >
+                  Save Changes
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Add Modal */}
+      {showAddModal && (
+        <div
+          className={`fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 transition-opacity duration-200 ${
+            isModalClosing ? "opacity-0" : "opacity-100"
+          }`}
+        >
+          <div
+            className={`bg-zinc-900 w-full max-w-4xl max-h-[90vh] overflow-y-auto border-2 border-[#ffd17a] transition-all duration-200 ${
+              isModalClosing ? "scale-95" : "scale-100"
+            }`}
+          >
+            {/* Header */}
+            <div className="border-b-2 border-zinc-800 p-6 flex items-center justify-between">
+              <h2 className="text-2xl font-light text-[#ffd17a] uppercase tracking-wider">Add New Blog</h2>
+              <button
+                onClick={() => closeModal(setShowAddModal)}
+                className="text-zinc-400 hover:text-white transition-colors"
+              >
+                <CloseIcon />
+              </button>
             </div>
+
+            {/* Form */}
+            <form onSubmit={handleAddSubmit} className="p-6 space-y-6">
+              <div className="grid lg:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">English Title</label>
+                  <input
+                    value={addFormData.eng_title}
+                    onChange={(e) => handleAddFileChange(e, "eng_title")}
+                    className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Arabic Title</label>
+                  <input
+                    value={addFormData.arabic_title}
+                    onChange={(e) => handleAddFileChange(e, "arabic_title")}
+                    className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+                    dir="rtl"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="grid lg:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">English Category</label>
+                  <input
+                    value={addFormData.category_eng}
+                    onChange={(e) => handleAddFileChange(e, "category_eng")}
+                    className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Arabic Category</label>
+                  <input
+                    value={addFormData.category_arb}
+                    onChange={(e) => handleAddFileChange(e, "category_arb")}
+                    className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+                    dir="rtl"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">English Description</label>
+                <textarea
+                  value={addFormData.eng_description}
+                  onChange={(e) => handleAddFileChange(e, "eng_description")}
+                  rows={4}
+                  className="w-full px-4 py-3 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Arabic Description</label>
+                <textarea
+                  value={addFormData.arabic_description}
+                  onChange={(e) => handleAddFileChange(e, "arabic_description")}
+                  rows={4}
+                  className="w-full px-4 py-3 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+                  dir="rtl"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Image</label>
+                <input
+                  type="file"
+                  onChange={(e) => handleAddFileChange(e, "image")}
+                  className="w-full px-4 py-3 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200 file:mr-4 file:py-2 file:px-4 file:border-0 file:bg-[#ffd17a]/20 file:text-[#ffd17a] hover:file:bg-[#ffd17a]/30"
+                />
+              </div>
+
+              {/* Actions */}
+              <div className="flex justify-end gap-4 pt-6 border-t-2 border-zinc-800">
+                <button
+                  type="button"
+                  onClick={() => closeModal(setShowAddModal)}
+                  className="h-12 px-8 border-2 border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-white transition-colors duration-200 uppercase tracking-wider"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="h-12 px-8 bg-[#ffd17a] text-black hover:bg-[#ffd17a]/90 transition-colors duration-200 uppercase tracking-wider font-medium"
+                >
+                  Add Blog
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}
