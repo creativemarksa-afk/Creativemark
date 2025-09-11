@@ -1,8 +1,10 @@
 
 "use client";
 
+import { t } from "i18next";
 import React, { useState, useEffect } from "react";
 import Swal from "sweetalert2";
+import { useTranslation } from "react-i18next";
 
 
 // Icons
@@ -71,6 +73,7 @@ const ListIcon = () => (
 );
 
 export default function ProjectsPage() {
+  const {t} = useTranslation();
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -366,20 +369,20 @@ Swal.fire({
   return (
     <div className="text-white min-h-screen font-mono">
       {/* Header */}
-      <div className="bg-zinc-900 border-b-2 border-[#ffd17a]">
+      <div className=" border-b-2 border-[#ffd17a]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           {/* Top section */}
           <div className="py-8 border-b border-zinc-800">
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
               <div>
                 <h1 className="text-4xl lg:text-5xl font-light text-[#ffd17a] tracking-wider uppercase">
-                  Projects
+                  {t("projects")}
                 </h1>
-                <p className="text-zinc-400 mt-2 font-light">Management Dashboard</p>
+                <p className="text-zinc-400 mt-2 font-light">{t("management-dashboard")}</p>
               </div>
               <div className="flex items-center gap-4">
                 <span className="text-zinc-500 text-sm uppercase tracking-wider">
-                  {filteredProjects.length} Projects
+                  {filteredProjects.length} {t("projects")}
                 </span>
               </div>
             </div>
@@ -393,7 +396,7 @@ Swal.fire({
                 <div className="relative flex-1 max-w-md">
                   <input
                     type="text"
-                    placeholder="SEARCH PROJECTS"
+                    placeholder={t("search-projects")}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     className="w-full h-12 pl-12 pr-4 bg-black border-2 border-zinc-800 text-white placeholder-zinc-600 focus:outline-none focus:border-[#ffd17a] transition-colors duration-200 font-mono tracking-wider uppercase"
@@ -404,7 +407,7 @@ Swal.fire({
 
                 <button className="flex items-center justify-center gap-2 h-12 px-6 border-2 border-zinc-800 text-zinc-400 hover:border-[#ffd17a] hover:text-[#ffd17a] transition-colors duration-200 uppercase tracking-wider">
                   <FilterIcon />
-                  <span className="hidden sm:inline">Filter</span>
+                  <span className="hidden sm:inline">{t("filter")}</span>
                 </button>
               </div>
 
@@ -433,7 +436,7 @@ Swal.fire({
                   className="flex items-center justify-center gap-3 h-12 px-8 bg-[#ffd17a] text-black hover:bg-[#ffd17a]/90 transition-colors duration-200 uppercase tracking-wider font-medium"
                 >
                   <PlusIcon />
-                  <span className="hidden sm:inline">New Project</span>
+                  <span className="hidden sm:inline">{t("new-project")}</span>
                 </button>
               </div>
             </div>

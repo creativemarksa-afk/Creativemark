@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Swal from "sweetalert2";
 import { supabase } from "../../../../lib/supabase/client";
+import { useTranslation } from "react-i18next";
 
 // Icons
 const LockIcon = () => (
@@ -20,6 +21,7 @@ const CloseIcon = () => (
 );
 
 export default function SettingsPage() {
+  const { t } = useTranslation();
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [isModalClosing, setIsModalClosing] = useState(false);
   const [passwordFormData, setPasswordFormData] = useState({ currentPassword: "", newPassword: "", confirmPassword: "" });
@@ -52,15 +54,15 @@ export default function SettingsPage() {
     setError(null);
 
     if (!user) {
-      Swal.fire({ title: "Error!", text: "User not logged in", icon: "error", background: "#2a2a2a", color: "#fff" });
+      Swal.fire({ title: t("error"), text: t("errorUserNotLoggedIn"), icon: "error", background: "#2a2a2a", color: "#fff" });
       setLoading(false);
       return;
     }
 
     const { currentPassword, newPassword, confirmPassword } = passwordFormData;
     if (newPassword !== confirmPassword) {
-      setError("New password and confirmation do not match");
-      Swal.fire({ title: "Error!", text: "New password and confirmation do not match", icon: "error", background: "#2a2a2a", color: "#fff" });
+      setError(t("errorPasswordMismatch"));
+      Swal.fire({ title: t("error"), text: t("errorPasswordMismatch"), icon: "error", background: "#2a2a2a", color: "#fff" });
       setLoading(false);
       return;
     }
@@ -68,18 +70,18 @@ export default function SettingsPage() {
     try {
       // Re-authenticate user
       const { error: signInError } = await supabase.auth.signInWithPassword({ email: user.email, password: currentPassword });
-      if (signInError) throw new Error("Current password is incorrect");
+      if (signInError) throw new Error(t("errorPasswordMismatch"));
 
       // Update password
       const { error: updateError } = await supabase.auth.updateUser({ password: newPassword });
       if (updateError) throw new Error(updateError.message);
 
-      Swal.fire({ title: "Success!", text: "Password updated successfully.", icon: "success", background: "#2a2a2a", color: "#fff" });
+      Swal.fire({ title: t("successPasswordUpdated"), text: t("successPasswordUpdated"), icon: "success", background: "#2a2a2a", color: "#fff" });
       setPasswordFormData({ currentPassword: "", newPassword: "", confirmPassword: "" });
       closeModal();
     } catch (err) {
       setError(err.message);
-      Swal.fire({ title: "Error!", text: err.message, icon: "error", background: "#2a2a2a", color: "#fff" });
+      Swal.fire({ title: t("error"), text: err.message, icon: "error", background: "#2a2a2a", color: "#fff" });
     } finally {
       setLoading(false);
     }
@@ -93,7 +95,7 @@ export default function SettingsPage() {
             <div className="w-16 h-16 border-4 border-zinc-800 border-t-[#ffd17a] animate-spin"></div>
             <div className="absolute inset-0 w-16 h-16 border-4 border-transparent border-r-[#ffd17a] animate-spin animation-delay-150"></div>
           </div>
-          <p className="text-2xl text-[#ffd17a] font-light tracking-wider">LOADING</p>
+          <p className="text-2xl text-[#ffd17a] font-light tracking-wider">{t("loading")}</p>
         </div>
       </div>
     );
@@ -103,8 +105,8 @@ export default function SettingsPage() {
     return (
       <div className="flex justify-center items-center min-h-screen px-4">
         <div className="text-center max-w-md">
-          <p className="text-red-400 text-lg sm:text-xl mb-4">Error: {error}</p>
-          <button onClick={() => window.location.reload()} className="px-6 py-3 bg-[#ffd17a] text-black font-semibold hover:bg-[#ffd17a]/90 transition-colors uppercase tracking-wider">Retry</button>
+          <p className="text-red-400 text-lg sm:text-xl mb-4">{t("error")}: {error}</p>
+          <button onClick={() => window.location.reload()} className="px-6 py-3 bg-[#ffd17a] text-black font-semibold hover:bg-[#ffd17a]/90 transition-colors uppercase tracking-wider">{t("retry")}</button>
         </div>
       </div>
     );
@@ -116,11 +118,11 @@ export default function SettingsPage() {
       <div className="bg-zinc-900 border-b-2 border-[#ffd17a]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div>
-            <h1 className="text-4xl lg:text-5xl font-light text-[#ffd17a] tracking-wider uppercase">Settings</h1>
-            <p className="text-zinc-400 mt-2 font-light">Management Dashboard</p>
+            <h1 className="text-4xl lg:text-5xl font-light text-[#ffd17a] tracking-wider uppercase">{t("settings")}</h1>
+            <p className="text-zinc-400 mt-2 font-light">{t("managementDashboard")}</p>
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-zinc-500 text-sm uppercase tracking-wider">Account Settings</span>
+            <span className="text-zinc-500 text-sm uppercase tracking-wider">{t("accountSettings")}</span>
           </div>
         </div>
       </div>
@@ -128,16 +130,16 @@ export default function SettingsPage() {
       {/* Controls */}
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-6 flex justify-end">
         <button onClick={() => setShowPasswordModal(true)} className="flex items-center justify-center gap-3 h-12 px-8 bg-[#ffd17a] text-black hover:bg-[#ffd17a]/90 transition-colors duration-200 uppercase tracking-wider font-medium">
-          <LockIcon /> <span className="hidden sm:inline">Change Password</span>
+          <LockIcon /> <span className="hidden sm:inline">{t("changePassword")}</span>
         </button>
       </div>
 
       {/* Content */}
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
         <div className="bg-zinc-900 border-2 border-zinc-800 p-6">
-          <h2 className="text-2xl font-light text-[#ffd17a] mb-4 uppercase tracking-wider">Account Settings</h2>
-          <p className="text-zinc-400 mb-4">Manage your account settings, including password changes.</p>
-          <button onClick={() => setShowPasswordModal(true)} className="h-12 px-6 bg-[#ffd17a] text-black hover:bg-[#ffd17a]/90 transition-colors duration-200 uppercase tracking-wider font-medium">Change Password</button>
+          <h2 className="text-2xl font-light text-[#ffd17a] mb-4 uppercase tracking-wider">{t("accountSettings")}</h2>
+          <p className="text-zinc-400 mb-4">{t("manageAccountSettings")}</p>
+          <button onClick={() => setShowPasswordModal(true)} className="h-12 px-6 bg-[#ffd17a] text-black hover:bg-[#ffd17a]/90 transition-colors duration-200 uppercase tracking-wider font-medium">{t("changePassword")}</button>
         </div>
       </div>
 
@@ -146,27 +148,27 @@ export default function SettingsPage() {
         <div className={`fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 transition-opacity duration-200 ${isModalClosing ? "opacity-0" : "opacity-100"}`}>
           <div className={`bg-zinc-900 w-full max-w-4xl max-h-[90vh] overflow-y-auto border-2 border-[#ffd17a] transition-all duration-200 ${isModalClosing ? "scale-95" : "scale-100"}`}>
             <div className="border-b-2 border-zinc-800 p-6 flex items-center justify-between">
-              <h2 className="text-2xl font-light text-[#ffd17a] uppercase tracking-wider">Change Password</h2>
+              <h2 className="text-2xl font-light text-[#ffd17a] uppercase tracking-wider">{t("changePassword")}</h2>
               <button onClick={closeModal} className="text-zinc-400 hover:text-white transition-colors"><CloseIcon /></button>
             </div>
 
             <form onSubmit={handlePasswordSubmit} className="p-6 space-y-6">
               <div>
-                <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Current Password</label>
+                <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">{t("currentPassword")}</label>
                 <input type="password" name="currentPassword" value={passwordFormData.currentPassword} onChange={handleInputChange} className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a]" required />
               </div>
               <div>
-                <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">New Password</label>
+                <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">{t("newPassword")}</label>
                 <input type="password" name="newPassword" value={passwordFormData.newPassword} onChange={handleInputChange} className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a]" required />
               </div>
               <div>
-                <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Confirm New Password</label>
+                <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">{t("confirmNewPassword")}</label>
                 <input type="password" name="confirmPassword" value={passwordFormData.confirmPassword} onChange={handleInputChange} className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a]" required />
               </div>
 
               <div className="flex justify-end gap-4 pt-6 border-t-2 border-zinc-800">
-                <button type="button" onClick={closeModal} className="h-12 px-8 border-2 border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-white transition-colors uppercase tracking-wider">Cancel</button>
-                <button type="submit" disabled={loading} className={`h-12 px-8 bg-[#ffd17a] text-black hover:bg-[#ffd17a]/90 transition-colors uppercase tracking-wider font-medium ${loading ? "opacity-50 cursor-not-allowed" : ""}`}>Save Changes</button>
+                <button type="button" onClick={closeModal} className="h-12 px-8 border-2 border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-white transition-colors uppercase tracking-wider">{t("cancel")}</button>
+                <button type="submit" disabled={loading} className={`h-12 px-8 bg-[#ffd17a] text-black hover:bg-[#ffd17a]/90 transition-colors uppercase tracking-wider font-medium ${loading ? "opacity-50 cursor-not-allowed" : ""}`}>{t("saveChanges")}</button>
               </div>
             </form>
           </div>

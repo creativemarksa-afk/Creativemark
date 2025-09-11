@@ -89,7 +89,43 @@
   "admin-login": "تسجيل دخول المسؤول",
   "password": "كلمة المرور",
   "login": "تسجيل الدخول",
-  "loggin-in": "جارٍ تسجيل الدخول…"
+  "loggin-in": "جارٍ تسجيل الدخول…",
+  "dashboard": "لوحة التحكم",
+  "settings": "الإعدادات",
+  "creative-mark": "كرييتف مارك",
+  "logout": "تسجيل الخروج",
+    "management-dashboard": "لوحة إدارة النظام",
+    "new-blog": "مدونة جديدة",
+    "filter": "مرشح",
+    "search-blogs": "البحث عن المدونات",
+        "new-project": "مشروع جديد",
+        "no-projects-found": "لم يتم العثور على مشاريع",
+        "search-projects": "ابحث عن المشاريع",
+  "welcome-back": "مرحبًا بك مرة أخرى، المسؤول!",
+  "total-projects": "إجمالي المشاريع",
+  "completed": "مكتمل",
+  "total-blogs": "إجمالي المدونات",
+  "total-services": "إجمالي الخدمات",
+  "total-countries": "إجمالي الدول",
+  "total-reviews": "إجمالي التقييمات",
+  "loading-dashboard": "جاري تحميل لوحة التحكم...",
+     "managementDashboard": "لوحة التحكم الإدارية",
+    "accountSettings": "إعدادات الحساب",
+    "changePassword": "تغيير كلمة المرور",
+    "currentPassword": "كلمة المرور الحالية",
+    "newPassword": "كلمة المرور الجديدة",
+    "confirmNewPassword": "تأكيد كلمة المرور الجديدة",
+    "manageAccountSettings": "قم بإدارة إعدادات حسابك، بما في ذلك تغيير كلمة المرور.",
+    "cancel": "إلغاء",
+    "saveChanges": "حفظ التغييرات",
+    "errorUserNotLoggedIn": "المستخدم غير مسجل الدخول",
+    "errorPasswordMismatch": "كلمة المرور الجديدة وتأكيدها غير متطابقين",
+    "successPasswordUpdated": "تم تحديث كلمة المرور بنجاح",
+    "error": "خطأ",
+    "retry": "إعادة المحاولة"
+
+
+
 
 
 

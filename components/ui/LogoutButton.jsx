@@ -1,22 +1,25 @@
 "use client";
 import { supabase } from "../../lib/supabase/client";
 import Swal from "sweetalert2";
+import { useTranslation } from "react-i18next";
 
 export default function LogoutButton() {
+  const { t, i18n } = useTranslation();
+
   const handleLogout = async () => {
     const { error } = await supabase.auth.signOut();
 
     if (error) {
       Swal.fire({
         icon: "error",
-        title: "Logout Failed",
+        title: t("logout-failed"),
         text: error.message,
       });
     } else {
       Swal.fire({
         icon: "success",
-        title: "Logged Out",
-        text: "You have been logged out successfully.",
+        title: t("logged-out"),
+        text: t("logout-success-message"),
         timer: 1500,
         showConfirmButton: false,
       });
@@ -27,9 +30,21 @@ export default function LogoutButton() {
   return (
     <button
       onClick={handleLogout}
-      className="px-4 py-2 bg-red-600 font-bold shadow-lg hover:scale-105 transition-transform"
+      className="    
+      px-6 ml-2 py-2 
+          bg-red-600/70 
+          backdrop-blur-sm 
+          text-[#ffd17a] 
+          text-sm font-bold 
+          mt-2
+          shadow-lg 
+          hover:bg-[#ffd17a] 
+          hover:text-white
+          transition-all 
+          duration-300
+        "
     >
-      Logout
+      {t("logout")}
     </button>
   );
 }

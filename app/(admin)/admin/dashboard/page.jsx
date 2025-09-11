@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
-// Icons (same as your version)
+// Icons
 const DashboardIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect width="7" height="9" x="3" y="3" rx="1" />
@@ -51,23 +52,30 @@ const StarIcon = () => (
   </svg>
 );
 
-const App = () => {
+const DashboardPage = () => {
+  const { t, i18n } = useTranslation();
   const [totalProjects, setTotalProjects] = useState(0);
-    const [totalBlogs, setTotalblogs] = useState(0);
-    const [totalReviews, setTotalReviews] = useState(0);
+  const [totalBlogs, setTotalBlogs] = useState(0);
+  const [totalReviews, setTotalReviews] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const fetchProjects = async () => {
+    const fetchData = async () => {
       try {
-        const response = await fetch("/api/projects");
-        const result = await response.json();
-        if (response.ok) {
-          setTotalProjects(result.data.length || 0);
-        } else {
-          throw new Error(result.error || "Failed to fetch projects");
-        }
+        const [projectsRes, blogsRes, reviewsRes] = await Promise.all([
+          fetch("/api/projects"),
+          fetch("/api/blogs"),
+          fetch("/api/reviews"),
+        ]);
+
+        const projects = await projectsRes.json();
+        const blogs = await blogsRes.json();
+        const reviews = await reviewsRes.json();
+
+        setTotalProjects(projects.data?.length || 0);
+        setTotalBlogs(blogs.data?.length || 0);
+        setTotalReviews(reviews.data?.length || 0);
       } catch (err) {
         setError(err.message);
       } finally {
@@ -75,47 +83,7 @@ const App = () => {
       }
     };
 
-    fetchProjects();
-  }, []);
-
-    useEffect(() => {
-    const fetchBlogs = async () => {
-      try {
-        const response = await fetch("/api/blogs");
-        const result = await response.json();
-        if (response.ok) {
-          setTotalblogs(result.data.length || 0);
-        } else {
-          throw new Error(result.error || "Failed to fetch blogs");
-        }
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchBlogs();
-  }, []);
-
-    useEffect(() => {
-    const fetchReviews = async () => {
-      try {
-        const response = await fetch("/api/reviews");
-        const result = await response.json();
-        if (response.ok) {
-          setTotalReviews(result.data.length || 0);
-        } else {
-          throw new Error(result.error || "Failed to fetch Reviews");
-        }
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchReviews();
+    fetchData();
   }, []);
 
   const dashboardData = {
@@ -126,31 +94,36 @@ const App = () => {
     totalReviews,
   };
 
-  if (loading) return  <div className="flex justify-center items-center min-h-screen bg-[#1a1a1a]">
-      <div className="flex flex-col items-center space-y-4">
-        <div className="w-12 h-12 border-4 border-[#ffd17a]/20 border-t-[#ffd17a] animate-spin"></div>
-        <p className="text-xl text-[#ffd17a] font-medium">Loading dashboard...</p>
+  if (loading)
+    return (
+      <div className="flex justify-center items-center min-h-screen bg-[#1a1a1a]">
+        <div className="flex flex-col items-center space-y-4">
+          <div className="w-12 h-12 border-4 border-[#ffd17a]/20 border-t-[#ffd17a] animate-spin"></div>
+          <p className="text-xl text-[#ffd17a] font-medium">{t("loading-dashboard")}</p>
+        </div>
       </div>
-    </div>;
-  if (error) return <p className="text-red-500 p-6">{error}</p>;
+    );
+
+  if (error)
+    return <p className="text-red-500 p-6">{error}</p>;
 
   return (
-    <div className="text-white min-h-screen font-sans p-6 sm:p-8 md:p-12">
+    <div className={`text-white min-h-screen font-sans p-6 sm:p-8 md:p-12 ${i18n.language === "ar" ? "rtl" : "ltr"}`}>
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-center justify-between mb-10">
-        <h1 className="text-4xl font-extrabold text-[#ffd17a]">Dashboard</h1>
-        <p className="text-gray-400 mt-2 sm:mt-0 text-lg font-light">Welcome back, Admin!</p>
+        <h1 className="text-4xl font-extrabold text-[#ffd17a]">{t("dashboard")}</h1>
+        <p className="text-gray-400 mt-2 sm:mt-0 text-lg font-light">{t("welcome-back")}</p>
       </div>
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 mb-10">
         {[
-          { icon: <DashboardIcon />, label: "Total Projects", value: dashboardData.totalProjects },
-          { icon: <CheckCircleIcon />, label: "Completed", value: dashboardData.totalProjects },
-          { icon: <FileTextIcon />, label: "Total Blogs", value: dashboardData.totalBlogs },
-          { icon: <BriefcaseIcon />, label: "Total Services", value: dashboardData.totalServices },
-          { icon: <GlobeIcon />, label: "Total Countries", value: dashboardData.totalCountries },
-          { icon: <StarIcon />, label: "Total Reviews", value: dashboardData.totalReviews },
+          { icon: <DashboardIcon />, label: t("total-projects"), value: dashboardData.totalProjects },
+          { icon: <CheckCircleIcon />, label: t("completed"), value: dashboardData.totalProjects },
+          { icon: <FileTextIcon />, label: t("total-blogs"), value: dashboardData.totalBlogs },
+          { icon: <BriefcaseIcon />, label: t("total-services"), value: dashboardData.totalServices },
+          { icon: <GlobeIcon />, label: t("total-countries"), value: dashboardData.totalCountries },
+          { icon: <StarIcon />, label: t("total-reviews"), value: dashboardData.totalReviews },
         ].map((item, index) => (
           <div
             key={index}
@@ -168,4 +141,4 @@ const App = () => {
   );
 };
 
-export default App;
+export default DashboardPage;

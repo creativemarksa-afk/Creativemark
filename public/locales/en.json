@@ -90,7 +90,45 @@
   "admin-login": "Admin Login",
   "password": "Password",
   "login": "Login",
-  "loggin-in": "Loggin in..."
+  "loggin-in": "Loggin in...",
+  "dashboard": "Dashboard",
+  "settings": "Settings",
+  "creative-mark": "CreativeMark",
+  "logout": "Logout",
+  "management-dashboard": "Management Dashboard",
+    "new-blog": "New Blog",
+    "filter": "Filter",
+    "search-blogs": "Search Blogs",
+    "new-project": "New Projects",
+     "no-projects-found": "No Projects Found",
+      "search-projects": "Search Projects",
+  "welcome-back": "Welcome back, Admin!",
+  "total-projects": "Total Projects",
+  "completed": "Completed",
+  "total-blogs": "Total Blogs",
+  "total-services": "Total Services",
+  "total-countries": "Total Countries",
+  "total-reviews": "Total Reviews",
+  "loading-dashboard": "Loading dashboard...",
+    "managementDashboard": "Management Dashboard",
+    "accountSettings": "Account Settings",
+    "changePassword": "Change Password",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmNewPassword": "Confirm New Password",
+    "manageAccountSettings": "Manage your account settings, including password changes.",
+    "cancel": "Cancel",
+    "saveChanges": "Save Changes",
+    "errorUserNotLoggedIn": "User not logged in",
+    "errorPasswordMismatch": "New password and confirmation do not match",
+    "successPasswordUpdated": "Password updated successfully",
+    "error": "Error",
+    "retry": "Retry"
+
+
+
+    
+
 
   
 

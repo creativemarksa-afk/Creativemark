@@ -3,6 +3,7 @@
 
 import React, { useState, useEffect } from "react";
 import Swal from "sweetalert2";
+import { useTranslation } from "react-i18next";
 
 // Icons
 const ClockIcon = () => (
@@ -87,6 +88,7 @@ const CloseIcon = () => (
 );
 
 export default function BlogPage() {
+  const {t} = useTranslation();
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -356,7 +358,7 @@ export default function BlogPage() {
             <div className="absolute inset-0 w-16 h-16 border-4 border-transparent border-r-[#ffd17a] animate-spin animation-delay-150"></div>
           </div>
           <div className="text-center">
-            <p className="text-2xl text-[#ffd17a] font-light tracking-wider">LOADING</p>
+            <p className="text-2xl text-[#ffd17a] font-light tracking-wider">{t('loading')}</p>
             <div className="flex space-x-1 mt-2">
               <div className="w-2 h-2 bg-[#ffd17a] animate-pulse"></div>
               <div className="w-2 h-2 bg-[#ffd17a] animate-pulse animation-delay-150"></div>
@@ -377,7 +379,7 @@ export default function BlogPage() {
             onClick={() => window.location.reload()}
             className="px-6 py-3 bg-[#ffd17a] text-black font-semibold hover:bg-[#ffd17a]/90 transition-colors uppercase tracking-wider"
           >
-            Retry
+            {t('retry')}
           </button>
         </div>
       </div>
@@ -394,9 +396,9 @@ export default function BlogPage() {
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
               <div>
                 <h1 className="text-4xl lg:text-5xl font-light text-[#ffd17a] tracking-wider uppercase">
-                  Blogs
+                  {t("blogs")}
                 </h1>
-                <p className="text-zinc-400 mt-2 font-light">Management Dashboard</p>
+                <p className="text-zinc-400 mt-2 font-light">{t("management-dashboard")}</p>
               </div>
               <div className="flex items-center gap-4">
                 <span className="text-zinc-500 text-sm uppercase tracking-wider">
@@ -414,7 +416,7 @@ export default function BlogPage() {
                 <div className="relative flex-1 max-w-md">
                   <input
                     type="text"
-                    placeholder="SEARCH BLOGS"
+                    placeholder={t("search-blogs")}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     className="w-full h-12 pl-12 pr-4 bg-black border-2 border-zinc-800 text-white placeholder-zinc-600 focus:outline-none focus:border-[#ffd17a] transition-colors duration-200 font-mono tracking-wider uppercase"
@@ -424,7 +426,7 @@ export default function BlogPage() {
 
                 <button className="flex items-center justify-center gap-2 h-12 px-6 border-2 border-zinc-800 text-zinc-400 hover:border-[#ffd17a] hover:text-[#ffd17a] transition-colors duration-200 uppercase tracking-wider">
                   <FilterIcon />
-                  <span className="hidden sm:inline">Filter</span>
+                  <span className="hidden sm:inline">{t('filter')}</span>
                 </button>
               </div>
 
@@ -453,7 +455,7 @@ export default function BlogPage() {
                   className="flex items-center justify-center gap-3 h-12 px-8 bg-[#ffd17a] text-black hover:bg-[#ffd17a]/90 transition-colors duration-200 uppercase tracking-wider font-medium"
                 >
                   <PlusIcon />
-                  <span className="hidden sm:inline">New Blog</span>
+                  <span className="hidden sm:inline">{t("new-blog")}</span>
                 </button>
               </div>
             </div>
