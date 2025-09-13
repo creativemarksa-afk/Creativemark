@@ -15,27 +15,7 @@ const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // Slides with translation keys
-  const slides = [
-    {
-      image: 'https://images.unsplash.com/photo-1542841671-04281f14849c?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=1920&h=1080&fit=crop',
-      titleKey: 'slide1_title',
-      subtitleKey: 'slide1_subtitle',
-      descriptionKey: 'slide1_description'
-    },
-    {
-      image: 'https://images.unsplash.com/photo-1757120386310-96afbd9bab86?q=80&w=875&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-      titleKey: 'slide2_title',
-      subtitleKey: 'slide2_subtitle',
-      descriptionKey: 'slide2_description'
-    },
-    {
-      image: 'https://images.unsplash.com/photo-1755804110868-7857b0be8113?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-      titleKey: 'slide3_title',
-      subtitleKey: 'slide3_subtitle',
-      descriptionKey: 'slide3_description'
-    }
-  ];
+
 
   // Navigation items dynamically translated
   const navigationItems = [

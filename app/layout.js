@@ -87,7 +87,7 @@ export default function RootLayout({ children }) {
     ],
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+966-123-456-789",
+      telephone: "+966-539683334",
       contactType: "customer service",
       areaServed: "SA",
       availableLanguage: "English",
