@@ -3,45 +3,23 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
-
 const flagsData = [
-  {
-    id: "saudi-arabia",
-    name: "Saudi Arabia",
-    flagImage:
-      "https://upload.wikimedia.org/wikipedia/commons/0/0d/Flag_of_Saudi_Arabia.svg",
-  },
-  {
-    id: "united-arab-emirates",
-    name: "United Arab Emirates",
-    flagImage:
-      "https://upload.wikimedia.org/wikipedia/commons/c/cb/Flag_of_the_United_Arab_Emirates.svg",
-  },
-  {
-    id: "kuwait",
-    name: "Kuwait",
-    flagImage:
-      "https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/kw.svg",
-  },
-  {
-    id: "qatar",
-    name: "Qatar",
-    flagImage:
-      "https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/qa.svg",
-  },
-  {
-    id: "bahrain",
-    name: "Bahrain",
-    flagImage:
-      "https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/bh.svg",
-  },
-  {
-    id: "oman",
-    name: "Oman",
-    flagImage:
-      "https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/om.svg",
-  },
+  { id: "saudi-arabia", name: "Saudi Arabia", flagImage: "https://upload.wikimedia.org/wikipedia/commons/0/0d/Flag_of_Saudi_Arabia.svg" },
+  { id: "united-arab-emirates", name: "United Arab Emirates", flagImage: "https://upload.wikimedia.org/wikipedia/commons/c/cb/Flag_of_the_United_Arab_Emirates.svg" },
+  { id: "kuwait", name: "Kuwait", flagImage: "https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/kw.svg" },
+  { id: "qatar", name: "Qatar", flagImage: "https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/qa.svg" },
+  { id: "bahrain", name: "Bahrain", flagImage: "https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/bh.svg" },
+  { id: "oman", name: "Oman", flagImage: "https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/om.svg" },
+  { id: "united-kingdom", name: "United Kingdom", flagImage: "https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/gb.svg" },
+  { id: "usa", name: "USA", flagImage: "https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/us.svg" },
+  { id: "turkey", name: "Turkey", flagImage: "https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/tr.svg" },
+  { id: "yemen", name: "Yemen", flagImage: "https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/ye.svg" },
+  { id: "canada", name: "Canada", flagImage: "https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/ca.svg" },
+  { id: "malaysia", name: "Malaysia", flagImage: "https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/my.svg" },
+  { id: "china", name: "China", flagImage: "https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/cn.svg" },
+  { id: "egypt", name: "Egypt", flagImage: "https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/eg.svg" },
 ];
+
 
 const CountryFlagsSection = () => {
   const { t } = useTranslation();
