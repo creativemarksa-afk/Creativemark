@@ -10,28 +10,28 @@ const servicesDataRaw = [
     id: 'business-consulting',
     titleKey: 'business-consulting-title',
     descriptionKey: 'business-consulting-desc',
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    image: 'https://res.cloudinary.com/do5garmht/image/upload/v1757761938/Business_Consulting-min_didszs.png',
     category: '01'
   },
   {
     id: 'feasibility-studies',
     titleKey: 'feasibility-studies-title',
     descriptionKey: 'feasibility-studies-desc',
-    image: 'https://plus.unsplash.com/premium_photo-1726743809701-67e8600f7670?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    image: 'https://res.cloudinary.com/do5garmht/image/upload/v1757761969/Feasibility_Studies-min_uarpf9.png',
     category: '02'
   },
   {
     id: 'creative-design',
     titleKey: 'creative-design-title',
     descriptionKey: 'creative-design-desc',
-    image: 'https://plus.unsplash.com/premium_photo-1661284873147-ed893ed67d03?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    image: 'https://res.cloudinary.com/do5garmht/image/upload/v1757761940/Creative_Design-min_a2tkr8.png',
     category: '03'
   },
   {
     id: 'digital-marketing',
     titleKey: 'digital-marketing-title',
     descriptionKey: 'digital-marketing-desc',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1115&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    image: 'https://res.cloudinary.com/do5garmht/image/upload/v1757761939/digital_marketing-min_pxswrn.png',
     category: '04'
   },
 ];

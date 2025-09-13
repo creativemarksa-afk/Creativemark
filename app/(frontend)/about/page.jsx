@@ -6,6 +6,11 @@ import { useTranslation } from 'react-i18next';
 import { TrendingUp, Users, Target, Phone, Mail } from 'lucide-react';
 import CTASection from '../../../components/ui/CTASection';
 
+
+
+
+
+
 // Data for the core VMP (Vision, Mission, Promise) section
 const vmpDataRaw = [
   {

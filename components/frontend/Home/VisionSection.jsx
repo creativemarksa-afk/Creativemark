@@ -12,7 +12,7 @@ const visionDataRaw = [
     titleKey: 'our_vision',
     descriptionKey: 'vision_description',
     icon: TrendingUp,
-    bgImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    bgImage: 'https://res.cloudinary.com/do5garmht/image/upload/v1757755927/riyadh_3-min_mx99ri.png',
     iconColor: 'text-[#ffd17a]'
   },
   {
@@ -20,7 +20,7 @@ const visionDataRaw = [
     titleKey: 'our_mission',
     descriptionKey: 'mission_description',
     icon: TrendingUp,
-    bgImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    bgImage: 'https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png',
     iconColor: 'text-[#ffd17a]'
   },
   {
@@ -28,7 +28,7 @@ const visionDataRaw = [
     titleKey: 'our_promise',
     descriptionKey: 'promise_description',
     icon: Target,
-    bgImage: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    bgImage: 'https://res.cloudinary.com/do5garmht/image/upload/v1757755082/skyscrapper_riyadh_x0uigf.png',
     iconColor: 'text-[#ffd17a]'
   }
 ];
