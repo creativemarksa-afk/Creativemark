@@ -9,7 +9,6 @@ import { useTranslation } from 'react-i18next';
 
 const Navbar = () => {
   const { t, i18n } = useTranslation();
-  const [currentSlide, setCurrentSlide] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [touchStart, setTouchStart] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -27,40 +26,14 @@ const Navbar = () => {
     { name: t("contact"), href: '/contact' }
   ];
 
-  const nextSlide = () => {
-    if (!isAnimating) {
-      setIsAnimating(true);
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-      setTimeout(() => setIsAnimating(false), 1000);
-    }
-  };
+ 
 
-  const prevSlide = () => {
-    if (!isAnimating) {
-      setIsAnimating(true);
-      setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
-      setTimeout(() => setIsAnimating(false), 1000);
-    }
-  };
 
-  const handleTouchStart = (e) => setTouchStart(e.touches[0].clientX);
 
-  const handleTouchEnd = (e) => {
-    if (touchStart === null) return;
-    const touchEnd = e.changedTouches[0].clientX;
-    const difference = touchStart - touchEnd;
-    const swipeThreshold = 50;
 
-    if (difference > swipeThreshold) nextSlide();
-    else if (difference < -swipeThreshold) prevSlide();
 
-    setTouchStart(null);
-  };
 
-  useEffect(() => {
-    const interval = setInterval(nextSlide, 5000);
-    return () => clearInterval(interval);
-  }, []);
+  
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);

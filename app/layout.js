@@ -3,10 +3,7 @@ import "./globals.css";
 
 export const metadata = {
   metadataBase: new URL("https://creativemark.vercel.app"),
-  title: {
-    default: "Creativemark - Empowering Entrepreneurs",
-    template: "%s | Creativemark",
-  },
+  title: { default: "Creativemark - Empowering Entrepreneurs", template: "%s | Creativemark" },
   description:
     "Creativemark empowers startups with company formation, branding, and business growth strategies, offering expert guidance and creative support.",
   keywords: [
@@ -24,14 +21,9 @@ export const metadata = {
   publisher: "Creativemark",
   generator: "Next.js 15",
   applicationName: "Creativemark",
-
   viewport: { width: "device-width", initialScale: 1 },
   robots: { index: true, follow: true, nocache: false },
-
-  alternates: {
-    canonical: "https://creativemark.vercel.app",
-  },
-
+  alternates: { canonical: "https://creativemark.vercel.app" },
   openGraph: {
     title: "Creativemark - Empowering Entrepreneurs",
     description:
@@ -49,7 +41,6 @@ export const metadata = {
     locale: "en_US",
     type: "website",
   },
-
   twitter: {
     card: "summary_large_image",
     title: "Creativemark - Empowering Entrepreneurs",
@@ -61,19 +52,18 @@ export const metadata = {
     site: "@creativemark7",
     creator: "@creativemark7",
   },
-
   icons: {
     icon: "/images/CreativeMarkFavicon.png",
     shortcut: "/images/CreativeMarkFavicon.png",
     apple: "/images/CreativeMarkFavicon.png",
   },
-
   category: "Business Services",
   classification: "Business, Branding, Startups, Growth",
   manifest: "/manifest.json",
 };
 
 export default function RootLayout({ children }) {
+  // JSON-LD structured data for SEO
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -107,11 +97,10 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" dir="ltr">
+    <html lang="en">
       <body className="antialiased text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900">
         {children}
 
-        {/* JSON-LD structured data for SEO */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
