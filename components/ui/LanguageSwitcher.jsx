@@ -22,7 +22,7 @@ export default function LanguageSwitcher() {
   }, [i18n]);
 
   return (
-    <div className="fixed bottom-6 md:bottom-30 right-5 z-50">
+    <div className="fixed bottom-25 md:bottom-30 right-5 z-50">
       <button
         onClick={() => i18n.changeLanguage(isArabic ? "en" : "ar")}
         className="

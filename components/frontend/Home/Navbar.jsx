@@ -91,7 +91,7 @@ const Navbar = () => {
   return (
     <>
       {/* Navbar */}
-      <nav className={`fixed top-0 left-0 w-full z-40 transition-all duration-500 ease-in-out ${scrolled ? 'py-2 bg-black/20 backdrop-blur-lg border-b border-white/10 shadow-2xl' : 'py-4 bg-transparent backdrop-blur-sm'}`}>
+      <nav className={`fixed top-0 left-0 w-full z-40 transition-all duration-500 ease-in-out ${scrolled ? 'py-2 bg-black/20 backdrop-blur-lg border-b border-white/10 shadow-2xl' : 'py-4 bg-transparent'}`}>
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex justify-between items-center h-12 md:h-16">
             <div className="flex-shrink-0 relative group">

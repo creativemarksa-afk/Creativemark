@@ -1,4 +1,22 @@
 {
+ "businessConsultingTitle": "Business Consulting",
+"businessConsultingSubtitle": "Strategic Advice",
+"businessConsultingDescription": "Practical strategies to reach your goals.",
+"creativeDesignTitle": "Creative Design",
+"creativeDesignSubtitle": "Stand Out Visually",
+"creativeDesignDescription": "Logos, websites, and branding that stand out.",
+"feasibilityStudiesTitle": "Feasibility Studies",
+"feasibilityStudiesSubtitle": "Data-Driven Insights",
+"feasibilityStudiesDescription": "Accurate insights for sustainable projects.",
+"digitalMarketingTitle": "Digital Marketing",
+"digitalMarketingSubtitle": "Grow Online",
+"digitalMarketingDescription": "Smart campaigns to grow your presence.",
+"customizedSolutionsTitle": "Customized Solutions",
+"customizedSolutionsSubtitle": "Tailored Services",
+"customizedSolutionsDescription": "Tailored services for your business needs.",
+"globalNetworkTitle": "Global Network",
+"globalNetworkSubtitle": "Worldwide Connections",
+"globalNetworkDescription": "Connections with partners and investors worldwide.",
   "welcome": "Welcome to CreativeMark",
   "about": "About Us",
   "services1": "Web Development",
@@ -123,7 +141,11 @@
     "errorPasswordMismatch": "New password and confirmation do not match",
     "successPasswordUpdated": "Password updated successfully",
     "error": "Error",
-    "retry": "Retry"
+    "retry": "Retry",
+    "sending": "Sending...",
+  "requiredError": "Please fill in all required fields.",
+  "successMessage": "Your message has been sent successfully!",
+  "errorMessage": "Failed to send the message. Please try again."
 
 
 

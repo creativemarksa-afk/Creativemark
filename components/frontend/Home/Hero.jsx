@@ -1,58 +1,56 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ChevronRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
-const slides = [
-  {
-    image: 'https://images.unsplash.com/photo-1542841671-04281f14849c?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=1920&h=1080&fit=crop',
-    title: 'Creative Solutions',
-    subtitle: 'For Your Business',
-    description: 'Web Development • Digital Marketing • Branding'
-  },
-  {
-    image: 'https://images.unsplash.com/photo-1757120386310-96afbd9bab86?q=80&w=875&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    title: '20% Off',
-    subtitle: 'Special Offer',
-    description: 'Limited Time Digital Services Deal'
-  },
-  {
-    image: 'https://images.unsplash.com/photo-1755804110868-7857b0be8113?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    title: 'Innovation',
-    subtitle: 'Meets Design',
-    description: 'Creating Digital Experiences That Matter'
-  },
-  {
-    image: 'https://images.unsplash.com/photo-1542744173-0570b6d2673a?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=1920&h=1080&fit=crop',
-    title: 'Digital Growth',
-    subtitle: 'Starts Here',
-    description: 'SEO • Social Media • Content Creation'
-  },
-  {
-    image: 'https://images.unsplash.com/photo-1557804473-b31c26b7b629?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=1920&h=1080&fit=crop',
-    title: 'Future Ready',
-    subtitle: 'Solutions',
-    description: 'AI Integration • Cloud Services • IoT'
-  },
-  {
-    image: 'https://images.unsplash.com/photo-1504384764586-bb426017cbd7?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=1920&h=1080&fit=crop',
-    title: 'Transform',
-    subtitle: 'Your Business',
-    description: 'Strategy • Innovation • Results'
-  }
-];
 
-const navigationItems = [
-  { name: 'Home', href: '#' },
-  { name: 'Services', href: '#services' },
-  { name: 'Portfolio', href: '#portfolio' },
-  { name: 'About', href: '#about' },
-  { name: 'Contact', href: '#contact' }
-];
+
+
 
 const Hero = () => {
+  const {t} = useTranslation();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [touchStart, setTouchStart] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const slides = [
+  {
+    image: 'https://res.cloudinary.com/do5garmht/image/upload/v1757755082/skyscrapper_riyadh_x0uigf.png',
+    title: t("businessConsultingTitle"),
+    subtitle: t("businessConsultingSubtitle"),
+    description: t("businessConsultingDescription")
+  },
+  {
+    image: 'https://res.cloudinary.com/do5garmht/image/upload/v1757755756/riyadh_2-min_slbxxs.png',
+    title: t("creativeDesignTitle"),
+    subtitle: t("creativeDesignSubtitle"),
+    description: t("creativeDesignDescription")
+  },
+  {
+    image: 'https://res.cloudinary.com/do5garmht/image/upload/v1757755927/riyadh_3-min_mx99ri.png',
+    title: t("feasibilityStudiesTitle"),
+    subtitle: t("feasibilityStudiesSubtitle"),
+    description: t("feasibilityStudiesDescription")
+  },
+  {
+    image: 'https://res.cloudinary.com/do5garmht/image/upload/v1757756599/riyadh_4-min_fe5bbx.png',
+    title: t("digitalMarketingTitle"),
+    subtitle: t("digitalMarketingSubtitle"),
+    description: t("digitalMarketingDescription")
+  },
+  {
+    image: 'https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png',
+    title: t("customizedSolutionsTitle"),
+    subtitle: t("customizedSolutionsSubtitle"),
+    description: t("customizedSolutionsDescription")
+  },
+  {
+    image: 'https://res.cloudinary.com/do5garmht/image/upload/v1757756597/riyadh_6-min_oprfz1.png',
+    title: t("globalNetworkTitle"),
+    subtitle: t("globalNetworkSubtitle"),
+    description: t("globalNetworkDescription")
+  }
+];
 
   const nextSlide = () => {
     if (!isAnimating) {
@@ -136,10 +134,10 @@ const Hero = () => {
                     : 'opacity-0 translate-y-8 absolute'
                 }`}
               >
-                <h1 className="text-4xl md:text-8xl font-bold tracking-tight uppercase leading-none">
+                <h1 className="text-3xl md:text-8xl font-bold tracking-tight uppercase leading-none">
                   {slide.title}
                   <span 
-                    className="block text-2xl md:text-4xl font-light mt-6 tracking-wider"
+                    className="block text-xl md:text-4xl font-light mt-6 tracking-wider"
                     style={{ color: '#ffd17a' }}
                   >
                     {slide.subtitle}

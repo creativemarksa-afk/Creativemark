@@ -1,4 +1,22 @@
 {
+  "businessConsultingTitle": "الاستشارات التجارية",
+"businessConsultingSubtitle": "النصيحة الاستراتيجية",
+"businessConsultingDescription": "استراتيجيات عملية لتحقيق أهدافك.",
+"creativeDesignTitle": "التصميم الإبداعي",
+"creativeDesignSubtitle": "تميز بصرياً",
+"creativeDesignDescription": "شعارات ومواقع وهوية بصرية مميزة.",
+"feasibilityStudiesTitle": "دراسات الجدوى",
+"feasibilityStudiesSubtitle": "رؤى قائمة على البيانات",
+"feasibilityStudiesDescription": "رؤى دقيقة لضمان استدامة المشاريع.",
+"digitalMarketingTitle": "التسويق الرقمي",
+"digitalMarketingSubtitle": "نمو رقمي",
+"digitalMarketingDescription": "حملات ذكية لتعزيز حضورك الرقمي.",
+"customizedSolutionsTitle": "حلول مخصصة",
+"customizedSolutionsSubtitle": "خدمات مصممة",
+"customizedSolutionsDescription": "خدمات مصممة لتلبية احتياجات عملك.",
+"globalNetworkTitle": "شبكة عالمية",
+"globalNetworkSubtitle": "اتصالات حول العالم",
+"globalNetworkDescription": "علاقات مع شركاء ومستثمرين حول العالم.",
   "welcome": "مرحبا بكم في كرييتيف مارك",
   "about": "معلومات عنا",
   "services1": "تطوير المواقع",
@@ -122,7 +140,10 @@
     "errorPasswordMismatch": "كلمة المرور الجديدة وتأكيدها غير متطابقين",
     "successPasswordUpdated": "تم تحديث كلمة المرور بنجاح",
     "error": "خطأ",
-    "retry": "إعادة المحاولة"
+    "retry": "إعادة المحاولة",
+    "requiredError": "يرجى ملء جميع الحقول المطلوبة.",
+    "successMessage": "تم إرسال رسالتك بنجاح!",
+    "errorMessage": "فشل في إرسال الرسالة. حاول مرة أخرى."
 
 
 
