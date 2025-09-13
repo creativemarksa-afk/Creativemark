@@ -127,7 +127,7 @@ const BlogDetailsPage = () => {
             )}
             
             {/* Title */}
-            <h1 className="text-5xl md:text-7xl font-bold uppercase tracking-tight text-white mb-8 leading-tight">
+            <h1 className="text-2xl md:text-7xl font-bold uppercase tracking-tight text-white mb-8 leading-tight">
               {isArabic ? blog.arb_title : blog.eng_title}
             </h1>
             
