@@ -15,7 +15,7 @@ const nextConfig = {
     return [
       {
         source: '/:path*', // This wildcard matches all paths
-        destination: 'https://creativemaark.com/:path*',
+        destination: 'www.creativemaark.com/:path*',
         permanent: true,
       },
     ];
