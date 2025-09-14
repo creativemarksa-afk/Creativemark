@@ -3,9 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
-import logo from '../../../public/images/CreativeMark.png';
+import logo from '../../../public/images/CreativeMarkFavicon.png';
 import LanguageSwitcher from '../../ui/LanguageSwitcher';
 import { useTranslation } from 'react-i18next';
+import Link from 'next/link';
 
 const Navbar = () => {
   const { t, i18n } = useTranslation();
@@ -47,10 +48,17 @@ const Navbar = () => {
       <nav className={`fixed top-0 left-0 w-full z-40 transition-all duration-500 ease-in-out ${scrolled ? 'py-2 bg-black/20 backdrop-blur-lg border-b border-white/10 shadow-2xl' : 'py-4 bg-transparent'}`}>
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex justify-between items-center h-12 md:h-16">
-            <div className="flex-shrink-0 relative group">
-              <Image src={logo} alt="CreativeMark Logo" width={60} height={30} className="filter brightness-110" />
-            </div>
-
+           <div className="flex-shrink-0 relative group">
+  <Link href="/">
+    <Image
+      src={logo}
+      alt="CreativeMark Logo"
+      width={60}
+      height={30}
+      className="filter brightness-110 cursor-pointer"
+    />
+  </Link>
+</div>
             {/* Desktop navigation */}
             <div className="hidden md:flex items-center">
               <div className="flex items-center space-x-1 bg-black/20 backdrop-blur-lg px-6 py-3 border border-white/10 shadow-lg">

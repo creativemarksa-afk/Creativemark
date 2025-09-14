@@ -3,7 +3,7 @@ const nextConfig = {
   i18n: {
     locales: ['en', 'ar'],    // supported languages
     defaultLocale: 'en',      // default language
-    localeDetection: false, // <- add this line
+    localeDetection: false,
 
   },
   images: {

@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useTranslation } from "react-i18next";
 
 const ClientReviewsSection = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [reviewsData, setReviewsData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -17,6 +17,11 @@ const ClientReviewsSection = () => {
   const [isDragging, setIsDragging] = useState(false);
   const [dragStartX, setDragStartX] = useState(0);
   const [dragDelta, setDragDelta] = useState(0);
+
+  const totalCards = reviewsData.length;
+
+  // ✅ detect RTL from i18n
+  const isRTL = i18n.language === "ar";
 
   // Fetch reviews from your API
   useEffect(() => {
@@ -34,8 +39,6 @@ const ClientReviewsSection = () => {
     fetchReviews();
   }, []);
 
-  const totalCards = reviewsData.length;
-
   const getTransformValue = () => {
     if (!carouselRef.current || !reviewsData.length) return "translateX(0)";
     const cardElement = carouselRef.current.querySelector(".review-card");
@@ -43,8 +46,11 @@ const ClientReviewsSection = () => {
     const cardWidth = cardElement.offsetWidth;
     const gap = 32;
     const effectiveIndex = activeIndex % totalCards;
-    const baseTransform = -(effectiveIndex * (cardWidth + gap));
-    return `translateX(${baseTransform + dragDelta}px)`;
+
+    // ✅ in RTL we reverse flex, so keep transform consistent
+    const baseTransform = effectiveIndex * (cardWidth + gap);
+
+    return `translateX(${-baseTransform + dragDelta}px)`;
   };
 
   const handleDragStart = (e) => {
@@ -110,7 +116,7 @@ const ClientReviewsSection = () => {
               ref={carouselRef}
               className={`flex gap-8 ${
                 isDragging ? "" : "transition-transform duration-700 ease-in-out"
-              }`}
+              } ${isRTL ? "flex-row-reverse" : ""}`} // ✅ RTL support
               style={{ transform: getTransformValue() }}
               onMouseDown={handleDragStart}
               onMouseMove={handleDragMove}
@@ -135,8 +141,8 @@ const ClientReviewsSection = () => {
                         <Image
                           src={review.avatar}
                           alt={review.clientName}
-                          layout="fill"
-                          objectFit="cover"
+                          fill
+                          style={{ objectFit: "cover" }}
                         />
                       )}
                     </div>
@@ -167,14 +173,14 @@ const ClientReviewsSection = () => {
         </div>
       </div>
       <div className="flex justify-center mt-12">
-  <Link href='/review#leave_review'
- className="px-6 py-3 bg-[#ffd17a] text-black font-semibold hover:bg-[#e6bf5c] transition">
-  {t("leave_a_review")}
-  </Link>
-</div>
-
+        <Link
+          href="/review#leave_review"
+          className="px-6 py-3 bg-[#ffd17a] text-black font-semibold hover:bg-[#e6bf5c] transition"
+        >
+          {t("leave_a_review")}
+        </Link>
+      </div>
     </section>
-    
   );
 };
 
