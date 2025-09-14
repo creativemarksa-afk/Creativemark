@@ -1,25 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   i18n: {
-    locales: ['en', 'ar'],
-    defaultLocale: 'en',
+    locales: ['en', 'ar'],    // supported languages
+    defaultLocale: 'en',      // default language
     localeDetection: false,
+
   },
   images: {
     domains: ['images.unsplash.com'],
   },
-  reactStrictMode: true,
-  
-  // ADD THIS BLOCK
-  async redirects() {
-    return [
-      {
-        source: '/:path*', // This wildcard matches all paths
-        destination: 'www.creativemaark.com/:path*',
-        permanent: true,
-      },
-    ];
-  },
+  reactStrictMode: true,      // optional, good for dev
 };
 
 export default nextConfig;
