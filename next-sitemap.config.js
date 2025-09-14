@@ -1,7 +1,7 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: "https://creativemark.vercel.app",
-  generateRobotsTxt: true, // automatically generates robots.txt
+  siteUrl: "https://www.creativemaark.com", // NEW domain
+  generateRobotsTxt: true,                  // automatically generates robots.txt
   sitemapSize: 5000,
   changefreq: "weekly",
   priority: 0.7,
@@ -13,12 +13,12 @@ module.exports = {
     policies: [
       {
         userAgent: "*",
-        allow: "/",            // Allow all public pages
-        disallow: ["/admin/", "/login"], // Block admin & login
+        allow: "/",                     // Allow all public pages
+        disallow: ["/admin/", "/login"] // Block admin & login
       },
     ],
     additionalSitemaps: [
-      "https://creativemark.vercel.app/sitemap.xml", // main sitemap
+      "https://www.creativemaark.com/sitemap.xml", // updated main sitemap
     ],
   },
 };
