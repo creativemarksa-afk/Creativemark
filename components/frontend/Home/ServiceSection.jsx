@@ -37,7 +37,7 @@ const servicesDataRaw = [
 ];
 
 const ServicesSection = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
 
@@ -48,15 +48,15 @@ const ServicesSection = () => {
   const [dragStartX, setDragStartX] = useState(0);
   const [dragDelta, setDragDelta] = useState(0);
 
-  // Create translated data
-  const servicesData = servicesDataRaw.map(service => ({
-  ...service,
-  title: t(service.titleKey),
-  description: t(service.descriptionKey),
-}));
-
+  // Use useMemo to prevent re-creation on every render
+  const servicesData = useMemo(() => servicesDataRaw.map(service => ({
+    ...service,
+    title: t(service.titleKey),
+    description: t(service.descriptionKey),
+  })), [t]);
 
   const totalCards = servicesData.length;
+  const isRTL = i18n.dir() === 'rtl';
 
   const startAutoSlide = () => {
     if (isPlaying) {
@@ -69,9 +69,10 @@ const ServicesSection = () => {
   const stopAutoSlide = () => clearInterval(intervalRef.current);
 
   useEffect(() => {
-    startAutoSlide();
+    stopAutoSlide(); // Clear the old interval first
+    startAutoSlide(); // Start a new one with the current state
     return () => stopAutoSlide();
-  }, [isPlaying]);
+  }, [isPlaying, isRTL]); // Added isRTL to dependency array
 
   useEffect(() => {
     if (activeIndex >= totalCards) {
@@ -88,9 +89,18 @@ const ServicesSection = () => {
     if (!carouselRef.current) return 'translateX(0)';
     const cardElement = carouselRef.current.querySelector('.service-card');
     if (!cardElement) return 'translateX(0)';
+
     const cardWidth = cardElement.offsetWidth;
     const gap = 32;
-    return `translateX(${dragDelta - activeIndex * (cardWidth + gap)}px)`;
+    
+    // Adjust transform based on direction
+    let baseTransform = -activeIndex * (cardWidth + gap);
+    if (isRTL) {
+      baseTransform = activeIndex * (cardWidth + gap);
+    }
+
+    const liveTransform = baseTransform + dragDelta;
+    return `translateX(${liveTransform}px)`;
   };
 
   const handleDragStart = (e) => {
@@ -110,11 +120,14 @@ const ServicesSection = () => {
     if (!isDragging) return;
     setIsDragging(false);
     const swipeThreshold = 50;
-    if (dragDelta < -swipeThreshold) {
+    
+    // Invert swipe logic for RTL
+    if ((!isRTL && dragDelta < -swipeThreshold) || (isRTL && dragDelta > swipeThreshold)) {
       setActiveIndex((prev) => prev + 1);
-    } else if (dragDelta > swipeThreshold) {
+    } else if ((!isRTL && dragDelta > swipeThreshold) || (isRTL && dragDelta < -swipeThreshold)) {
       setActiveIndex((prev) => (prev === 0 ? totalCards - 1 : prev - 1));
     }
+
     setDragDelta(0);
     startAutoSlide();
     if (carouselRef.current) carouselRef.current.style.transition = 'transform 700ms ease-in-out';
@@ -131,7 +144,10 @@ const ServicesSection = () => {
   const activeService = servicesData[activeIndex % totalCards];
 
   return (
-    <section className="relative w-full py-24 px-6 bg-[#1a1a1a] min-h-screen overflow-hidden">
+    <section 
+      className="relative w-full py-24 px-6 bg-[#1a1a1a] min-h-screen overflow-hidden"
+      dir={isRTL ? "rtl" : "ltr"} // Add this line to set the direction
+    >
       {/* Background */}
       <div
         className="absolute inset-0 bg-cover bg-center z-0 transition-all duration-1000 ease-out"

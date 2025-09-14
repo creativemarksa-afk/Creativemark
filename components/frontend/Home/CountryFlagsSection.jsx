@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
+
 const flagsData = [
   { id: "saudi-arabia", name: "Saudi Arabia", flagImage: "https://upload.wikimedia.org/wikipedia/commons/0/0d/Flag_of_Saudi_Arabia.svg" },
   { id: "united-arab-emirates", name: "United Arab Emirates", flagImage: "https://upload.wikimedia.org/wikipedia/commons/c/cb/Flag_of_the_United_Arab_Emirates.svg" },
@@ -20,9 +21,8 @@ const flagsData = [
   { id: "egypt", name: "Egypt", flagImage: "https://cdn.jsdelivr.net/gh/hampusborgos/country-flags@main/svg/eg.svg" },
 ];
 
-
 const CountryFlagsSection = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [activeIndex, setActiveIndex] = useState(0);
   const totalCards = flagsData.length;
   const carouselRef = useRef(null);
@@ -31,6 +31,8 @@ const CountryFlagsSection = () => {
   const [isDragging, setIsDragging] = useState(false);
   const [dragStartX, setDragStartX] = useState(0);
   const [dragDelta, setDragDelta] = useState(0);
+
+  const isRTL = i18n.dir() === 'rtl';
 
   const startAutoSlide = () => {
     intervalRef.current = setInterval(() => {
@@ -45,7 +47,7 @@ const CountryFlagsSection = () => {
   useEffect(() => {
     startAutoSlide();
     return () => stopAutoSlide();
-  }, []);
+  }, [isRTL]); // Added isRTL to dependency array to reset the timer on direction change
 
   useEffect(() => {
     if (activeIndex >= totalCards) {
@@ -66,7 +68,11 @@ const CountryFlagsSection = () => {
     const cardWidth = cardElement.offsetWidth;
     const gap = 0;
 
-    const baseTransform = -activeIndex * (cardWidth + gap);
+    let baseTransform = -activeIndex * (cardWidth + gap);
+    if (isRTL) {
+      baseTransform = activeIndex * (cardWidth + gap);
+    }
+    
     const liveTransform = baseTransform + dragDelta;
     return `translateX(${liveTransform}px)`;
   };
@@ -92,14 +98,14 @@ const CountryFlagsSection = () => {
     setIsDragging(false);
 
     const swipeThreshold = 50;
-    if (dragDelta < -swipeThreshold) {
+    
+    // Adjust swipe logic for RTL
+    if ((!isRTL && dragDelta < -swipeThreshold) || (isRTL && dragDelta > swipeThreshold)) {
       setActiveIndex((prevIndex) => prevIndex + 1);
-    } else if (dragDelta > swipeThreshold) {
-      setActiveIndex((prevIndex) =>
-        prevIndex === 0 ? totalCards - 1 : prevIndex - 1
-      );
+    } else if ((!isRTL && dragDelta > swipeThreshold) || (isRTL && dragDelta < -swipeThreshold)) {
+      setActiveIndex((prevIndex) => (prevIndex === 0 ? totalCards - 1 : prevIndex - 1));
     }
-
+    
     setDragDelta(0);
     startAutoSlide();
 
@@ -117,7 +123,10 @@ const CountryFlagsSection = () => {
   };
 
   return (
-    <section className="relative w-full py-20 px-6 bg-[#1a1a1a] min-h-[600px] flex flex-col justify-center items-center overflow-hidden">
+    <section 
+      className="relative w-full py-20 px-6 bg-[#1a1a1a] min-h-[600px] flex flex-col justify-center items-center overflow-hidden"
+      dir={isRTL ? "rtl" : "ltr"} // Set the direction of the section
+    >
       {/* Background Dots/Grid */}
       <div
         className="absolute inset-0 z-0 opacity-10"
