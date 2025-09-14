@@ -69,7 +69,7 @@ const Sidebar = () => {
                 <Link
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className={`flex items-center space-x-4 px-4 py-3 rounded-lg transition-colors duration-200 group ${
+                  className={`flex items-center space-x-4 px-4 py-3 transition-colors duration-200 group ${
                     pathname === item.href
                       ? "bg-[#ffd17a] text-black font-semibold"
                       : "text-gray-400 hover:bg-gray-700/50 hover:text-white"

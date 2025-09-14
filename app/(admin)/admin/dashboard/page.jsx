@@ -96,10 +96,20 @@ const DashboardPage = () => {
 
   if (loading)
     return (
-      <div className="flex justify-center items-center min-h-screen bg-[#1a1a1a]">
-        <div className="flex flex-col items-center space-y-4">
-          <div className="w-12 h-12 border-4 border-[#ffd17a]/20 border-t-[#ffd17a] animate-spin"></div>
-          <p className="text-xl text-[#ffd17a] font-medium">{t("loading-dashboard")}</p>
+        <div className="flex justify-center items-center min-h-screen">
+        <div className="flex flex-col items-center space-y-6">
+          <div className="relative">
+            <div className="w-16 h-16 border-4 border-zinc-800 border-t-[#ffd17a] animate-spin"></div>
+            <div className="absolute inset-0 w-16 h-16 border-4 border-transparent border-r-[#ffd17a] animate-spin animation-delay-150"></div>
+          </div>
+          <div className="text-center">
+            <p className="text-2xl text-[#ffd17a] font-light tracking-wider">{t('loading')}</p>
+            <div className="flex space-x-1 mt-2">
+              <div className="w-2 h-2 bg-[#ffd17a] animate-pulse"></div>
+              <div className="w-2 h-2 bg-[#ffd17a] animate-pulse animation-delay-150"></div>
+              <div className="w-2 h-2 bg-[#ffd17a] animate-pulse animation-delay-300"></div>
+            </div>
+          </div>
         </div>
       </div>
     );

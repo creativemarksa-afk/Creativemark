@@ -73,7 +73,7 @@ const ListIcon = () => (
 );
 
 export default function ProjectsPage() {
-  const {t} = useTranslation();
+  const {t, i18n} = useTranslation();
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -81,8 +81,12 @@ export default function ProjectsPage() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [currentProject, setCurrentProject] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
-  const [viewMode, setViewMode] = useState("grid");
+  const [viewMode, setViewMode] = useState("list");
   const [isModalClosing, setIsModalClosing] = useState(false);
+
+
+    const currentLang = i18n.language; // e.g., "en" or "ar"
+
 
   // Edit form state
   const [editFormData, setEditFormData] = useState({
@@ -149,12 +153,11 @@ export default function ProjectsPage() {
 // Delete Project with SweetAlert2
 const handleDelete = async (id) => {
   Swal.fire({
-    title: "Are you sure?",
-    text: "Do you really want to delete this project?",
-    icon: "warning",
-    showCancelButton: true,
-    confirmButtonText: "Yes, delete it!",
-    cancelButtonText: "Cancel",
+    title: currentLang === "ar" ? "هل أنت متأكد؟" : "Are you sure?",
+  text: currentLang === "ar" ? "هل تريد حذف هذا المشروع بالفعل؟" : "Do you really want to delete this project?",
+      icon: "warning",
+  confirmButtonText: currentLang === "ar" ? "نعم، احذفه!" : "Yes, delete it!",
+  cancelButtonText: currentLang === "ar" ? "إلغاء" : "Cancel",
     reverseButtons: true,
     background: "#2a2a2a",
     color: "#ffffff",
@@ -227,46 +230,49 @@ const handleDelete = async (id) => {
   };
 
   // Handle edit form submission
-  const handleEditSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      const formData = new FormData();
-      formData.append('id', currentProject.id);
-      formData.append('engTitle', editFormData.engTitle);
-      formData.append('arbTitle', editFormData.arbTitle);
-      formData.append('engDescription', editFormData.engDescription);
-      formData.append('arbDescription', editFormData.arbDescription);
-      if (editFormData.mainImageFile) {
-        formData.append('mainImage', editFormData.mainImageFile);
-      }
-      editFormData.galleryFiles.forEach((file, i) => {
-        if (file) {
-          formData.append('gallery', file);
-        }
-      });
+ const handleEditSubmit = async (e) => {
+  e.preventDefault();
+  try {
+    const formData = new FormData();
+    formData.append('id', currentProject.id);
+    formData.append('engTitle', editFormData.engTitle);
+    formData.append('arbTitle', editFormData.arbTitle);
+    formData.append('engDescription', editFormData.engDescription);
+    formData.append('arbDescription', editFormData.arbDescription);
+    if (editFormData.mainImageFile) formData.append('mainImage', editFormData.mainImageFile);
+    editFormData.galleryFiles.forEach((file) => {
+      if (file) formData.append('gallery', file);
+    });
 
-      const response = await fetch('/api/projects', {
-        method: 'PATCH',
-        body: formData,
+    const response = await fetch('/api/projects', { method: 'PATCH', body: formData });
+    const result = await response.json();
+
+    if (response.ok) {
+      setProjects(projects.map((p) => (p.id === currentProject.id ? result.data[0] : p)));
+      closeModal(setShowEditModal);
+      setCurrentProject(null);
+
+      Swal.fire({
+        title: currentLang === "ar" ? "نجاح!" : "Success!",
+        text: currentLang === "ar" ? "تم تحديث المشروع بنجاح." : "Project updated successfully.",
+        icon: "success",
+        background: "#2a2a2a",
+        color: "#ffffff",
       });
-      const result = await response.json();
-      if (response.ok) {
-        setProjects(projects.map((p) => (p.id === currentProject.id ? result.data[0] : p)));
-        closeModal(setShowEditModal);
-        setCurrentProject(null);
-Swal.fire({
-          title: "Success!",
-          text: "Project Updated successfully.",
-          icon: "success",
-          background: "#2a2a2a",
-          color: "#ffffff",
-        });      } else {
-        throw new Error(result.error || 'Failed to update project');
-      }
-    } catch (err) {
-      showAlert("error", "Error", err.message);
+    } else {
+      throw new Error(result.error || (currentLang === "ar" ? 'فشل تحديث المشروع' : 'Failed to update project'));
     }
-  };
+  } catch (err) {
+    Swal.fire({
+      title: currentLang === "ar" ? "خطأ!" : "Error!",
+      text: err.message,
+      icon: "error",
+      background: "#2a2a2a",
+      color: "#ffffff",
+    });
+  }
+};
+
 
   // Handle file changes for add
   const handleAddFileChange = (e, field, index = null) => {
@@ -286,52 +292,55 @@ Swal.fire({
   };
 
   // Add Project Submit
-  const handleAddSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      const formData = new FormData();
-      formData.append('engTitle', addFormData.engTitle);
-      formData.append('arbTitle', addFormData.arbTitle);
-      formData.append('engDescription', addFormData.engDescription);
-      formData.append('arbDescription', addFormData.arbDescription);
-      if (addFormData.mainImage) {
-        formData.append('mainImage', addFormData.mainImage);
-      }
-      addFormData.gallery.forEach((file, i) => {
-        if (file) {
-          formData.append('gallery', file);
-        }
+const handleAddSubmit = async (e) => {
+  e.preventDefault();
+  try {
+    const formData = new FormData();
+    formData.append('engTitle', addFormData.engTitle);
+    formData.append('arbTitle', addFormData.arbTitle);
+    formData.append('engDescription', addFormData.engDescription);
+    formData.append('arbDescription', addFormData.arbDescription);
+    if (addFormData.mainImage) formData.append('mainImage', addFormData.mainImage);
+    addFormData.gallery.forEach((file) => {
+      if (file) formData.append('gallery', file);
+    });
+
+    const response = await fetch('/api/projects', { method: 'POST', body: formData });
+    const result = await response.json();
+
+    if (response.ok) {
+      setProjects([result.data[0], ...projects]);
+      closeModal(setShowAddModal);
+      setAddFormData({
+        engTitle: "",
+        arbTitle: "",
+        engDescription: "",
+        arbDescription: "",
+        mainImage: null,
+        gallery: [null, null, null, null],
       });
 
-      const response = await fetch('/api/projects', {
-        method: 'POST',
-        body: formData,
+      Swal.fire({
+        title: currentLang === "ar" ? "نجاح!" : "Success!",
+        text: currentLang === "ar" ? "تمت إضافة المشروع بنجاح." : "Project added successfully.",
+        icon: "success",
+        background: "#2a2a2a",
+        color: "#ffffff",
       });
-      const result = await response.json();
-      if (response.ok) {
-        setProjects([result.data[0], ...projects]);
-        closeModal(setShowAddModal);
-        setAddFormData({
-          engTitle: "",
-          arbTitle: "",
-          engDescription: "",
-          arbDescription: "",
-          mainImage: null,
-          gallery: [null, null, null, null],
-        });
-Swal.fire({
-          title: "Success!",
-          text: "Project added successfully.",
-          icon: "success",
-          background: "#2a2a2a",
-          color: "#ffffff",
-        });      } else {
-        throw new Error(result.error || 'Failed to add project');
-      }
-    } catch (err) {
-      showAlert("error", "Error", err.message);
+    } else {
+      throw new Error(result.error || (currentLang === "ar" ? 'فشل إضافة المشروع' : 'Failed to add project'));
     }
-  };
+  } catch (err) {
+    Swal.fire({
+      title: currentLang === "ar" ? "خطأ!" : "Error!",
+      text: err.message,
+      icon: "error",
+      background: "#2a2a2a",
+      color: "#ffffff",
+    });
+  }
+};
+
 
   const filteredProjects = projects.filter(
     (p) =>
@@ -347,14 +356,14 @@ Swal.fire({
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center min-h-screen">
+        <div className="flex justify-center items-center min-h-screen">
         <div className="flex flex-col items-center space-y-6">
           <div className="relative">
             <div className="w-16 h-16 border-4 border-zinc-800 border-t-[#ffd17a] animate-spin"></div>
             <div className="absolute inset-0 w-16 h-16 border-4 border-transparent border-r-[#ffd17a] animate-spin animation-delay-150"></div>
           </div>
           <div className="text-center">
-            <p className="text-2xl text-[#ffd17a] font-light tracking-wider">LOADING</p>
+            <p className="text-2xl text-[#ffd17a] font-light tracking-wider">{t('loading')}</p>
             <div className="flex space-x-1 mt-2">
               <div className="w-2 h-2 bg-[#ffd17a] animate-pulse"></div>
               <div className="w-2 h-2 bg-[#ffd17a] animate-pulse animation-delay-150"></div>
@@ -456,7 +465,7 @@ Swal.fire({
                   <div className="relative overflow-hidden h-48">
                     <img 
                       src={project.mainImage} 
-                      alt={project.engTitle}
+                      alt={currentLang === "ar" ? project.arbTitle : project.engTitle}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300"></div>
@@ -465,10 +474,12 @@ Swal.fire({
                   {/* Content */}
                   <div className="p-6">
                     <h3 className="text-xl font-light text-[#ffd17a] mb-2 uppercase tracking-wider">
-                      {project.engTitle}
+                        {currentLang === "ar" ? project.arbTitle : project.engTitle}
+
                     </h3>
                     <p className="text-zinc-400 text-sm mb-4 line-clamp-2">
-                      {project.engDescription}
+                    {currentLang === "ar" ? project.arbDescription : project.engDescription}
+
                     </p>
                     
                     {/* Gallery preview */}
@@ -526,7 +537,7 @@ Swal.fire({
                     <div className="lg:w-64 h-40 lg:h-32 overflow-hidden">
                       <img 
                         src={project.mainImage} 
-                        alt={project.engTitle}
+                        alt={currentLang === "ar" ? project.arbTitle : project.engTitle}
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -536,10 +547,12 @@ Swal.fire({
                       <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                         <div className="flex-1">
                           <h3 className="text-2xl font-light text-[#ffd17a] mb-2 uppercase tracking-wider">
-                            {project.engTitle}
+                           {currentLang === "ar" ? project.arbTitle : project.engTitle}
+
                           </h3>
                           <p className="text-zinc-400 mb-4 line-clamp-2">
-                            {project.engDescription}
+                                                {currentLang === "ar" ? project.arbDescription : project.engDescription}
+
                           </p>
                           
                           {/* Gallery */}

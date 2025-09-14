@@ -1,4 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
+import { generateSlug } from "../../../lib/slugify";
+
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
@@ -20,6 +22,7 @@ export async function POST(req) {
 
     let imageUrl = null;
 
+    // ✅ Handle image upload
     if (file) {
       const fileExt = file.name.split(".").pop();
       const fileName = `${Date.now()}.${fileExt}`;
@@ -39,6 +42,14 @@ export async function POST(req) {
       imageUrl = urlData.publicUrl;
     }
 
+    // ✅ Get existing slugs
+    const { data: blogs } = await supabase.from("blogs").select("slug");
+    const existingSlugs = blogs.map((b) => b.slug);
+
+    // ✅ Generate unique slug from English title
+    const slug = generateSlug(engTitle, existingSlugs);
+
+    // ✅ Insert into Supabase
     const { data, error } = await supabase
       .from("blogs")
       .insert([
@@ -50,6 +61,7 @@ export async function POST(req) {
           category_eng: engCat,
           category_arb: arbCat,
           image: imageUrl,
+          slug, // <---- NEW
         },
       ])
       .select();

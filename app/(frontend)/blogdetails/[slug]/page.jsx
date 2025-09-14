@@ -15,9 +15,10 @@ const BlogDetailsPage = () => {
   useEffect(() => {
     const fetchBlog = async () => {
       try {
-        const res = await fetch(`/api/blogs/${params.id}`);
+        const res = await fetch(`/api/blogs/${params.slug}`);
         if (!res.ok) throw new Error(t("Failed to fetch blog"));
         const json = await res.json();
+        console.log(json.data)
         setBlog(json.data || null);
       } catch (err) {
         console.error(err);
@@ -27,7 +28,7 @@ const BlogDetailsPage = () => {
       }
     };
     fetchBlog();
-  }, [params.id, t]);
+  }, [params.slug, t]);
 
   const isArabic = i18n.language === "ar";
   const currentUrl = typeof window !== 'undefined' ? window.location.href : '';
@@ -127,7 +128,7 @@ const BlogDetailsPage = () => {
             )}
             
             {/* Title */}
-            <h1 className="text-2xl md:text-7xl font-bold uppercase tracking-tight text-white mb-8 leading-tight">
+            <h1 className="text-2xl md:text-5xl font-bold uppercase tracking-tight text-white mb-8 leading-tight">
               {isArabic ? blog.arb_title : blog.eng_title}
             </h1>
             

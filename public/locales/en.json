@@ -59,7 +59,7 @@
   "send_message": "Send Message",
   "success_message": "Your message has been sent successfully! We will get back to you soon.",
   "error_message": "An error occurred while sending your message. Please try again.",
-  "loading": "Sending...",
+  "loading": "Loading",
   "admin": "Admin",
   "category": "Category",
   "our_blog": "Our Blog",

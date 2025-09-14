@@ -88,7 +88,7 @@ const CloseIcon = () => (
 );
 
 export default function BlogPage() {
-  const {t} = useTranslation();
+  const {t, i18n} = useTranslation();
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -96,10 +96,14 @@ export default function BlogPage() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [currentBlog, setCurrentBlog] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
-  const [viewMode, setViewMode] = useState("grid");
+  const [viewMode, setViewMode] = useState("list");
   const [isModalClosing, setIsModalClosing] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const blogsPerPage = 8;
+
+
+  const currentLang = i18n.language; // e.g., "en" or "ar"
+
 
   // Edit form state
   const [editFormData, setEditFormData] = useState({
@@ -335,13 +339,14 @@ export default function BlogPage() {
     }
   };
 
-  const filteredBlogs = blogs.filter(
-    (b) =>
-      b.eng_title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      b.arabic_title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      b.category_eng.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      b.category_arb.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+const filteredBlogs = blogs.filter(
+  (b) =>
+    b.eng_title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    b.arabic_title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    b.category_eng?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    b.category_arb?.toLowerCase().includes(searchTerm.toLowerCase())
+);
+
 
   const totalPages = Math.ceil(filteredBlogs.length / blogsPerPage);
   const paginatedBlogs = filteredBlogs.slice(
@@ -402,7 +407,7 @@ export default function BlogPage() {
               </div>
               <div className="flex items-center gap-4">
                 <span className="text-zinc-500 text-sm uppercase tracking-wider">
-                  {filteredBlogs.length} Blogs
+                  {filteredBlogs.length} {t("blogs")}
                 </span>
               </div>
             </div>
@@ -483,17 +488,17 @@ export default function BlogPage() {
 
                   {/* Content */}
                   <div className="p-6">
-                    <h3 className="text-xl font-light text-[#ffd17a] mb-2 uppercase tracking-wider">
-                      {blog.eng_title}
+                    <h3 className="text-base font-light text-[#ffd17a] mb-2 uppercase tracking-wider">
+  {currentLang === "ar" ? blog.arb_title : blog.eng_title}
                     </h3>
                     <p className="text-zinc-400 text-sm mb-4 line-clamp-2">
-                      {blog.eng_description}
+  {currentLang === "ar" ? blog.arb_description : blog.eng_description}
                     </p>
 
                     {/* Category */}
                     <div className="flex gap-2 mb-4">
                       <span className="inline-block px-3 py-1 bg-[#ffd17a]/10 border border-[#ffd17a]/30 text-[#ffd17a] text-xs font-medium uppercase tracking-wider">
-                        {blog.category_eng}
+  {currentLang === "ar" ? blog.category_arb : blog.category_eng}
                       </span>
                     </div>
 
@@ -543,16 +548,16 @@ export default function BlogPage() {
                       <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                         <div className="flex-1">
                           <h3 className="text-2xl font-light text-[#ffd17a] mb-2 uppercase tracking-wider">
-                            {blog.eng_title}
+  {currentLang === "ar" ? blog.arb_title : blog.eng_title}
                           </h3>
                           <p className="text-zinc-400 mb-4 line-clamp-2">
-                            {blog.eng_description}
+  {currentLang === "ar" ? blog.arb_description : blog.eng_description}
                           </p>
 
                           {/* Category */}
                           <div className="flex gap-2 mb-4">
                             <span className="inline-block px-3 py-1 bg-[#ffd17a]/10 border border-[#ffd17a]/30 text-[#ffd17a] text-xs font-medium uppercase tracking-wider">
-                              {blog.category_eng}
+  {currentLang === "ar" ? blog.category_arb : blog.category_eng}
                             </span>
                           </div>
                         </div>

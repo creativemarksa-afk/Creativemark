@@ -8,6 +8,7 @@ const BlogsPage = () => {
   const { t, i18n } = useTranslation();
   const [blogPosts, setBlogPosts] = useState([]);
   const [postsToShow, setPostsToShow] = useState(6);
+  const [loading, setLoading] = useState(true); // added
 
   const isArabic = i18n.language === "ar";
 
@@ -16,9 +17,12 @@ const BlogsPage = () => {
       try {
         const res = await fetch("/api/blogs", { method: "GET" });
         const data = await res.json();
+        console.log(data.data)
         setBlogPosts(data.data || []);
       } catch (err) {
         console.error("Error fetching blogs:", err);
+      } finally {
+        setLoading(false); // stop loading
       }
     }
     fetchBlogs();
@@ -26,6 +30,17 @@ const BlogsPage = () => {
 
   const visiblePosts = blogPosts.slice(0, postsToShow);
   const handleLoadMore = () => setPostsToShow((prev) => prev + 3);
+
+  if (loading) {
+    return (
+      <div className="bg-[#1a1a1a] min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-[#ffd17a] border-t-transparent animate-spin mx-auto mb-4"></div>
+          <p className="text-white text-xl">{t("Loading...")}</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-[#1a1a1a] text-white" dir={isArabic ? "rtl" : "ltr"}>
@@ -68,8 +83,8 @@ const BlogsPage = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {visiblePosts.map((post) => (
               <Link
-                key={post.id}
-                href={`/blogdetails/${post.id}`}
+                key={post.slug}
+                href={`/blogdetails/${post.slug}`}
                 className="relative group bg-[#2a2a2a] border border-gray-700 hover:border-[#ffd17a] transition-all duration-300 overflow-hidden"
               >
                 <div className="relative h-60 overflow-hidden">

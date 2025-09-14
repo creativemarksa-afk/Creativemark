@@ -55,7 +55,7 @@ const Navbar = () => {
             <div className="hidden md:flex items-center">
               <div className="flex items-center space-x-1 bg-black/20 backdrop-blur-lg px-6 py-3 border border-white/10 shadow-lg">
                 {navigationItems.map((item) => (
-                  <a key={item.name} href={item.href} className="relative group px-4 py-2 text-white/90 hover:text-white text-sm font-semibold transition-all duration-300 uppercase tracking-wider rounded-xl hover:bg-white/10">
+                  <a key={item.name} href={item.href} className="relative group px-4 py-2 text-white/90 hover:text-white text-sm font-semibold transition-all duration-300 uppercase tracking-wider hover:bg-white/10">
                     {item.name}
                     <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-gradient-to-r from-yellow-400 to-orange-400 group-hover:w-full group-hover:left-0 transition-all duration-300"></span>
                   </a>
