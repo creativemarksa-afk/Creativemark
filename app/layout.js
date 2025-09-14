@@ -2,8 +2,8 @@
 import "./globals.css";
 
 export const metadata = {
-  metadataBase: new URL("https://creativemark.vercel.app"),
-  title: { default: "Creativemark - Empowering Entrepreneurs", template: "%s | Creativemark" },
+  metadataBase: new URL("https://www.creativemaark.com"),
+  title: { default: "Creativemaark - Empowering Entrepreneurs", template: "%s | Creativemaark" },
   description:
     "Creativemark empowers startups with company formation, branding, and business growth strategies, offering expert guidance and creative support.",
   keywords: [
@@ -16,19 +16,19 @@ export const metadata = {
     "business registration",
     "creative agency",
   ],
-  authors: [{ name: "Creativemark Team", url: "https://creativemark.vercel.app/" }],
+  authors: [{ name: "Creativemark Team", url: "https://www.creativemaark.com/" }],
   creator: "Creativemark",
   publisher: "Creativemark",
   generator: "Next.js 15",
   applicationName: "Creativemark",
   viewport: { width: "device-width", initialScale: 1 },
   robots: { index: true, follow: true, nocache: false },
-  alternates: { canonical: "https://creativemark.vercel.app" },
+  alternates: { canonical: "https://www.creativemaark.com" }, // updated
   openGraph: {
     title: "Creativemark - Empowering Entrepreneurs",
     description:
       "Creativemark provides expert solutions for company formation, branding, and business growth for startups and entrepreneurs.",
-    url: "https://creativemark.vercel.app/",
+    url: "https://www.creativemaark.com/",
     siteName: "Creativemark",
     images: [
       {
@@ -63,12 +63,11 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  // JSON-LD structured data for SEO
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Creativemark",
-    url: "https://creativemark.vercel.app",
+    url: "https://www.creativemaark.com", // updated
     logo: "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
     sameAs: [
       "https://www.facebook.com/Creativemark",
@@ -88,10 +87,10 @@ export default function RootLayout({ children }) {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Creativemark",
-    url: "https://creativemark.vercel.app",
+    url: "https://www.creativemaark.com", // updated
     potentialAction: {
       "@type": "SearchAction",
-      target: "https://creativemark.vercel.app/search?q={search_term_string}",
+      target: "https://www.creativemaark.com/search?q={search_term_string}", // updated
       "query-input": "required name=search_term_string",
     },
   };
