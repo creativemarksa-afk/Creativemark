@@ -18,7 +18,7 @@ module.exports = {
       },
     ],
     additionalSitemaps: [
-      "https://www.creativemaark.com/sitemap.xml", // updated main sitemap
+      // Only add external sitemaps here if needed
     ],
   },
 };
