@@ -55,8 +55,9 @@ export const metadata = {
   // ✅ Updated Favicon setup
   icons: {
     icon: [
+       { url: "/images/favicon-48x48.png", sizes: "48x48", type: "image/png" },
       { url: "/images/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/images/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+     
     ],
     apple: "/images/apple-touch-icon.png", // 180x180
     other: [
