@@ -85,7 +85,8 @@ const mapEmbedUrl = "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3625.
             </h3>
             <div className="mt-4 border-t border-gray-700 pt-6">
               <div className="aspect-w-16 aspect-h-9 overflow-hidden rounded-lg border border-gray-600">
-                <iframe
+                <a href='https://maps.app.goo.gl/ZYhMnAbW2eoxxQwP6'>
+                   <iframe
                   src={mapEmbedUrl}
                   width="100%"
                   height="150"
@@ -95,6 +96,8 @@ const mapEmbedUrl = "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3625.
                   referrerPolicy="no-referrer-when-downgrade"
                   title="Company Location in Riyadh"
                 ></iframe>
+                </a>
+               
               </div>
               <p className="flex items-center gap-2 text-gray-400 text-sm mt-4">
                 <MapPin size={16} /> Riyadh, Saudi Arabia
