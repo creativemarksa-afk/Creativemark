@@ -23,7 +23,7 @@ export const metadata = {
   applicationName: "Creativemark",
   viewport: { width: "device-width", initialScale: 1 },
   robots: { index: true, follow: true, nocache: false },
-  alternates: { canonical: "https://www.creativemaark.com" }, // updated
+  alternates: { canonical: "https://www.creativemaark.com" },
   openGraph: {
     title: "Creativemark - Empowering Entrepreneurs",
     description:
@@ -52,15 +52,23 @@ export const metadata = {
     site: "@creativemark7",
     creator: "@creativemark7",
   },
+  // ✅ Updated Favicon setup
   icons: {
-    icon: "/images/CreativeMarkFavicon.png",
-    shortcut: "/images/CreativeMarkFavicon.png",
-    apple: "/images/CreativeMarkFavicon.png",
+    icon: [
+      { url: "/images/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/images/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+    ],
+    apple: "/images/apple-touch-icon.png", // 180x180
+    other: [
+      { rel: "android-chrome", url: "/images/android-chrome-192x192.png", sizes: "192x192" },
+      { rel: "android-chrome", url: "/images/android-chrome-512x512.png", sizes: "512x512" },
+    ],
   },
   category: "Business Services",
   classification: "Business, Branding, Startups, Growth",
   manifest: "/manifest.json",
 };
+
 
 export default function RootLayout({ children }) {
   const structuredData = {
