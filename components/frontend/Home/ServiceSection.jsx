@@ -7,32 +7,74 @@ import { useTranslation } from 'react-i18next';
 // Raw data with translation keys
 const servicesDataRaw = [
   {
-    id: 'business-consulting',
-    titleKey: 'business-consulting-title',
-    descriptionKey: 'business-consulting-desc',
-    image: 'https://res.cloudinary.com/do5garmht/image/upload/v1757761938/Business_Consulting-min_didszs.png',
-    category: '01'
+    "id": "establishing-companies",
+    "titleKey": "establishing-companies-title",
+    "descriptionKey": "establishing-companies-desc",
+    "image": "https://res.cloudinary.com/do5garmht/image/upload/v1757950788/Establish_Company-min_yaotoi.png",
+    "category": "01"
   },
   {
-    id: 'feasibility-studies',
-    titleKey: 'feasibility-studies-title',
-    descriptionKey: 'feasibility-studies-desc',
-    image: 'https://res.cloudinary.com/do5garmht/image/upload/v1757761969/Feasibility_Studies-min_uarpf9.png',
-    category: '02'
+    "id": "acquiring-foreign-companies",
+    "titleKey": "acquiring-foreign-companies-title",
+    "descriptionKey": "acquiring-foreign-companies-desc",
+    "image": "https://res.cloudinary.com/do5garmht/image/upload/v1757950785/Acquiring_comoany-min_sakhad.png",
+    "category": "02"
   },
   {
-    id: 'creative-design',
-    titleKey: 'creative-design-title',
-    descriptionKey: 'creative-design-desc',
-    image: 'https://res.cloudinary.com/do5garmht/image/upload/v1757761940/Creative_Design-min_a2tkr8.png',
-    category: '03'
+    "id": "establishing-saudi-companies",
+    "titleKey": "establishing-saudi-companies-title",
+    "descriptionKey": "establishing-saudi-companies-desc",
+    "image": "https://res.cloudinary.com/do5garmht/image/upload/v1757950788/Companu_in_uae-min_vgglaa.png",
+    "category": "03"
   },
   {
-    id: 'digital-marketing',
-    titleKey: 'digital-marketing-title',
-    descriptionKey: 'digital-marketing-desc',
-    image: 'https://res.cloudinary.com/do5garmht/image/upload/v1757761939/digital_marketing-min_pxswrn.png',
-    category: '04'
+    "id": "taxes-and-budgets",
+    "titleKey": "taxes-and-budgets-title",
+    "descriptionKey": "taxes-and-budgets-desc",
+    "image": "https://res.cloudinary.com/do5garmht/image/upload/v1757950786/taxes-min_auuzxe.png",
+    "category": "04"
+  },
+  {
+    "id": "human-resources-and-auditing",
+    "titleKey": "human-resources-and-auditing-title",
+    "descriptionKey": "human-resources-and-auditing-desc",
+    "image": "https://res.cloudinary.com/do5garmht/image/upload/v1757950789/human_resources-min_xnwbhv.png",
+    "category": "05"
+  },
+  {
+    "id": "feasibility-studies",
+    "titleKey": "feasibility-studies-title",
+    "descriptionKey": "feasibility-studies-desc",
+    "image": "https://res.cloudinary.com/do5garmht/image/upload/v1757761969/Feasibility_Studies-min_uarpf9.png",
+    "category": "06"
+  },
+  {
+    "id": "market-research",
+    "titleKey": "market-research-title",
+    "descriptionKey": "market-research-desc",
+    "image": "https://res.cloudinary.com/do5garmht/image/upload/v1757951588/market-min_h9ts8x.png",
+    "category": "07"
+  },
+  {
+    "id": "organizing-investment-tours",
+    "titleKey": "organizing-investment-tours-title",
+    "descriptionKey": "organizing-investment-tours-desc",
+    "image": "https://res.cloudinary.com/do5garmht/image/upload/v1757950788/invester-min_lyv0ok.png",
+    "category": "08"
+  },
+  {
+    "id": "quality-certificates",
+    "titleKey": "quality-certificates-title",
+    "descriptionKey": "quality-certificates-desc",
+    "image": "https://res.cloudinary.com/do5garmht/image/upload/v1757951527/certificates-min_jzglwz.png",
+    "category": "09"
+  },
+  {
+    "id": "providing-suitable-headquarters",
+    "titleKey": "providing-suitable-headquarters-title",
+    "descriptionKey": "providing-suitable-headquarters-desc",
+    "image": "https://res.cloudinary.com/do5garmht/image/upload/v1757951527/headquarter-min_fipxyp.png",
+    "category": "10"
   },
 ];
 

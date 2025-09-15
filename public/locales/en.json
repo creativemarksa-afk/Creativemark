@@ -145,7 +145,30 @@
     "sending": "Sending...",
   "requiredError": "Please fill in all required fields.",
   "successMessage": "Your message has been sent successfully!",
-  "errorMessage": "Failed to send the message. Please try again."
+  "errorMessage": "Failed to send the message. Please try again.",
+  "establishing-companies-title": "Establishing Companies for Citizens, GCC Nationals & Foreign Investors",
+  "establishing-companies-desc": "Comprehensive services for establishing companies in Saudi Arabia for citizens, GCC nationals, and foreign investors.",
+  "acquiring-foreign-companies-title": "Acquiring Foreign Companies",
+  "acquiring-foreign-companies-desc": "Assisting you with acquiring foreign companies in 10 different countries.",
+  "establishing-saudi-companies-title": "Establishing Saudi Companies in the UAE",
+  "establishing-saudi-companies-desc": "Facilitating the establishment of Saudi companies in the United Arab Emirates.",
+  "taxes-and-budgets-title": "Taxes and Budgets",
+  "taxes-and-budgets-desc": "Everything related to taxes and budgets.",
+  "human-resources-and-auditing-title": "Human Resources and Auditing",
+  "human-resources-and-auditing-desc": "Human resources and auditing services.",
+  "market-research-title": "Market Research",
+  "market-research-desc": "Conducting detailed market research.",
+  "organizing-investment-tours-title": "Organizing Investment Tours",
+  "organizing-investment-tours-desc": "Organizing investment tours for investors.",
+  "municipal-licenses-title": "Municipal and Civil Defense Permits",
+  "municipal-licenses-desc": "Obtaining municipal licenses and civil defense permits.",
+  "quality-certificates-title": "Quality Certificates (ISO and others)",
+  "quality-certificates-desc": "Assisting with obtaining quality certificates such as ISO and others.",
+  "providing-suitable-headquarters-title": "Providing Suitable Headquarters",
+  "providing-suitable-headquarters-desc": "Providing suitable office headquarters for companies.",
+  "remote-training-for-employees-title": "Remote Training for Employees",
+  "remote-training-for-employees-desc": "Providing remote training programs for employees."
+}
 
 
 
@@ -156,4 +179,3 @@
 
 
 
-}

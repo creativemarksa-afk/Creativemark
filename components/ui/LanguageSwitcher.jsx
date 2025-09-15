@@ -22,7 +22,7 @@ export default function LanguageSwitcher() {
   }, [i18n]);
 
   return (
-    <div className="fixed bottom-25 md:bottom-30 right-5 z-50">
+    <div className="z-50">
       <button
         onClick={() => i18n.changeLanguage(isArabic ? "en" : "ar")}
         className="
@@ -32,7 +32,6 @@ export default function LanguageSwitcher() {
           backdrop-blur-sm 
           text-[#ffd17a] 
           text-sm font-bold 
-          mt-2
           shadow-lg 
           hover:bg-[#ffd17a] 
           hover:text-white

@@ -24,7 +24,7 @@ const Navbar = () => {
     { name: t("blogs"), href: '/blogs' },
     { name: t("projects"), href: '/projects' },
     { name: t("about"), href: '/about' },
-    { name: t("contact"), href: '/contact' }
+    { name: t("contact"), href: '/contact' },
   ];
 
  
@@ -46,7 +46,7 @@ const Navbar = () => {
     <>
       {/* Navbar */}
       <nav className={`fixed top-0 left-0 w-full z-40 transition-all duration-500 ease-in-out ${scrolled ? 'py-2 bg-black/20 backdrop-blur-lg border-b border-white/10 shadow-2xl' : 'py-4 bg-transparent'}`}>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-6 lg:px-0">
           <div className="flex justify-between items-center h-12 md:h-16">
            <div className="flex-shrink-0 relative group">
   <Link href="/">
@@ -60,16 +60,28 @@ const Navbar = () => {
   </Link>
 </div>
             {/* Desktop navigation */}
-            <div className="hidden md:flex items-center">
-              <div className="flex items-center space-x-1 bg-black/20 backdrop-blur-lg px-6 py-3 border border-white/10 shadow-lg">
-                {navigationItems.map((item) => (
-                  <a key={item.name} href={item.href} className="relative group px-4 py-2 text-white/90 hover:text-white text-sm font-semibold transition-all duration-300 uppercase tracking-wider hover:bg-white/10">
-                    {item.name}
-                    <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-gradient-to-r from-yellow-400 to-orange-400 group-hover:w-full group-hover:left-0 transition-all duration-300"></span>
-                  </a>
-                ))}
-              </div>
-            </div>
+          {/* Desktop navigation */}
+<div className="hidden md:flex items-center">
+  <div className="flex items-center space-x-1 bg-black/20 backdrop-blur-lg px-2 py-3 border border-white/10 shadow-lg">
+    {navigationItems.map((item) => (
+      <a
+        key={item.name}
+        href={item.href}
+        className="relative group px-4 py-2 text-white/90 hover:text-white text-sm font-semibold transition-all duration-300 uppercase tracking-wider hover:bg-white/10"
+      >
+        {item.name}
+        <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-gradient-to-r from-yellow-400 to-orange-400 group-hover:w-full group-hover:left-0 transition-all duration-300"></span>
+      </a>
+    ))}
+
+    {/* Language Switcher styled like nav item */}
+    <div className="relative group px-4 py-2 text-white/90 hover:text-white text-sm font-semibold transition-all duration-300 uppercase tracking-wider hover:bg-white/10 cursor-pointer">
+      <LanguageSwitcher />
+      <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-gradient-to-r from-yellow-400 to-orange-400 group-hover:w-full group-hover:left-0 transition-all duration-300"></span>
+    </div>
+  </div>
+</div>
+
 
             {/* Mobile menu button */}
             <div className="md:hidden flex items-center">
@@ -104,7 +116,6 @@ const Navbar = () => {
             </nav>
           </div>
           <div className="p-6 border-t border-white/10 bg-black/20">
-            <LanguageSwitcher />
             <div className="text-center space-y-2 mt-4">
               <p className="text-white/50 text-sm font-medium">© 2024 CreativeMark</p>
               <p className="text-white/30 text-xs">Crafting Digital Excellence</p>

@@ -143,7 +143,29 @@
     "retry": "إعادة المحاولة",
     "requiredError": "يرجى ملء جميع الحقول المطلوبة.",
     "successMessage": "تم إرسال رسالتك بنجاح!",
-    "errorMessage": "فشل في إرسال الرسالة. حاول مرة أخرى."
+    "errorMessage": "فشل في إرسال الرسالة. حاول مرة أخرى.",
+    "establishing-companies-title": "تأسيس شركات للمواطنين والخليجيين والمستثمرين الأجانب",
+  "establishing-companies-desc": "خدمات متكاملة لتأسيس الشركات في المملكة العربية السعودية للمواطنين، مواطني دول الخليج، والمستثمرين الأجانب.",
+  "acquiring-foreign-companies-title": "الاستحواذ على شركات أجنبية",
+  "acquiring-foreign-companies-desc": "مساعدتك في الاستحواذ على شركات أجنبية في 10 دول مختلفة.",
+  "establishing-saudi-companies-title": "تأسيس شركات سعودية في الإمارات",
+  "establishing-saudi-companies-desc": "تسهيل تأسيس الشركات السعودية في الإمارات العربية المتحدة.",
+  "taxes-and-budgets-title": "الضرائب والميزانيات",
+  "taxes-and-budgets-desc": "كل ما يتعلق بالضرائب والميزانيات.",
+  "human-resources-and-auditing-title": "الموارد البشرية والتدقيق",
+  "human-resources-and-auditing-desc": "خدمات الموارد البشرية والتدقيق.",
+  "market-research-title": "أبحاث السوق",
+  "market-research-desc": "إجراء أبحاث سوق مفصلة (5,000 ريال).",
+  "organizing-investment-tours-title": "تنظيم جولات استثمارية",
+  "organizing-investment-tours-desc": "تنظيم جولات استثمارية للمستثمرين.",
+  "municipal-licenses-title": "التراخيص البلدية والدفاع المدني",
+  "municipal-licenses-desc": "الحصول على التراخيص البلدية وتصاريح الدفاع المدني.",
+  "quality-certificates-title": "شهادات الجودة (ISO وغيرها)",
+  "quality-certificates-desc": "المساعدة في الحصول على شهادات الجودة مثل ISO وغيرها.",
+  "providing-suitable-headquarters-title": "توفير مقار مناسبة",
+  "providing-suitable-headquarters-desc": "توفير مقار عمل مناسبة للشركات.",
+  "remote-training-for-employees-title": "تدريب عن بعد للموظفين",
+  "remote-training-for-employees-desc": "تقديم برامج تدريب عن بعد للموظفين."
 
 
 

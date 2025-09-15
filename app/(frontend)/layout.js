@@ -4,7 +4,6 @@ import Script from "next/script";
 import { useEffect } from "react";
 import Header from "../../components/frontend/Home/Header";
 import Footer from "../../components/frontend/Home/Footer";
-import LanguageSwitcher from "../../components/ui/LanguageSwitcher";
 import WhatsappLink from "../../components/ui/WhatsappLink";
 import { I18nextProvider } from "react-i18next";
 import i18n, { updateDirection } from "../../lib/i18n";
@@ -43,21 +42,13 @@ export default function Layout({ children }) {
         </>
       )}
 
-      {/* Background */}
-      <div className="fixed inset-0 z-0 bg-white dark:bg-gray-950 
-        bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),
-            linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] 
-        dark:bg-[linear-gradient(to_right,#111827_1px,transparent_1px),
-            linear-gradient(to_bottom,#111827_1px,transparent_1px)]
-        bg-[size:40px_40px]">
-        <div className="absolute inset-0 bg-white/50 dark:bg-black/50 backdrop-blur-3xl" />
-      </div>
+      
 
       {/* Main content */}
       <div className="relative z-10 min-h-screen font-sans bg-gray-50 dark:bg-gray-900">
         <Header />
         <main>{children}</main>
-        <LanguageSwitcher />
+       
         <WhatsappLink />
         <Footer />
       </div>
