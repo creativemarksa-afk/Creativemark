@@ -52,12 +52,10 @@ export const metadata = {
     site: "@creativemark7",
     creator: "@creativemark7",
   },
-  // ✅ Updated Favicon setup
   icons: {
     icon: [
-       { url: "/images/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/images/favicon-48x48.png", sizes: "48x48", type: "image/png" },
       { url: "/images/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-     
     ],
     apple: "/images/apple-touch-icon.png", // 180x180
     other: [
@@ -70,13 +68,12 @@ export const metadata = {
   manifest: "/manifest.json",
 };
 
-
 export default function RootLayout({ children }) {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Creativemark",
-    url: "https://www.creativemaark.com", // updated
+    url: "https://www.creativemaark.com",
     logo: "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
     sameAs: [
       "https://www.facebook.com/Creativemark",
@@ -96,19 +93,32 @@ export default function RootLayout({ children }) {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Creativemark",
-    url: "https://www.creativemaark.com", // updated
+    url: "https://www.creativemaark.com",
     potentialAction: {
       "@type": "SearchAction",
-      target: "https://www.creativemaark.com/search?q={search_term_string}", // updated
+      target: "https://www.creativemaark.com/search?q={search_term_string}",
       "query-input": "required name=search_term_string",
     },
   };
 
   return (
     <html lang="en">
+      <head>
+        {/* PWA Manifest */}
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="theme-color" content="#1a73e8" />
+
+        {/* Favicons & Apple Icons */}
+        <link rel="icon" href="/images/favicon-32x32.png" sizes="32x32" />
+        <link rel="icon" href="/images/favicon-48x48.png" sizes="48x48" />
+        <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+        <link rel="icon" href="/images/android-chrome-192x192.png" sizes="192x192" />
+        <link rel="icon" href="/images/android-chrome-512x512.png" sizes="512x512" />
+      </head>
       <body className="antialiased text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900">
         {children}
 
+        {/* Structured Data */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
