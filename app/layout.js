@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata = {
   metadataBase: new URL("https://www.creativemaark.com"),
-  title: { default: "Creativemaark - Empowering Entrepreneurs", template: "%s | Creativemaark" },
+  title: { default: "Creativemark", template: "%s | Creativemark" },
   description:
     "Creativemark empowers startups with company formation, branding, and business growth strategies, offering expert guidance and creative support.",
   keywords: [
@@ -25,7 +25,7 @@ export const metadata = {
   robots: { index: true, follow: true, nocache: false },
   alternates: { canonical: "https://www.creativemaark.com" },
   openGraph: {
-    title: "Creativemark - Empowering Entrepreneurs",
+    title: "Creativemark",
     description:
       "Creativemark provides expert solutions for company formation, branding, and business growth for startups and entrepreneurs.",
     url: "https://www.creativemaark.com/",
@@ -43,7 +43,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Creativemark - Empowering Entrepreneurs",
+    title: "Creativemark",
     description:
       "Company formation, branding, and growth solutions tailored for startups and entrepreneurs.",
     images: [
