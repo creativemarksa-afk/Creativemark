@@ -100,7 +100,7 @@ const mapEmbedUrl = "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3625.
                 <MapPin size={16} /> Riyadh, Saudi Arabia
               </p>
               <a
-                href="https://maps.app.goo.gl/CKc3jMzGE2i4tPbB9" // Replace with an actual Google Maps link to your business
+                href="https://maps.app.goo.gl/ZYhMnAbW2eoxxQwP6" // Replace with an actual Google Maps link to your business
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block mt-2 text-[#ffd17a] hover:text-white transition-colors duration-300 font-semibold uppercase tracking-wider text-sm"

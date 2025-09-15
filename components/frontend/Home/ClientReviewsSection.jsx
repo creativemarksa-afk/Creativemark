@@ -52,7 +52,6 @@ const ClientReviewsSection = () => {
 
     return `translateX(${-baseTransform + dragDelta}px)`;
   };
-
   const handleDragStart = (e) => {
     setIsDragging(true);
     setDragStartX(e.touches ? e.touches[0].clientX : e.clientX);
