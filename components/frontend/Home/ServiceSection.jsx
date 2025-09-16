@@ -234,7 +234,7 @@ const ServicesSection = () => {
             {[...servicesData, ...servicesData].map((service, index) => (
               <div
                 key={`${service.id}-${index}`}
-                className="relative group cursor-pointer flex-shrink-0 w-full md:w-[calc(50%-16px)] lg:w-[calc(25%-24px)] service-card min-h-[400px]"
+                className="relative group cursor-pointer flex-shrink-0 w-full md:w-[calc(50%-16px)] lg:w-[calc(25%-24px)] service-card min-h-[300px]"
               >
                 <div className="relative bg-[#242021] border border-gray-700 h-full overflow-hidden transition-all duration-500 group-hover:bg-[#2a2a2a] group-hover:border-[#ffd17a]">
                   {/* Image */}

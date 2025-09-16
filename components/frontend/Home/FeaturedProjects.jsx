@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Image, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Image, X, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 const FeaturedProjects = () => {
@@ -72,12 +72,12 @@ const FeaturedProjects = () => {
 
   if (loading) {
     return (
-       <div className="flex justify-center items-center min-h-screen bg-[#1a1a1a]">
-      <div className="flex flex-col items-center space-y-4">
-        <div className="w-12 h-12 border-4 border-[#ffd17a]/20 border-t-[#ffd17a] animate-spin"></div>
-        <p className="text-xl text-[#ffd17a] font-medium">Loading Projects...</p>
+      <div className="flex justify-center items-center min-h-screen bg-[#1a1a1a]">
+        <div className="flex flex-col items-center space-y-4">
+          <div className="w-12 h-12 border-4 border-[#ffd17a]/20 border-t-[#ffd17a] animate-spin"></div>
+          <p className="text-xl text-[#ffd17a] font-medium">Loading Projects...</p>
+        </div>
       </div>
-    </div>
     );
   }
 
@@ -133,7 +133,7 @@ const FeaturedProjects = () => {
               <div
                 key={project.id}
                 className={`group relative p-8 lg:p-10 flex flex-col justify-between min-h-[330px] md-min-h-[400px] 
-                  border border-white/20
+                  border border-white/20 rounded-lg
                   transition-all duration-500 ease-out transform cursor-pointer
                   ${
                     activeProject === project.id
@@ -147,7 +147,7 @@ const FeaturedProjects = () => {
                 dir={i18n.language === "ar" ? "rtl" : "ltr"}
               >
                 <div
-                  className={`absolute inset-0 rounded-xl backdrop-blur-md transition-opacity duration-500 
+                  className={`absolute inset-0 rounded-lg backdrop-blur-md transition-opacity duration-500 
                   ${activeProject === project.id ? "opacity-100" : "opacity-0"}`}
                 />
 
@@ -164,7 +164,7 @@ const FeaturedProjects = () => {
                   </div>
 
                   <h3
-                    className={`text-2xl lg:text-4xl font-bold mb-4 transition-all duration-300
+                    className={`text-2xl font-bold mb-4 transition-all duration-300
                       ${
                         activeProject === project.id
                           ? "text-white"
@@ -189,18 +189,19 @@ const FeaturedProjects = () => {
                     {description}
                   </p>
                 </div>
-
-                <div
-                  className={`absolute top-6 right-6 w-8 h-8 rounded-full border border-white/30 
-                  flex items-center justify-center text-sm font-bold transition-all duration-300
-                  ${
-                    activeProject === project.id
-                      ? "bg-white/20 text-white"
-                      : "text-gray-400"
-                  }`}
+                
+                {/* View Gallery Button */}
+                <div 
+                  className={`relative z-10 mt-auto flex items-center gap-2 text-[#ffd17a] 
+                  opacity-0 group-hover:opacity-100 transition-all duration-300 
+                  ${i18n.language === "ar" ? "flex-row-reverse" : ""}`}
                 >
-                  {index + 1}
+                  <span className="text-lg font-bold">
+                    View Gallery
+                  </span>
+                  <ArrowRight className={`transition-transform duration-300 group-hover:translate-x-1 ${i18n.language === "ar" ? "rotate-180" : ""}`} />
                 </div>
+
 
                 <div
                   className={`absolute bottom-0 left-0 h-1 bg-gradient-to-r from-[#ffd17a] to-transparent 
