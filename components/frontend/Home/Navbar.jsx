@@ -83,8 +83,14 @@ const Navbar = () => {
 </div>
 
 
+
             {/* Mobile menu button */}
             <div className="md:hidden flex items-center">
+              {/* Language Switcher styled like nav item */}
+    <div className="md:hidden relative group px-2 py-2 text-white/90 hover:text-white text-sm font-semibold transition-all duration-300 uppercase tracking-wider hover:bg-white/10 cursor-pointer">
+      <LanguageSwitcher />
+      <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-gradient-to-r from-yellow-400 to-orange-400 group-hover:w-full group-hover:left-0 transition-all duration-300"></span>
+    </div>
               <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="relative hover:border-yellow-400/50 text-white transition-all duration-300">
                 {mobileMenuOpen ? <X size={30} /> : <Menu size={30} />}
               </button>
