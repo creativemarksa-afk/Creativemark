@@ -62,7 +62,7 @@ const Navbar = () => {
             {/* Desktop navigation */}
           {/* Desktop navigation */}
 <div className="hidden md:flex items-center">
-  <div className="flex items-center space-x-1 bg-black/20 backdrop-blur-lg px-2 py-3 border border-white/10 shadow-lg">
+  <div className="flex items-center space-x-2 bg-black/20 backdrop-blur-lg px-2 py-3 border border-white/10 shadow-lg">
     {navigationItems.map((item) => (
       <a
         key={item.name}
@@ -79,7 +79,17 @@ const Navbar = () => {
       <LanguageSwitcher />
       <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-gradient-to-r from-yellow-400 to-orange-400 group-hover:w-full group-hover:left-0 transition-all duration-300"></span>
     </div>
+
+     <div>
+      <a href="https://creativemark-bms.vercel.app/" className="relative group px-4 py-2 bg-white/10 text-[#ffd17a] hover:text-white text-sm font-semibold transition-all duration-300 uppercase tracking-wider hover:bg-[#ffd17a] cursor-pointer">
+        {t("register")}
+      </a>
+    </div>
+    
   </div>
+
+    
+
 </div>
 
 
