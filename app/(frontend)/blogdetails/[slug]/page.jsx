@@ -60,18 +60,54 @@ const BlogDetailsPage = () => {
     }
   };
 
-  // Format content with better typography
+  // Format content with better typography and bold the end of each sentence
   const formatContent = (content) => {
     const paragraphs = content
       .split(/\r?\n/)
       .filter((p) => p.trim() !== "")
       .map((p) => p.trim());
 
-    return paragraphs.map((paragraph, idx) => (
-      <p key={idx} className="mb-6 text-gray-200 leading-relaxed text-lg">
-        {paragraph}
-      </p>
-    ));
+    const sentenceRegex = /[^.!?؟،\n]+[.!?؟،]?/g; // supports English and Arabic punctuation
+
+    const renderSentenceWithBoldEnding = (sentence, key) => {
+      const trimmed = sentence.trim();
+      if (!trimmed) return null;
+      // Capture: everything before last word, the last word, and any trailing punctuation/spaces
+      const match = trimmed.match(/^(.*?)(\S+)([.!?؟،]*)$/);
+      if (!match) {
+        return <span key={key}>{trimmed} </span>;
+      }
+      const [, before, lastWord, punctuation] = match;
+      return (
+        <span key={key}>
+          {before}
+          <strong className="font-semibold text-white">{lastWord}{punctuation}</strong>{" "}
+        </span>
+      );
+    };
+
+    const isHeading = (text) => {
+      const wordCount = text.split(/\s+/).filter(Boolean).length;
+      const endsWithPunctuation = /[.!?؟،]$/.test(text);
+      return wordCount > 0 && wordCount <= 10 && !endsWithPunctuation;
+    };
+
+    return paragraphs.map((paragraph, idx) => {
+      if (isHeading(paragraph)) {
+        return (
+          <h2 key={idx} className="mt-10 mb-6 text-2xl md:text-3xl font-bold tracking-tight text-white">
+            {paragraph}
+          </h2>
+        );
+      } else {
+        const sentences = paragraph.match(sentenceRegex) || [paragraph];
+        return (
+          <p key={idx} className="mb-6 text-gray-200 leading-relaxed text-lg">
+            {sentences.map((s, sIdx) => renderSentenceWithBoldEnding(s, `${idx}-${sIdx}`))}
+          </p>
+        );
+      }
+    });
   };
 
   if (loading) {
@@ -128,9 +164,13 @@ const BlogDetailsPage = () => {
             )}
             
             {/* Title */}
-            <h1 className="text-2xl md:text-5xl font-bold uppercase tracking-tight text-white mb-8 leading-tight">
+            <h1 className="text-3xl md:text-6xl font-extrabold tracking-tight text-white mb-6 leading-[1.15]">
               {isArabic ? blog.arb_title : blog.eng_title}
             </h1>
+            {/* Subtitle (optional, derived from category or author for a professional touch) */}
+            <p className="max-w-3xl text-gray-200/90 text-lg md:text-xl mb-8">
+              {isArabic ? blog.category_arb || blog.author : blog.category_eng || blog.author}
+            </p>
             
             {/* Meta Information */}
             <div className={`flex items-center gap-8 text-gray-300 ${isArabic ? "flex-row-reverse" : ""}`}>
