@@ -42,20 +42,6 @@ const servicesDataRaw = [
     "category": "05"
   },
   {
-    "id": "feasibility-studies",
-    "titleKey": "feasibility-studies-title",
-    "descriptionKey": "feasibility-studies-desc",
-    "image": "https://res.cloudinary.com/do5garmht/image/upload/v1757761969/Feasibility_Studies-min_uarpf9.png",
-    "category": "06"
-  },
-  {
-    "id": "market-research",
-    "titleKey": "market-research-title",
-    "descriptionKey": "market-research-desc",
-    "image": "https://res.cloudinary.com/do5garmht/image/upload/v1757951588/market-min_h9ts8x.png",
-    "category": "07"
-  },
-  {
     "id": "organizing-investment-tours",
     "titleKey": "organizing-investment-tours-title",
     "descriptionKey": "organizing-investment-tours-desc",
