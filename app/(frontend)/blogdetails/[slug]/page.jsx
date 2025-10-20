@@ -18,7 +18,16 @@ const BlogDetailsPage = () => {
         const res = await fetch(`/api/blogs/${params.slug}`);
         if (!res.ok) throw new Error(t("Failed to fetch blog"));
         const json = await res.json();
-        console.log(json.data)
+        console.log('Full blog data:', json.data);
+        console.log('All fields:', Object.keys(json.data || {}));
+        console.log('Arabic fields check:', {
+          arb_title: json.data?.arb_title,
+          arb_description: json.data?.arb_description,
+          category_arb: json.data?.category_arb,
+          'arb_title type': typeof json.data?.arb_title,
+          'arb_title === null': json.data?.arb_title === null,
+          'arb_title === undefined': json.data?.arb_title === undefined
+        });
         setBlog(json.data || null);
       } catch (err) {
         console.error(err);
@@ -40,7 +49,7 @@ const BlogDetailsPage = () => {
   };
 
   const shareToTwitter = () => {
-    const text = isArabic ? blog.arb_title : blog.eng_title;
+    const text = isArabic ? getValidValue(blog?.arb_title, blog?.eng_title) : getValidValue(blog?.eng_title, blog?.arb_title);
     const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(currentUrl)}`;
     window.open(url, '_blank', 'width=600,height=400');
   };
@@ -60,54 +69,18 @@ const BlogDetailsPage = () => {
     }
   };
 
-  // Format content with better typography and bold the end of each sentence
+  // Format content with better typography
   const formatContent = (content) => {
     const paragraphs = content
       .split(/\r?\n/)
       .filter((p) => p.trim() !== "")
       .map((p) => p.trim());
 
-    const sentenceRegex = /[^.!?؟،\n]+[.!?؟،]?/g; // supports English and Arabic punctuation
-
-    const renderSentenceWithBoldEnding = (sentence, key) => {
-      const trimmed = sentence.trim();
-      if (!trimmed) return null;
-      // Capture: everything before last word, the last word, and any trailing punctuation/spaces
-      const match = trimmed.match(/^(.*?)(\S+)([.!?؟،]*)$/);
-      if (!match) {
-        return <span key={key}>{trimmed} </span>;
-      }
-      const [, before, lastWord, punctuation] = match;
-      return (
-        <span key={key}>
-          {before}
-          <strong className="font-semibold text-white">{lastWord}{punctuation}</strong>{" "}
-        </span>
-      );
-    };
-
-    const isHeading = (text) => {
-      const wordCount = text.split(/\s+/).filter(Boolean).length;
-      const endsWithPunctuation = /[.!?؟،]$/.test(text);
-      return wordCount > 0 && wordCount <= 10 && !endsWithPunctuation;
-    };
-
-    return paragraphs.map((paragraph, idx) => {
-      if (isHeading(paragraph)) {
-        return (
-          <h2 key={idx} className="mt-10 mb-6 text-2xl md:text-3xl font-bold tracking-tight text-white">
-            {paragraph}
-          </h2>
-        );
-      } else {
-        const sentences = paragraph.match(sentenceRegex) || [paragraph];
-        return (
-          <p key={idx} className="mb-6 text-gray-200 leading-relaxed text-lg">
-            {sentences.map((s, sIdx) => renderSentenceWithBoldEnding(s, `${idx}-${sIdx}`))}
-          </p>
-        );
-      }
-    });
+    return paragraphs.map((paragraph, idx) => (
+      <p key={idx} className="mb-6 text-gray-200 leading-relaxed text-lg">
+        {paragraph}
+      </p>
+    ));
   };
 
   if (loading) {
@@ -137,6 +110,18 @@ const BlogDetailsPage = () => {
     );
   }
 
+  // Helper function to filter out "undefined" strings
+  const getValidValue = (primary, fallback) => {
+    if (primary && primary !== "undefined" && primary.trim() !== "") return primary;
+    if (fallback && fallback !== "undefined" && fallback.trim() !== "") return fallback;
+    return "";
+  };
+
+  // Safe language-aware values to avoid undefined when Arabic fields are missing
+  const title = isArabic ? getValidValue(blog.arb_title, blog.eng_title) : getValidValue(blog.eng_title, blog.arb_title);
+  const description = isArabic ? getValidValue(blog.arb_description, blog.eng_description) : getValidValue(blog.eng_description, blog.arb_description);
+  const category = isArabic ? getValidValue(blog.category_arb, blog.category_eng) : getValidValue(blog.category_eng, blog.category_arb);
+
   return (
     <div className="bg-[#0a0a0a] text-white min-h-screen" dir={isArabic ? "rtl" : "ltr"}>
       {/* Hero Section */}
@@ -154,23 +139,28 @@ const BlogDetailsPage = () => {
         <div className="relative z-20 h-full flex items-end">
           <div className="w-full max-w-7xl mx-auto px-6 pb-16">
             {/* Category Badge */}
-            {blog.category_eng && (
+            {category && (
               <div className="mb-6">
                 <span className="inline-flex items-center gap-2 px-4 py-2 bg-[#ffd17a]/20 border border-[#ffd17a] text-[#ffd17a] text-sm uppercase tracking-wider font-semibold">
                   <Tag size={16} />
-                  {isArabic ? blog.category_arb : blog.category_eng}
+                  {category}
                 </span>
               </div>
             )}
             
             {/* Title */}
-            <h1 className="text-3xl md:text-6xl font-extrabold tracking-tight text-white mb-6 leading-[1.15]">
-              {isArabic ? blog.arb_title : blog.eng_title}
+            <h1 className="text-2xl md:text-5xl font-bold uppercase tracking-tight text-white mb-8 leading-tight">
+              {title || (isArabic ? "العنوان غير متوفر" : "Title not available")}
             </h1>
-            {/* Subtitle (optional, derived from category or author for a professional touch) */}
-            <p className="max-w-3xl text-gray-200/90 text-lg md:text-xl mb-8">
-              {isArabic ? blog.category_arb || blog.author : blog.category_eng || blog.author}
-            </p>
+            
+            {/* Debug info - remove this after fixing */}
+            {isArabic && (!blog.arb_title || blog.arb_title === "undefined") && (
+              <div className="mb-4 p-3 bg-yellow-900/20 border border-yellow-500/30 rounded">
+                <p className="text-yellow-300 text-sm">
+                  ⚠️ Arabic title missing - showing English fallback
+                </p>
+              </div>
+            )}
             
             {/* Meta Information */}
             <div className={`flex items-center gap-8 text-gray-300 ${isArabic ? "flex-row-reverse" : ""}`}>
@@ -247,14 +237,18 @@ const BlogDetailsPage = () => {
           <div className={`flex items-center gap-3 mb-12 text-gray-400 ${isArabic ? "flex-row-reverse" : ""}`}>
             <Clock size={18} />
             <span>
-              {Math.max(1, Math.ceil((isArabic ? blog.arb_description : blog.eng_description).split(' ').length / 200))} {t("min read")}
+              {Math.max(1, Math.ceil((description || '').split(' ').length / 200))} {t("min read")}
             </span>
           </div>
           
           {/* Article Content */}
           <article className="prose prose-invert prose-xl max-w-none">
             <div className="text-gray-200 leading-relaxed">
-              {formatContent(isArabic ? blog.arb_description : blog.eng_description)}
+              {description ? formatContent(description) : (
+                <p className="text-gray-400 italic">
+                  {isArabic ? "المحتوى غير متوفر" : "Content not available"}
+                </p>
+              )}
             </div>
           </article>
         </div>
