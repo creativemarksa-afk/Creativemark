@@ -74,6 +74,9 @@ const mapEmbedUrl = "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3625.
               <li>
                 <a href="/contact" className="text-gray-400 hover:text-white transition-colors duration-300">{t("contact")}</a>
               </li>
+               <li>
+                <a href="/privacy-policy" className="text-gray-400 hover:text-white transition-colors duration-300">{t("privacy_policy")}</a>
+              </li>
             </ul>
           </div>
 
