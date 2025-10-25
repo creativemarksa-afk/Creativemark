@@ -161,7 +161,7 @@ const PrivacyPolicyPage = () => {
             </p>
 
             <div className="flex flex-col md:flex-row justify-center gap-8">
-                <a href="tel:123-456-7890" className="flex items-center justify-center p-4 border border-[#ffd17a]/50 text-white rounded-lg hover:bg-[#ffd17a]/10 transition-colors">
+                <a href="tel:+966539683334" className="flex items-center justify-center p-4 border border-[#ffd17a]/50 text-white rounded-lg hover:bg-[#ffd17a]/10 transition-colors">
                     <Phone size={24} className="text-[#ffd17a] mr-3" />
                     <span className="text-lg font-medium">{t('privacy_policy_phone')}</span>
                 </a>
