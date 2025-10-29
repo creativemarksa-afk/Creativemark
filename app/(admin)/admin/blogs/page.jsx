@@ -70,6 +70,33 @@ const ListIcon = () => (
   </svg>
 );
 
+// Selected Images Preview Component
+const SelectedImagesPreview = ({ images, onRemove }) => (
+  <div>
+    <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Selected Images ({images.length})</label>
+    {images.length > 0 ? (
+      <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-4">
+        {images.map((file, index) => (
+          <div key={`${file.name}-${index}`} className="relative">
+            <img
+              src={URL.createObjectURL(file)}
+              alt={`Preview ${index + 1}`}
+              className="w-full h-20 object-cover border border-zinc-700 rounded"
+            />
+            <button
+              type="button"
+              onClick={() => onRemove(index)}
+              className="absolute -top-2 -right-2 w-6 h-6 bg-red-600 text-white text-xs rounded-full flex items-center justify-center hover:bg-red-700"
+            >
+              ×
+            </button>
+          </div>
+        ))}
+      </div>
+    ) : null}
+  </div>
+);
+
 const CloseIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -217,8 +244,8 @@ const updateEditParagraph = (sectionIndex, paraIndex, field, value) => {
     arb_description: "",
     category_eng: "",
     category_arb: "",
-    imageFile: null,
-    imageUrl: "",
+    imageFiles: [],
+    currentImages: [],
     content: [
       {
         headingEng: "",
@@ -237,7 +264,7 @@ const updateEditParagraph = (sectionIndex, paraIndex, field, value) => {
     arb_description: "",
     category_eng: "",
     category_arb: "",
-    image: null,
+    images: [],
     content: [
       {
         headingEng: "",
@@ -328,6 +355,13 @@ const updateEditParagraph = (sectionIndex, paraIndex, field, value) => {
 
   // Open edit modal
   const handleEdit = (blog) => {
+    let currentImages = [];
+    if (Array.isArray(blog.images)) {
+      currentImages = blog.images;
+    } else if (blog.images) {
+      currentImages = [blog.images];
+    }
+
     setCurrentBlog(blog);
     setEditFormData({
       eng_title: blog.eng_title,
@@ -336,8 +370,8 @@ const updateEditParagraph = (sectionIndex, paraIndex, field, value) => {
       arb_description: blog.arb_description,
       category_eng: blog.category_eng,
       category_arb: blog.category_arb,
-      imageFile: null,
-      imageUrl: blog.image || "",
+      imageFiles: [],
+      currentImages: currentImages,
       content: blog.content && blog.content.length > 0
         ? blog.content
         : [
@@ -354,9 +388,9 @@ const updateEditParagraph = (sectionIndex, paraIndex, field, value) => {
 
   // Handle file changes for edit
   const handleEditFileChange = (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    setEditFormData({ ...editFormData, imageFile: file });
+    const files = Array.from(e.target.files);
+    if (files.length === 0) return;
+    setEditFormData({ ...editFormData, imageFiles: [...editFormData.imageFiles, ...files] });
   };
 
   // Handle edit form submission
@@ -372,8 +406,9 @@ const updateEditParagraph = (sectionIndex, paraIndex, field, value) => {
       formData.append("content", JSON.stringify(editFormData.content));
       formData.append("engCat", editFormData.category_eng);
       formData.append("arbCat", editFormData.category_arb);
-      if (editFormData.imageFile) {
-        formData.append("image", editFormData.imageFile);
+      // ✅ Append all new images
+      if (editFormData.imageFiles && editFormData.imageFiles.length > 0) {
+        editFormData.imageFiles.forEach((file) => formData.append("images", file));
       }
 
       const response = await fetch("/api/blogs", {
@@ -409,9 +444,9 @@ const updateEditParagraph = (sectionIndex, paraIndex, field, value) => {
   // Handle file changes for add
   const handleAddFileChange = (e, field) => {
     if (e.target.type === "file") {
-      const file = e.target.files[0];
-      if (!file) return;
-      setAddFormData({ ...addFormData, image: file });
+      const files = Array.from(e.target.files);
+      if (files.length === 0) return;
+      setAddFormData({ ...addFormData, images: [...addFormData.images, ...files] });
     } else {
       setAddFormData({ ...addFormData, [field]: e.target.value });
     }
@@ -429,9 +464,11 @@ const updateEditParagraph = (sectionIndex, paraIndex, field, value) => {
       formData.append("content", JSON.stringify(addFormData.content));
       formData.append("engCat", addFormData.category_eng);
       formData.append("arbCat", addFormData.category_arb);
-      if (addFormData.image) {
-        formData.append("image", addFormData.image);
-      }
+      
+      // ✅ Append all images
+  if (addFormData.images && addFormData.images.length > 0) {
+    addFormData.images.forEach((file) => formData.append("images", file));
+  }
 
       const response = await fetch("/api/blogs", {
         method: "POST",
@@ -448,7 +485,7 @@ const updateEditParagraph = (sectionIndex, paraIndex, field, value) => {
           arb_description: "",
           category_eng: "",
           category_arb: "",
-          image: null,
+          images: [],
           content: [
             {
               headingEng: "",
@@ -619,7 +656,7 @@ const filteredBlogs = blogs.filter(
                   {/* Image */}
                   <div className="relative overflow-hidden h-48">
                     <img
-                      src={blog.image || "/placeholder.jpg"}
+                      src={(blog.images && blog.images[0]) || "/placeholder.jpg"}
                       alt={blog.eng_title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -676,11 +713,11 @@ const filteredBlogs = blogs.filter(
                   <div className="flex flex-col lg:flex-row gap-6">
                     {/* Image */}
                     <div className="lg:w-64 h-40 lg:h-32 overflow-hidden">
-                      <img
-                        src={blog.image || "/placeholder.jpg"}
-                        alt={blog.eng_title}
-                        className="w-full h-full object-cover"
-                      />
+                    <img
+                      src={(blog.images && blog.images[0]) || "/placeholder.jpg"}
+                      alt={blog.eng_title}
+                      className="w-full h-full object-cover"
+                    />
                     </div>
 
                     {/* Content */}
@@ -858,12 +895,25 @@ const filteredBlogs = blogs.filter(
                 />
               </div>
 
-              {editFormData.imageUrl && (
+              {editFormData.currentImages && editFormData.currentImages.length > 0 && (
                 <div>
-                  <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Current Image</label>
-                  <img src={editFormData.imageUrl} alt="Current" className="w-32 h-32 object-cover border-2 border-zinc-800" />
+                  <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Current Images</label>
+                  <div className="flex gap-4 flex-wrap">
+                    {editFormData.currentImages.map((imageUrl, index) => (
+                      <img key={index} src={imageUrl} alt={`Current ${index + 1}`} className="w-32 h-32 object-cover border-2 border-zinc-800" />
+                    ))}
+                  </div>
                 </div>
               )}
+
+              {/* New images to upload */}
+              <SelectedImagesPreview
+                images={editFormData.imageFiles}
+                onRemove={(index) => {
+                  const newFiles = editFormData.imageFiles.filter((_, i) => i !== index);
+                  setEditFormData({ ...editFormData, imageFiles: newFiles });
+                }}
+              />
 
               {/* Sections for editing structured content */}
               {editFormData.content.map((section, i) => (
@@ -927,10 +977,17 @@ const filteredBlogs = blogs.filter(
               </button>
 
               <div>
-                <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Image</label>
+                <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Add Images</label>
                 <input
                   type="file"
-                  onChange={handleEditFileChange}
+                  multiple
+                  onChange={(e) => {
+                    const files = Array.from(e.target.files);
+                    if (files.length > 0) {
+                      setEditFormData(prev => ({ ...prev, imageFiles: [...prev.imageFiles, ...files] }));
+                      e.target.value = ''; // Clear input after selection
+                    }
+                  }}
                   className="w-full px-4 py-3 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200 file:mr-4 file:py-2 file:px-4 file:border-0 file:bg-[#ffd17a]/20 file:text-[#ffd17a] hover:file:bg-[#ffd17a]/30"
                 />
               </div>
@@ -1128,12 +1185,27 @@ const filteredBlogs = blogs.filter(
           + Add Section
         </button>
 
-        {/* Image */}
+        {/* Images */}
+        <SelectedImagesPreview
+          images={addFormData.images}
+          onRemove={(index) => {
+            const newImages = addFormData.images.filter((_, i) => i !== index);
+            setAddFormData({ ...addFormData, images: newImages });
+          }}
+        />
+
         <div>
-          <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Image</label>
+          <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Add Images</label>
           <input
             type="file"
-            onChange={(e) => handleAddFileChange(e, "image")}
+            multiple
+            onChange={(e) => {
+              const files = Array.from(e.target.files);
+              if (files.length > 0) {
+                setAddFormData(prev => ({ ...prev, images: [...prev.images, ...files] }));
+                e.target.value = ''; // Clear input after selection
+              }
+            }}
             className="w-full px-4 py-3 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200 file:mr-4 file:py-2 file:px-4 file:border-0 file:bg-[#ffd17a]/20 file:text-[#ffd17a] hover:file:bg-[#ffd17a]/30"
           />
         </div>

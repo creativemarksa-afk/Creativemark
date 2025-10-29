@@ -18,16 +18,7 @@ const BlogDetailsPage = () => {
         const res = await fetch(`/api/blogs/${params.slug}`);
         if (!res.ok) throw new Error(t("Failed to fetch blog"));
         const json = await res.json();
-        console.log('Full blog data:', json.data);
-        console.log('All fields:', Object.keys(json.data || {}));
-        console.log('Arabic fields check:', {
-          arb_title: json.data?.arb_title,
-          arb_description: json.data?.arb_description,
-          category_arb: json.data?.category_arb,
-          'arb_title type': typeof json.data?.arb_title,
-          'arb_title === null': json.data?.arb_title === null,
-          'arb_title === undefined': json.data?.arb_title === undefined
-        });
+        console.log('Full blog data:', json.data.images);
         setBlog(json.data || null);
       } catch (err) {
         console.error(err);
@@ -69,38 +60,66 @@ const BlogDetailsPage = () => {
     }
   };
 
-  // Format structured content with headings and paragraphs
-  const formatStructuredContent = (content) => {
-    if (!content || !Array.isArray(content)) return null;
+// Format structured content with headings and paragraphs
+const formatStructuredContent = (content) => {
+  if (!content || !Array.isArray(content)) return null;
 
-    return content.map((section, sectionIdx) => {
-      const heading = isArabic ?
-        (section.headingArb || section.headingEng) :
-        (section.headingEng || section.headingArb);
+  const images = blog?.images || [];
 
-      const paragraphs = isArabic ?
-        (section.paragraphsArb || section.paragraphsEng || []) :
-        (section.paragraphsEng || section.paragraphsArb || []);
+  return content.map((section, sectionIdx) => {
+    const heading = isArabic
+      ? section.headingArb || section.headingEng
+      : section.headingEng || section.headingArb;
 
-      return (
-        <div key={sectionIdx} className="mb-12">
-          {/* Section Heading */}
-          {heading && (
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 uppercase tracking-tight">
-              {heading}
-            </h2>
-          )}
+    const paragraphs = isArabic
+      ? section.paragraphsArb || section.paragraphsEng || []
+      : section.paragraphsEng || section.paragraphsArb || [];
 
-          {/* Section Paragraphs */}
-          {paragraphs.map((paragraph, paraIdx) => (
-            <p key={paraIdx} className="mb-6 text-gray-300 leading-relaxed text-lg font-light">
-              {paragraph}
-            </p>
-          ))}
-        </div>
-      );
-    });
-  };
+    // ✅ Every 3 sections, show the next available image (skipping images[0])
+    const imageSlot = Math.floor((sectionIdx + 1) / 3); // 1, 2, 3...
+    const imageUrl =
+      (sectionIdx + 1) % 3 === 0 && images[imageSlot]
+        ? images[imageSlot]
+        : null;
+
+    return (
+      <div key={sectionIdx} className="mb-16">
+        {/* Section Heading */}
+        {heading && (
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 uppercase tracking-tight">
+            {heading}
+          </h2>
+        )}
+
+        {/* Section Paragraphs */}
+        {paragraphs.map((paragraph, paraIdx) => (
+          <p
+            key={paraIdx}
+            className="mb-6 text-gray-300 leading-relaxed text-lg font-light"
+          >
+            {paragraph}
+          </p>
+        ))}
+
+        {/* ✅ Show image only after every 3 sections, if available */}
+        {imageUrl && (
+          <div className="flex justify-center my-12">
+            <img
+              src={imageUrl}
+              alt={`Blog image ${imageSlot}`}
+              className="max-w-full md:max-w-5xl  shadow-lg border border-gray-700"
+            />
+          </div>
+        )}
+      </div>
+    );
+  });
+};
+
+
+
+
+
 
   if (loading) {
     return (
@@ -145,11 +164,11 @@ const BlogDetailsPage = () => {
     <div className="bg-[#0a0a0a] text-white min-h-screen" dir={isArabic ? "rtl" : "ltr"}>
       {/* Hero Section */}
       <section className="relative w-full h-[70vh] overflow-hidden">
-        {blog.image && (
+        {blog.images && (
           <>
             <div 
               className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-              style={{ backgroundImage: `url('${blog.image}')` }}
+              style={{ backgroundImage: `url('${blog.images[0]}')` }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent" />
           </>

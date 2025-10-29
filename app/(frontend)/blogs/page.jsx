@@ -89,7 +89,7 @@ const BlogsPage = () => {
               >
                 <div className="relative h-60 overflow-hidden">
                   <img
-                    src={post.image || "https://via.placeholder.com/400"}
+                    src={post.images[0] || "https://via.placeholder.com/400"}
                     alt={isArabic ? post.arb_title : post.eng_title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
