@@ -12,6 +12,7 @@ export async function POST(req) {
   try {
     const formData = await req.formData();
 
+    // Basic fields
     const engTitle = formData.get("engTitle");
     const arabicTitle = formData.get("arabicTitle");
     const engDesc = formData.get("engDesc");
@@ -19,6 +20,19 @@ export async function POST(req) {
     const engCat = formData.get("engCat");
     const arbCat = formData.get("arbCat");
     const file = formData.get("image");
+
+    // ✅ Structured content sections as JSON
+    // Expecting JSON string from frontend (array of sections)
+    // Each section: { headingEng, headingArb, paragraphsEng: [], paragraphsArb: [] }
+    const contentJson = formData.get("content");
+    let content = [];
+    if (contentJson) {
+      try {
+        content = JSON.parse(contentJson);
+      } catch (err) {
+        throw new Error("Invalid JSON format for content");
+      }
+    }
 
     let imageUrl = null;
 
@@ -61,7 +75,8 @@ export async function POST(req) {
           category_eng: engCat,
           category_arb: arbCat,
           image: imageUrl,
-          slug, // <---- NEW
+          slug,
+          content, // <---- Save structured content JSON
         },
       ])
       .select();
@@ -74,6 +89,7 @@ export async function POST(req) {
     return new Response(JSON.stringify({ error: err.message }), { status: 500 });
   }
 }
+
 
 // ================= GET (Fetch Blogs) =================
 export async function GET() {
@@ -105,6 +121,17 @@ export async function PATCH(req) {
     const arbCat = formData.get("arbCat");
     const file = formData.get("image");
 
+    // ✅ Handle structured content for editing (same as POST)
+    const contentJson = formData.get("content");
+    let content = [];
+    if (contentJson) {
+      try {
+        content = JSON.parse(contentJson);
+      } catch (err) {
+        throw new Error("Invalid JSON format for content");
+      }
+    }
+
     let updateFields = {
       eng_title: engTitle,
       arb_title: arabicTitle,
@@ -112,6 +139,7 @@ export async function PATCH(req) {
       arb_description: arabicDesc,
       category_eng: engCat,
       category_arb: arbCat,
+      content, // <---- Include content in updates!
     };
 
     if (file) {

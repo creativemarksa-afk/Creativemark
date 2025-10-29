@@ -69,18 +69,37 @@ const BlogDetailsPage = () => {
     }
   };
 
-  // Format content with better typography
-  const formatContent = (content) => {
-    const paragraphs = content
-      .split(/\r?\n/)
-      .filter((p) => p.trim() !== "")
-      .map((p) => p.trim());
+  // Format structured content with headings and paragraphs
+  const formatStructuredContent = (content) => {
+    if (!content || !Array.isArray(content)) return null;
 
-    return paragraphs.map((paragraph, idx) => (
-      <p key={idx} className="mb-6 text-gray-200 leading-relaxed text-lg">
-        {paragraph}
-      </p>
-    ));
+    return content.map((section, sectionIdx) => {
+      const heading = isArabic ?
+        (section.headingArb || section.headingEng) :
+        (section.headingEng || section.headingArb);
+
+      const paragraphs = isArabic ?
+        (section.paragraphsArb || section.paragraphsEng || []) :
+        (section.paragraphsEng || section.paragraphsArb || []);
+
+      return (
+        <div key={sectionIdx} className="mb-12">
+          {/* Section Heading */}
+          {heading && (
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 uppercase tracking-tight">
+              {heading}
+            </h2>
+          )}
+
+          {/* Section Paragraphs */}
+          {paragraphs.map((paragraph, paraIdx) => (
+            <p key={paraIdx} className="mb-6 text-gray-300 leading-relaxed text-lg font-light">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      );
+    });
   };
 
   if (loading) {
@@ -232,7 +251,7 @@ const BlogDetailsPage = () => {
 
       {/* Content Section */}
       <section className="py-20">
-        <div className="w-full max-w-4xl mx-auto px-6">
+        <div className="w-full max-w-5xl mx-auto px-6">
           {/* Reading Time Estimate */}
           <div className={`flex items-center gap-3 mb-12 text-gray-400 ${isArabic ? "flex-row-reverse" : ""}`}>
             <Clock size={18} />
@@ -243,57 +262,30 @@ const BlogDetailsPage = () => {
           
           {/* Article Content */}
           <article className="prose prose-invert prose-xl max-w-none">
-            <div className="text-gray-200 leading-relaxed">
-              {description ? formatContent(description) : (
-                <p className="text-gray-400 italic">
-                  {isArabic ? "المحتوى غير متوفر" : "Content not available"}
+            {/* Introduction Section */}
+            {description && (
+              <div className="mb-12">
+               
+                <p className="text-gray-300 leading-relaxed text-lg font-light">
+                  {description}
                 </p>
-              )}
-            </div>
+              </div>
+            )}
+
+            {/* Structured Content Sections */}
+            {blog.content && blog.content.length > 0 && formatStructuredContent(blog.content)}
+
+            {/* Fallback if no content at all */}
+            {!description && (!blog.content || blog.content.length === 0) && (
+              <p className="text-gray-400 italic">
+                {isArabic ? "المحتوى غير متوفر" : "Content not available"}
+              </p>
+            )}
           </article>
         </div>
       </section>
 
-      {/* Bottom Action Bar */}
-      <section className="bg-[#111111] border-t border-[#333333] py-8">
-        <div className="w-full max-w-7xl mx-auto px-6">
-          <div className={`flex items-center justify-between ${isArabic ? "flex-row-reverse" : ""}`}>
-            <div className={`flex items-center gap-4 text-gray-400 ${isArabic ? "flex-row-reverse" : ""}`}>
-              <span className="text-sm uppercase tracking-wider">{t("Share this article")}</span>
-            </div>
-            
-            <div className={`flex items-center gap-3 ${isArabic ? "flex-row-reverse" : ""}`}>
-              <button
-                onClick={shareToFacebook}
-                className="p-2 border border-gray-600 hover:border-[#ffd17a] hover:text-[#ffd17a] transition-colors duration-200 text-gray-400"
-              >
-                <Facebook size={18} />
-              </button>
-              
-              <button
-                onClick={shareToTwitter}
-                className="p-2 border border-gray-600 hover:border-[#ffd17a] hover:text-[#ffd17a] transition-colors duration-200 text-gray-400"
-              >
-                <Twitter size={18} />
-              </button>
-              
-              <button
-                onClick={shareToLinkedIn}
-                className="p-2 border border-gray-600 hover:border-[#ffd17a] hover:text-[#ffd17a] transition-colors duration-200 text-gray-400"
-              >
-                <Linkedin size={18} />
-              </button>
-              
-              <button
-                onClick={copyToClipboard}
-                className="p-2 border border-gray-600 hover:border-[#ffd17a] hover:text-[#ffd17a] transition-colors duration-200 text-gray-400"
-              >
-                <Link2 size={18} />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+    
     </div>
   );
 };

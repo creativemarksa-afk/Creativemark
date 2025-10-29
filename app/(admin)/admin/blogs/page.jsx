@@ -104,28 +104,148 @@ export default function BlogPage() {
 
   const currentLang = i18n.language; // e.g., "en" or "ar"
 
+ // Add a new section
+const addSection = () => {
+  setAddFormData((prev) => ({
+    ...prev,
+    content: [
+      ...prev.content,
+      { headingEng: "", headingArb: "", paragraphsEng: [""], paragraphsArb: [""] },
+    ],
+  }));
+};
+
+// Add a paragraph to a section
+const addParagraph = (sectionIndex) => {
+  setAddFormData((prev) => {
+    const newSections = prev.content.map((s, i) =>
+      i === sectionIndex
+        ? {
+            ...s,
+            paragraphsEng: [...s.paragraphsEng, ""],
+            paragraphsArb: [...s.paragraphsArb, ""]
+          }
+        : s
+    );
+    return { ...prev, content: newSections };
+  });
+};
+
+// Update heading safely
+const updateHeading = (sectionIndex, field, value) => {
+  setAddFormData((prev) => {
+    const newSections = prev.content.map((s, i) =>
+      i === sectionIndex ? { ...s, [field]: value } : s
+    );
+    return { ...prev, content: newSections };
+  });
+};
+
+// Update paragraph safely
+const updateParagraph = (sectionIndex, paraIndex, field, value) => {
+  setAddFormData((prev) => {
+    const newSections = prev.content.map((s, i) =>
+      i === sectionIndex
+        ? {
+            ...s,
+            [field]: s[field].map((p, pi) => (pi === paraIndex ? value : p))
+          }
+        : s
+    );
+    return { ...prev, content: newSections };
+  });
+};
+
+// Edit modal functions with safety checks
+const addEditSection = () => {
+  setEditFormData((prev) => ({
+    ...prev,
+    content: [
+      ...(prev.content || []),
+      { headingEng: "", headingArb: "", paragraphsEng: [""], paragraphsArb: [""] },
+    ],
+  }));
+};
+
+const addEditParagraph = (sectionIndex) => {
+  setEditFormData((prev) => {
+    const currentSections = prev.content || [];
+    const newSections = currentSections.map((s, i) =>
+      i === sectionIndex
+        ? {
+            ...s,
+            paragraphsEng: [...(s.paragraphsEng || []), ""],
+            paragraphsArb: [...(s.paragraphsArb || []), ""]
+          }
+        : s
+    );
+    return { ...prev, content: newSections };
+  });
+};
+
+const updateEditHeading = (sectionIndex, field, value) => {
+  setEditFormData((prev) => {
+    const currentSections = prev.content || [];
+    const newSections = currentSections.map((s, i) =>
+      i === sectionIndex ? { ...s, [field]: value } : s
+    );
+    return { ...prev, content: newSections };
+  });
+};
+
+const updateEditParagraph = (sectionIndex, paraIndex, field, value) => {
+  setEditFormData((prev) => {
+    const currentSections = prev.content || [];
+    const newSections = currentSections.map((s, i) =>
+      i === sectionIndex
+        ? {
+            ...s,
+            [field]: s[field]?.map((p, pi) => (pi === paraIndex ? value : p)) || []
+          }
+        : s
+    );
+    return { ...prev, content: newSections };
+  });
+};
+
 
   // Edit form state
   const [editFormData, setEditFormData] = useState({
     eng_title: "",
-    arabic_title: "",
+    arb_title: "",
     eng_description: "",
-    arabic_description: "",
+    arb_description: "",
     category_eng: "",
     category_arb: "",
     imageFile: null,
     imageUrl: "",
+    content: [
+      {
+        headingEng: "",
+        headingArb: "",
+        paragraphsEng: [""],
+        paragraphsArb: [""],
+      },
+    ],
   });
 
   // Add form state
   const [addFormData, setAddFormData] = useState({
     eng_title: "",
-    arabic_title: "",
+    arb_title: "",
     eng_description: "",
-    arabic_description: "",
+    arb_description: "",
     category_eng: "",
     category_arb: "",
     image: null,
+    content: [
+      {
+        headingEng: "",
+        headingArb: "",
+        paragraphsEng: [""],
+        paragraphsArb: [""],
+      },
+    ],
   });
 
   // Fetch blogs
@@ -218,6 +338,16 @@ export default function BlogPage() {
       category_arb: blog.category_arb,
       imageFile: null,
       imageUrl: blog.image || "",
+      content: blog.content && blog.content.length > 0
+        ? blog.content
+        : [
+            {
+              headingEng: "",
+              headingArb: "",
+              paragraphsEng: [""],
+              paragraphsArb: [""],
+            },
+          ],
     });
     setShowEditModal(true);
   };
@@ -236,9 +366,10 @@ export default function BlogPage() {
       const formData = new FormData();
       formData.append("id", currentBlog.id);
       formData.append("engTitle", editFormData.eng_title);
-      formData.append("arabicTitle", editFormData.arabic_title);
+      formData.append("arabicTitle", editFormData.arb_title);
       formData.append("engDesc", editFormData.eng_description);
-      formData.append("arabicDesc", editFormData.arabic_description);
+      formData.append("arabicDesc", editFormData.arb_description);
+      formData.append("content", JSON.stringify(editFormData.content));
       formData.append("engCat", editFormData.category_eng);
       formData.append("arbCat", editFormData.category_arb);
       if (editFormData.imageFile) {
@@ -292,9 +423,10 @@ export default function BlogPage() {
     try {
       const formData = new FormData();
       formData.append("engTitle", addFormData.eng_title);
-      formData.append("arabicTitle", addFormData.arabic_title);
+      formData.append("arabicTitle", addFormData.arb_title);
       formData.append("engDesc", addFormData.eng_description);
-      formData.append("arabicDesc", addFormData.arabic_description);
+      formData.append("arabicDesc", addFormData.arb_description);
+      formData.append("content", JSON.stringify(addFormData.content));
       formData.append("engCat", addFormData.category_eng);
       formData.append("arbCat", addFormData.category_arb);
       if (addFormData.image) {
@@ -311,12 +443,20 @@ export default function BlogPage() {
         closeModal(setShowAddModal);
         setAddFormData({
           eng_title: "",
-          arabic_title: "",
+          arb_title: "",
           eng_description: "",
-          arabic_description: "",
+          arb_description: "",
           category_eng: "",
           category_arb: "",
           image: null,
+          content: [
+            {
+              headingEng: "",
+              headingArb: "",
+              paragraphsEng: [""],
+              paragraphsArb: [""],
+            },
+          ],
         });
         Swal.fire({
           title: "Success!",
@@ -342,7 +482,7 @@ export default function BlogPage() {
 const filteredBlogs = blogs.filter(
   (b) =>
     b.eng_title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    b.arabic_title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    b.arb_title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
     b.category_eng?.toLowerCase().includes(searchTerm.toLowerCase()) ||
     b.category_arb?.toLowerCase().includes(searchTerm.toLowerCase())
 );
@@ -725,6 +865,67 @@ const filteredBlogs = blogs.filter(
                 </div>
               )}
 
+              {/* Sections for editing structured content */}
+              {editFormData.content.map((section, i) => (
+                <div key={i} className="border-t border-zinc-800 pt-4 mt-4">
+                  <h4 className="text-[#ffd17a] font-medium mb-2">Section {i + 1}</h4>
+
+                  {/* Headings */}
+                  <div className="grid lg:grid-cols-2 gap-4 mb-4">
+                    <input
+                      placeholder="English Heading"
+                      value={section.headingEng}
+                      onChange={(e) => updateEditHeading(i, "headingEng", e.target.value)}
+                      className="w-full px-4 py-2 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+                    />
+                    <input
+                      placeholder="Arabic Heading"
+                      dir="rtl"
+                      value={section.headingArb}
+                      onChange={(e) => updateEditHeading(i, "headingArb", e.target.value)}
+                      className="w-full px-4 py-2 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+                    />
+                  </div>
+
+                  {/* Paragraphs */}
+                  {section.paragraphsEng.map((para, pIndex) => (
+                    <div key={pIndex} className="grid lg:grid-cols-2 gap-4 mb-2">
+                      <textarea
+                        placeholder="English Paragraph"
+                        value={section.paragraphsEng[pIndex]}
+                        onChange={(e) => updateEditParagraph(i, pIndex, "paragraphsEng", e.target.value)}
+                        className="w-full px-4 py-2 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+                        rows={2}
+                      />
+                      <textarea
+                        placeholder="Arabic Paragraph"
+                        dir="rtl"
+                        value={section.paragraphsArb[pIndex]}
+                        onChange={(e) => updateEditParagraph(i, pIndex, "paragraphsArb", e.target.value)}
+                        className="w-full px-4 py-2 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+                        rows={2}
+                      />
+                    </div>
+                  ))}
+
+                  <button
+                    type="button"
+                    onClick={() => addEditParagraph(i)}
+                    className="text-sm text-[#ffd17a] mt-2"
+                  >
+                    + Add Paragraph
+                  </button>
+                </div>
+              ))}
+
+              <button
+                type="button"
+                onClick={addEditSection}
+                className="mt-4 text-[#ffd17a] font-medium"
+              >
+                + Add Section
+              </button>
+
               <div>
                 <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Image</label>
                 <input
@@ -755,127 +956,209 @@ const filteredBlogs = blogs.filter(
         </div>
       )}
 
-      {/* Add Modal */}
-      {showAddModal && (
-        <div
-          className={`fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 transition-opacity duration-200 ${
-            isModalClosing ? "opacity-0" : "opacity-100"
-          }`}
+     {/* Add Modal */}
+{showAddModal && (
+  <div
+    className={`fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 transition-opacity duration-200 ${
+      isModalClosing ? "opacity-0" : "opacity-100"
+    }`}
+  >
+    <div
+      className={`bg-zinc-900 w-full max-w-5xl max-h-[90vh] overflow-y-auto border-2 border-[#ffd17a] transition-all duration-200 ${
+        isModalClosing ? "scale-95" : "scale-100"
+      }`}
+    >
+      {/* Header */}
+      <div className="border-b-2 border-zinc-800 p-6 flex items-center justify-between">
+        <h2 className="text-2xl font-light text-[#ffd17a] uppercase tracking-wider">Add New Blog</h2>
+        <button
+          onClick={() => closeModal(setShowAddModal)}
+          className="text-zinc-400 hover:text-white transition-colors"
         >
-          <div
-            className={`bg-zinc-900 w-full max-w-4xl max-h-[90vh] overflow-y-auto border-2 border-[#ffd17a] transition-all duration-200 ${
-              isModalClosing ? "scale-95" : "scale-100"
-            }`}
-          >
-            {/* Header */}
-            <div className="border-b-2 border-zinc-800 p-6 flex items-center justify-between">
-              <h2 className="text-2xl font-light text-[#ffd17a] uppercase tracking-wider">Add New Blog</h2>
-              <button
-                onClick={() => closeModal(setShowAddModal)}
-                className="text-zinc-400 hover:text-white transition-colors"
-              >
-                <CloseIcon />
-              </button>
-            </div>
+          <CloseIcon />
+        </button>
+      </div>
 
-            {/* Form */}
-            <form onSubmit={handleAddSubmit} className="p-6 space-y-6">
-              <div className="grid lg:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">English Title</label>
-                  <input
-                    value={addFormData.eng_title}
-                    onChange={(e) => handleAddFileChange(e, "eng_title")}
-                    className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Arabic Title</label>
-                  <input
-                    value={addFormData.arabic_title}
-                    onChange={(e) => handleAddFileChange(e, "arabic_title")}
-                    className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
-                    dir="rtl"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div className="grid lg:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">English Category</label>
-                  <input
-                    value={addFormData.category_eng}
-                    onChange={(e) => handleAddFileChange(e, "category_eng")}
-                    className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Arabic Category</label>
-                  <input
-                    value={addFormData.category_arb}
-                    onChange={(e) => handleAddFileChange(e, "category_arb")}
-                    className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
-                    dir="rtl"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">English Description</label>
-                <textarea
-                  value={addFormData.eng_description}
-                  onChange={(e) => handleAddFileChange(e, "eng_description")}
-                  rows={4}
-                  className="w-full px-4 py-3 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Arabic Description</label>
-                <textarea
-                  value={addFormData.arabic_description}
-                  onChange={(e) => handleAddFileChange(e, "arabic_description")}
-                  rows={4}
-                  className="w-full px-4 py-3 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
-                  dir="rtl"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Image</label>
-                <input
-                  type="file"
-                  onChange={(e) => handleAddFileChange(e, "image")}
-                  className="w-full px-4 py-3 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200 file:mr-4 file:py-2 file:px-4 file:border-0 file:bg-[#ffd17a]/20 file:text-[#ffd17a] hover:file:bg-[#ffd17a]/30"
-                />
-              </div>
-
-              {/* Actions */}
-              <div className="flex justify-end gap-4 pt-6 border-t-2 border-zinc-800">
-                <button
-                  type="button"
-                  onClick={() => closeModal(setShowAddModal)}
-                  className="h-12 px-8 border-2 border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-white transition-colors duration-200 uppercase tracking-wider"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="h-12 px-8 bg-[#ffd17a] text-black hover:bg-[#ffd17a]/90 transition-colors duration-200 uppercase tracking-wider font-medium"
-                >
-                  Add Blog
-                </button>
-              </div>
-            </form>
+      {/* Form */}
+      <form onSubmit={handleAddSubmit} className="p-6 space-y-6">
+        {/* Titles */}
+        <div className="grid lg:grid-cols-2 gap-6">
+          <div>
+            <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">English Title</label>
+            <input
+              onChange={(e) => handleAddFileChange(e, "eng_title")}
+              placeholder="Enter English title"
+              className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+              required
+            />
+          </div>
+          <div>
+            <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Arabic Title</label>
+            <input
+              onChange={(e) => handleAddFileChange(e, "arb_title")}
+              placeholder="أدخل العنوان العربي"
+              dir="rtl"
+              className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+              required
+            />
           </div>
         </div>
-      )}
+
+        {/* Categories */}
+        <div className="grid lg:grid-cols-2 gap-6">
+          <div>
+            <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">English Category</label>
+            <input
+              onChange={(e) => handleAddFileChange(e, "category_eng")}
+              placeholder="Enter English category"
+              className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+              required
+            />
+          </div>
+          <div>
+            <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Arabic Category</label>
+            <input
+              onChange={(e) => handleAddFileChange(e, "category_arb")}
+              placeholder="أدخل الفئة العربية"
+              dir="rtl"
+              className="w-full h-12 px-4 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+              required
+            />
+          </div>
+        </div>
+
+        {/* Descriptions */}
+        <div>
+          <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">English Description</label>
+          <textarea
+            onChange={(e) => handleAddFileChange(e, "eng_description")}
+            placeholder="Enter English description"
+            rows={4}
+            className="w-full px-4 py-3 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+            required
+          />
+        </div>
+
+        <div>
+          <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Arabic Description</label>
+          <textarea
+            onChange={(e) => handleAddFileChange(e, "arb_description")}
+            placeholder="أدخل الوصف العربي"
+            rows={4}
+            dir="rtl"
+            className="w-full px-4 py-3 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200"
+            required
+          />
+        </div>
+
+        {/* Sections */}
+        {addFormData.content.map((section, i) => (
+          <div key={i} className="border-t border-zinc-800 pt-4 mt-4">
+            <h4 className="text-[#ffd17a] font-medium mb-2">Section {i + 1}</h4>
+
+            {/* Headings */}
+            <div className="grid lg:grid-cols-2 gap-4 mb-4">
+              <input
+                placeholder="English Heading"
+                value={section.headingEng}
+                onChange={(e) => updateHeading(i, "headingEng", e.target.value)}
+                className="w-full px-4 py-2 bg-black border-2 border-zinc-800 text-white"
+              />
+              <input
+                placeholder="Arabic Heading"
+                dir="rtl"
+                value={section.headingArb}
+                onChange={(e) => updateHeading(i, "headingArb", e.target.value)}
+                className="w-full px-4 py-2 bg-black border-2 border-zinc-800 text-white"
+              />
+            </div>
+
+            {/* Paragraphs */}
+            {section.paragraphsEng.map((para, pIndex) => (
+              <div key={pIndex} className="grid lg:grid-cols-2 gap-4 mb-2">
+                <textarea
+                  placeholder="English Paragraph"
+                  value={section.paragraphsEng[pIndex]}
+                  onChange={(e) => updateParagraph(i, pIndex, "paragraphsEng", e.target.value)}
+                  className="w-full px-4 py-2 bg-black border-2 border-zinc-800 text-white"
+                  rows={2}
+                />
+                <textarea
+                  placeholder="Arabic Paragraph"
+                  dir="rtl"
+                  value={section.paragraphsArb[pIndex]}
+                  onChange={(e) => updateParagraph(i, pIndex, "paragraphsArb", e.target.value)}
+                  className="w-full px-4 py-2 bg-black border-2 border-zinc-800 text-white"
+                  rows={2}
+                />
+              </div>
+            ))}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const newSections = [...addFormData.content];
+                      newSections[i] = {
+                        ...newSections[i],
+                        paragraphsEng: [...newSections[i].paragraphsEng, ""],
+                        paragraphsArb: [...newSections[i].paragraphsArb, ""],
+                      };
+                      setAddFormData({ ...addFormData, content: newSections });
+                    }}
+                    className="text-sm text-[#ffd17a] mt-2"
+                  >
+                    + Add Paragraph
+                  </button>
+          </div>
+        ))}
+
+        <button
+          type="button"
+          onClick={() =>
+            setAddFormData({
+              ...addFormData,
+              content: [
+                ...addFormData.content,
+                { headingEng: "", headingArb: "", paragraphsEng: [""], paragraphsArb: [""] },
+              ],
+            })
+          }
+          className="mt-4 text-[#ffd17a] font-medium"
+        >
+          + Add Section
+        </button>
+
+        {/* Image */}
+        <div>
+          <label className="block text-zinc-400 text-sm mb-2 uppercase tracking-wider">Image</label>
+          <input
+            type="file"
+            onChange={(e) => handleAddFileChange(e, "image")}
+            className="w-full px-4 py-3 bg-black border-2 border-zinc-800 text-white focus:outline-none focus:border-[#ffd17a] transition-colors duration-200 file:mr-4 file:py-2 file:px-4 file:border-0 file:bg-[#ffd17a]/20 file:text-[#ffd17a] hover:file:bg-[#ffd17a]/30"
+          />
+        </div>
+
+        {/* Actions */}
+        <div className="flex justify-end gap-4 pt-6 border-t-2 border-zinc-800">
+          <button
+            type="button"
+            onClick={() => closeModal(setShowAddModal)}
+            className="h-12 px-8 border-2 border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-white transition-colors duration-200 uppercase tracking-wider"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            className="h-12 px-8 bg-[#ffd17a] text-black hover:bg-[#ffd17a]/90 transition-colors duration-200 uppercase tracking-wider font-medium"
+          >
+            Add Blog
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+)}
+
     </div>
   );
 }
