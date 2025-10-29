@@ -76,9 +76,9 @@ const formatStructuredContent = (content) => {
       : section.paragraphsEng || section.paragraphsArb || [];
 
     // ✅ Every 3 sections, show the next available image (skipping images[0])
-    const imageSlot = Math.floor((sectionIdx + 1) / 3); // 1, 2, 3...
+    const imageSlot = Math.floor((sectionIdx + 1) / 2); // 1, 2, 3...
     const imageUrl =
-      (sectionIdx + 1) % 3 === 0 && images[imageSlot]
+      (sectionIdx + 1) % 2 === 0 && images[imageSlot]
         ? images[imageSlot]
         : null;
 
