@@ -107,7 +107,7 @@ const formatStructuredContent = (content) => {
             <img
               src={imageUrl}
               alt={`Blog image ${imageSlot}`}
-              className="max-w-full md:max-w-5xl  shadow-lg border border-gray-700"
+              className="max-w-full md:max-w-sm  shadow-lg border border-gray-700"
             />
           </div>
         )}
