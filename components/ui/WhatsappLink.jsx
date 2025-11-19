@@ -7,12 +7,14 @@ export default function WhatsAppButton() {
   const { i18n } = useTranslation();
 
   const handleClick = () => {
-    // Push event to GTM dataLayer
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      event: "whatsapp_click",
-      button_name: "WhatsApp Chat",
-    });
+    if (typeof window !== "undefined") {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "whatsapp_click",
+        button_name: "WhatsApp Chat",
+      });
+      console.log("GTM event pushed: whatsapp_click"); // for debugging
+    }
   };
 
   return (
@@ -26,7 +28,7 @@ export default function WhatsAppButton() {
       }
       target="_blank"
       rel="noopener noreferrer"
-      onClick={handleClick} // <-- GTM event
+      onClick={handleClick} // GTM event
     >
       <img
         src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
