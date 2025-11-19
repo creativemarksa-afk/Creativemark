@@ -1,4 +1,5 @@
 // app/layout.js
+import GTMScript from "@/components/GTM";
 import "./globals.css";
 
 export const metadata = {
@@ -96,10 +97,12 @@ export default function RootLayout({ children }) {
         {/* PWA Manifest */}
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#1a73e8" />
+        <GTMScript/>
 
-       
       </head>
       <body className="antialiased text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P2QDTZ5J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         {children}
 
         {/* Structured Data */}
