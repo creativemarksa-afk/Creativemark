@@ -81,10 +81,10 @@ const Navbar = () => {
       <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-gradient-to-r from-yellow-400 to-orange-400 group-hover:w-full group-hover:left-0 transition-all duration-300"></span>
     </div>
 
-    <CallUsButton/>
+   
     
   </div>
-
+ <CallUsButton/>
     
 
 </div>
