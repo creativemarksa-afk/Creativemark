@@ -1,88 +1,229 @@
-🛠️ Key Features
-⚡️ Next.js 14: Utilizes the latest app router for optimal performance and a modern development experience.
+# Creativemark
 
-💨 Tailwind CSS: Styled with an elegant and responsive design using Tailwind CSS.
+A modern, full-stack business website built with Next.js 15, featuring a comprehensive admin panel for content management. The platform supports company formation, branding, and business growth services with multilingual support (English/Arabic).
 
-🌍 i18n: Supports multiple languages with react-i18next for a global user base.
+## 🚀 Features
 
-🖼️ Gallery Carousel: Features a dynamic, responsive image gallery with swipe and navigation controls.
+### Frontend
+- **Responsive Design**: Mobile-first design with Tailwind CSS
+- **Multilingual Support**: English and Arabic with RTL support
+- **Dynamic Content**: Projects, blogs, and client reviews
+- **Contact Integration**: WhatsApp and phone contact with GTM tracking
+- **SEO Optimized**: Next.js metadata, sitemap generation
+- **PWA Ready**: Service worker and manifest configuration
 
-⭐ Testimonials Section: Includes a customer reviews section with a star rating system and an integrated form for new submissions.
+### Admin Panel
+- **Authentication**: Secure login with Supabase Auth
+- **Content Management**: CRUD operations for blogs, projects, and reviews
+- **File Uploads**: Image management with Supabase Storage
+- **Dashboard**: Analytics and content overview
+- **Email Integration**: Contact form handling with Nodemailer
 
-📄 Dynamic Content: Fetches projects, blogs and reviews data from a API to demonstrate dynamic content loading.
+## 🛠️ Tech Stack
 
-🚀 Getting Started
-To get a copy of this project up and running on your local machine, follow these steps.
+- **Framework**: Next.js 15 (App Router)
+- **Styling**: Tailwind CSS
+- **Database**: Supabase (PostgreSQL)
+- **Authentication**: Supabase Auth
+- **Internationalization**: react-i18next
+- **Icons**: Lucide React
+- **Email**: Nodemailer
+- **Animations**: Framer Motion
+- **Deployment**: Vercel
 
-Prerequisites
-Ensure you have one of the following package managers installed:
+## 📋 Prerequisites
 
-npm
+- Node.js 18+
+- npm, yarn, pnpm, or bun
+- Supabase account
 
-yarn
+## 🔧 Installation
 
-pnpm
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/your-username/creativemark.git
+   cd creativemark
+   ```
 
-bun
+2. **Install dependencies**
+   ```bash
+   npm install
+   # or
+   yarn install
+   # or
+   pnpm install
+   # or
+   bun install
+   ```
 
-Installation
-Clone the repository:
+3. **Environment Setup**
+   Create a `.env.local` file in the root directory:
 
-Bash
+   ```env
+   # Supabase
+   NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+   SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
 
-git clone https://github.com/your-username/your-project-name.git
-Navigate to the project directory:
+   # Email Configuration
+   SMTP_HOST=your_smtp_host
+   SMTP_PORT=587
+   SMTP_USER=your_email@example.com
+   SMTP_PASS=your_email_password
+   CONTACT_EMAIL=contact@creativemark.com
 
-Bash
+   # Google Analytics (optional)
+   NEXT_PUBLIC_GA_MEASUREMENT_ID=GA_MEASUREMENT_ID
 
-cd your-project-name
-Install the dependencies:
+   # Google Tag Manager (optional)
+   GTM_ID=GTM-XXXXXXX
+   ```
 
-Bash
+4. **Supabase Setup**
+   - Create a new Supabase project
+   - Run the following SQL in your Supabase SQL editor:
 
-npm install
+   ```sql
+   -- Blogs table
+   CREATE TABLE blogs (
+     id SERIAL PRIMARY KEY,
+     eng_title TEXT NOT NULL,
+     arb_title TEXT NOT NULL,
+     eng_description TEXT NOT NULL,
+     arb_description TEXT NOT NULL,
+     category_eng TEXT,
+     category_arb TEXT,
+     images JSONB DEFAULT '[]',
+     slug TEXT UNIQUE NOT NULL,
+     content JSONB DEFAULT '[]',
+     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+   );
 
-# or
+   -- Projects table
+   CREATE TABLE projects (
+     id SERIAL PRIMARY KEY,
+     eng_title TEXT NOT NULL,
+     arb_title TEXT NOT NULL,
+     eng_description TEXT NOT NULL,
+     arb_description TEXT NOT NULL,
+     category_eng TEXT,
+     category_arb TEXT,
+     images JSONB DEFAULT '[]',
+     slug TEXT UNIQUE NOT NULL,
+     content JSONB DEFAULT '[]',
+     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+   );
 
-yarn
+   -- Reviews table
+   CREATE TABLE reviews (
+     id SERIAL PRIMARY KEY,
+     name TEXT NOT NULL,
+     email TEXT NOT NULL,
+     rating INTEGER CHECK (rating >= 1 AND rating <= 5),
+     review TEXT NOT NULL,
+     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+   );
+   ```
 
-# or
+5. **Storage Bucket**
+   - Create a storage bucket named "CreativeMark" in Supabase
+   - Set it to public
 
-pnpm install
+## 🚀 Running the Application
 
-# or
+1. **Development Server**
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   # or
+   pnpm dev
+   # or
+   bun dev
+   ```
 
-bun install
-Running the Development Server
-Run the following command to start the development server:
+2. **Build for Production**
+   ```bash
+   npm run build
+   npm start
+   ```
 
-Bash
+3. **Access the Application**
+   - Frontend: http://localhost:3000
+   - Admin Panel: http://localhost:3000/admin/login
 
-npm run dev
+## 👨‍💼 Admin Access
 
-# or
+1. Navigate to `/admin/login`
+2. Sign up for an admin account (first user becomes admin)
+3. Access the dashboard at `/admin/dashboard`
 
-yarn dev
+### Admin Features
+- **Dashboard**: Overview of content and analytics
+- **Blogs Management**: Create, edit, delete blog posts
+- **Projects Management**: Manage project portfolios
+- **Reviews Management**: Moderate client reviews
+- **Settings**: User profile management
 
-# or
+## 📁 Project Structure
 
-pnpm dev
+```
+creativemark/
+├── app/                    # Next.js App Router
+│   ├── (admin)/           # Admin route group
+│   ├── (frontend)/        # Frontend route group
+│   ├── api/               # API routes
+│   └── globals.css        # Global styles
+├── components/            # React components
+│   ├── admin/            # Admin components
+│   ├── frontend/         # Frontend components
+│   └── ui/               # Reusable UI components
+├── lib/                  # Utility libraries
+├── public/               # Static assets
+│   ├── locales/          # Translation files
+│   └── images/           # Images
+└── tailwind.config.ts    # Tailwind configuration
+```
 
-# or
+## 🌍 Internationalization
 
-bun dev
-Open http://localhost:3000 in your browser to view the application.
+The app supports English and Arabic languages:
+- Automatic language detection
+- RTL support for Arabic
+- Translation files in `public/locales/`
 
-📚 Learn More
-For a deeper dive into the technologies used, check out these resources:
+## 📧 Email Configuration
 
-Next.js Documentation - Learn about Next.js features and API.
+Configure SMTP settings in `.env.local` for contact form functionality.
 
-Tailwind CSS Documentation - Explore the utility-first CSS framework.
+## ☁️ Deployment
 
-React i18next Documentation - A powerful internationalization framework for React.
+### Vercel (Recommended)
+1. Connect your GitHub repository to Vercel
+2. Add environment variables in Vercel dashboard
+3. Deploy
 
-Lucide Icons - The icon library used in this project.
+### Other Platforms
+The app can be deployed to any platform supporting Next.js:
+- Netlify
+- Railway
+- Self-hosted
 
-☁️ Deployment
-The easiest way to deploy this Next.js application is to use the Vercel Platform, developed by the creators of Next.js. For more information, refer to the Next.js deployment documentation.
+## 📚 Learn More
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Supabase Documentation](https://supabase.com/docs)
+- [Tailwind CSS](https://tailwindcss.com/docs)
+- [React i18next](https://react.i18next.com/)
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Open a Pull Request
+
+## 📄 License
+
+This project is private and proprietary to Creativemark.
