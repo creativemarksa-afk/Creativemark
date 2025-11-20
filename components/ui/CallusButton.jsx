@@ -19,7 +19,7 @@ export default function CallUsButton() {
 
   return (
     <a
-      href="tel:+923001234567" // <-- replace with your number
+      href="tel:+966575270141" // <-- replace with your number
       className="fixed bottom-5 right-5 z-50 p-4 bg-[#ffd17a]/80 backdrop-blur-sm text-black rounded-full shadow-lg hover:bg-[#ffd17a] transition-all duration-300 flex items-center justify-center"
       aria-label={
         i18n.language === "ar" ? "اتصل بنا" : "Call Us"
