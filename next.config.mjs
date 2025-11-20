@@ -1,11 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  i18n: {
-    locales: ['en', 'ar'],    // supported languages
-    defaultLocale: 'en',      // default language
-    localeDetection: false,
-
-  },
   images: {
     domains: ['images.unsplash.com'],
   },

@@ -7,7 +7,7 @@ import logo from '../../../public/images/CreativeMarkFavicon.png';
 import LanguageSwitcher from '../../ui/LanguageSwitcher';
 import { useTranslation } from 'react-i18next';
 import Link from 'next/link';
-import CallUsButton from '@/components/ui/CallusButton';
+import CallUsButton from '@/components/ui/FloatingContact';
 
 const Navbar = () => {
   const { t, i18n } = useTranslation();
@@ -81,10 +81,9 @@ const Navbar = () => {
       <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-gradient-to-r from-yellow-400 to-orange-400 group-hover:w-full group-hover:left-0 transition-all duration-300"></span>
     </div>
 
-   
+
     
   </div>
- <CallUsButton/>
     
 
 </div>

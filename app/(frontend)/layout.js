@@ -4,9 +4,9 @@ import Script from "next/script";
 import { useEffect } from "react";
 import Header from "../../components/frontend/Home/Header";
 import Footer from "../../components/frontend/Home/Footer";
-import WhatsappLink from "../../components/ui/WhatsappLink";
 import { I18nextProvider } from "react-i18next";
 import i18n, { updateDirection } from "../../lib/i18n";
+import FloatingContact from "@/components/ui/FloatingContact";
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
@@ -48,8 +48,7 @@ export default function Layout({ children }) {
       <div className="relative z-10 min-h-screen font-sans bg-gray-50 dark:bg-gray-900">
         <Header />
         <main>{children}</main>
-       
-        <WhatsappLink />
+       <FloatingContact/>
         <Footer />
       </div>
     </I18nextProvider>
