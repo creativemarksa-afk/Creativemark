@@ -1,7 +1,7 @@
 import HomeClient from "./HomeClient";
 
 export const metadata = {
-  title: "Business Services for Companies in Saudi Arabia | Creativemark",
+  title: "Creativemark — Business Services Saudi Arabia",
   description: "Learn about comprehensive business services for companies in Saudi Arabia, including company formation, branding, and growth strategies. Get expert guidance today.",
   keywords: [
     "Creativemark",
