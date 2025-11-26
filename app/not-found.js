@@ -12,19 +12,19 @@ export default function NotFound() {
         <div className="space-y-4 md:space-y-0 md:space-x-4 md:flex md:justify-center">
           <Link
             href="/"
-            className="inline-block px-8 py-4 bg-[#ffd17a] text-black font-semibold uppercase tracking-wider transition-transform transform hover:scale-105"
+            className="inline-block px-8 py-4 bg-[#ffd17a] text-black font-semibold uppercase tracking-wider transition-transform transform hover:scale-105 rounded-sm"
           >
             Go Home
           </Link>
           <Link
             href="/services"
-            className="inline-block px-8 py-4 border border-[#ffd17a] text-[#ffd17a] font-semibold uppercase tracking-wider transition-transform transform hover:scale-105 hover:bg-[#ffd17a] hover:text-black"
+            className="inline-block px-8 py-4 border border-[#ffd17a] text-[#ffd17a] font-semibold uppercase tracking-wider transition-transform transform hover:scale-105 hover:bg-[#ffd17a] hover:text-black rounded-sm"
           >
             Our Services
           </Link>
           <Link
             href="/contact"
-            className="inline-block px-8 py-4 border border-[#ffd17a] text-[#ffd17a] font-semibold uppercase tracking-wider transition-transform transform hover:scale-105 hover:bg-[#ffd17a] hover:text-black"
+            className="inline-block px-8 py-4 border border-[#ffd17a] text-[#ffd17a] font-semibold uppercase tracking-wider transition-transform transform hover:scale-105 hover:bg-[#ffd17a] hover:text-black rounded-sm"
           >
             Contact Us
           </Link>
