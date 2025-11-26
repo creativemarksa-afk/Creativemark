@@ -136,7 +136,7 @@ const Hero = () => {
                     : 'opacity-0 translate-y-8 absolute'
                 }`}
               >
-                <h2 className="text-3xl md:text-8xl font-bold tracking-tight uppercase leading-none">
+                <h3 className="text-3xl md:text-8xl font-bold tracking-tight uppercase leading-none">
                   {slide.title}
                   <span 
                     className="block text-xl md:text-4xl font-light mt-6 tracking-wider"
@@ -144,7 +144,7 @@ const Hero = () => {
                   >
                     {slide.subtitle}
                   </span>
-                </h2>
+                </h3>
                 <p className="text-base md:text-xl text-gray-200 font-light tracking-wide uppercase">
                   {slide.description}
                 </p>

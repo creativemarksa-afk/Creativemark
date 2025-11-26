@@ -1,7 +1,7 @@
 import ContactClient from "./ContactClient";
 
 export const metadata = {
-  title: "Contact Us - Business Solutions in Saudi Arabia | Creativemark",
+  title: "Contact Us | Creativemark",
   description: "Get in touch with Creativemark for expert business solutions including company formation in Saudi Arabia. Contact us today for startup consulting and entrepreneurial support.",
   keywords: [
     "contact creativemark",

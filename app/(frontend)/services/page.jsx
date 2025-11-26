@@ -1,7 +1,7 @@
 import ServicesClient from "./ServicesClient";
 
 export const metadata = {
-  title: "Business Solutions & Consulting in Saudi Arabia | Creativemark",
+  title: "Business Services in Saudi Arabia | Creativemark",
   description: "Discover our comprehensive business services including company formation in Saudi Arabia, branding, marketing strategies, and entrepreneurial consulting. Expert guidance for startups and businesses.",
   keywords: [
     "business services",
