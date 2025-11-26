@@ -9,6 +9,10 @@ module.exports = {
   // Exclude sensitive or admin pages
   exclude: ["/admin/*", "/login"],
 
+  // Note: Dynamic blog routes will be automatically included by next-sitemap
+  // when the pages are crawled. For better control, consider using
+  // generateSitemaps in the dynamic route file.
+
   robotsTxtOptions: {
     policies: [
       {

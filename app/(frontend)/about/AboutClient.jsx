@@ -9,8 +9,6 @@ import CTASection from '../../../components/ui/CTASection';
 
 
 
-
-
 // Data for the core VMP (Vision, Mission, Promise) section
 const vmpDataRaw = [
   {

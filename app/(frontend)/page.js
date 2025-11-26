@@ -1,30 +1,64 @@
-"use client";
+import HomeClient from "./HomeClient";
 
-import Hero from "../../components/frontend/Home/Hero";
-import VisionSection from "../../components/frontend/Home/VisionSection";
-import ServiceSection from "../../components/frontend/Home/ServiceSection";
-import FeaturedProjects from "../../components/frontend/Home/FeaturedProjects";
-import CountryFlagsSection from "../../components/frontend/Home/CountryFlagsSection";
-import ClientReviewsSection from "../../components/frontend/Home/ClientReviewsSection";
-import ContactSection from "../../components/frontend/Home/ContactSection";
-
-import { motion } from "framer-motion";
-import { useTranslation } from "react-i18next";
-
+export const metadata = {
+  title: "Creativemark - Expert Business Solutions for Startups in Saudi Arabia",
+  description: "Empower your startup with Creativemark's comprehensive business solutions including company formation in Saudi Arabia, branding, and growth strategies. Get expert guidance today.",
+  keywords: [
+    "Creativemark",
+    "startup solutions",
+    "company formation",
+    "business branding",
+    "entrepreneur support",
+    "business growth",
+    "Saudi Arabia business",
+    "startup consulting",
+    "company formation in saudi arabia",
+    "business setup in saudi arabia",
+    "start a business in saudi arabia",
+    "company registration in saudi arabia",
+    "business license in saudi arabia",
+    "company setup in saudi arabia",
+    "business setup in saudi",
+    "business setup in ksa",
+    "saudi trade license",
+    "commercial registration in saudi arabia",
+    "commercial register saudi arabia",
+    "saudi company register",
+    "commercial activity license ksa",
+    "commercial registration ksa",
+    "commercial license saudi arabia",
+    "commercial activity license saudi arabia",
+    "commercial registration saudi",
+    "setting up companies in saudi arabia"
+  ],
+  openGraph: {
+    title: "Creativemark - Your Startup Success Partner in Saudi Arabia",
+    description: "Transform your business idea into reality with expert company formation in Saudi Arabia, branding, and growth strategies.",
+    url: "https://www.creativemaark.com",
+    siteName: "Creativemark",
+    images: [
+      {
+        url: "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
+        width: 1200,
+        height: 630,
+        alt: "Creativemark Business Solutions",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Creativemark - Startup Business Solutions in Saudi Arabia",
+    description: "Expert company formation in Saudi Arabia, branding, and growth strategies for entrepreneurs.",
+    images: ["https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png"],
+    site: "@creativemark7",
+  },
+  alternates: {
+    canonical: "https://www.creativemaark.com",
+  },
+};
 
 export default function HomePage() {
-  const { t, i18n } = useTranslation();
-  const isArabic = i18n.language === "ar";
-
-  return (
-    <div className={`min-h-screen ${isArabic ? "rtl" : "ltr"}`}>
-      <Hero />
-      <VisionSection />
-      <ServiceSection />
-      <FeaturedProjects />
-      <CountryFlagsSection />
-      <ClientReviewsSection />
-      <ContactSection />
-    </div>
-  );
+  return <HomeClient />;
 }
