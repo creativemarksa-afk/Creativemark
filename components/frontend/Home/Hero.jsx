@@ -124,6 +124,7 @@ const Hero = () => {
 
         {/* Content */}
         <div className="relative z-30 mt-14 md:mt-10 flex flex-col items-center justify-center h-full text-white">
+          <h1 className="sr-only">Creativemark - Business Services for Companies in Saudi Arabia</h1>
           <div className="text-center space-y-8 max-w-5xl mx-auto px-4">
             {slides.map((slide, index) => (
               <div
@@ -134,7 +135,7 @@ const Hero = () => {
                     : 'opacity-0 translate-y-8 absolute'
                 }`}
               >
-                <h1 className="text-3xl md:text-8xl font-bold tracking-tight uppercase leading-none">
+                <h2 className="text-3xl md:text-8xl font-bold tracking-tight uppercase leading-none">
                   {slide.title}
                   <span 
                     className="block text-xl md:text-4xl font-light mt-6 tracking-wider"
@@ -142,7 +143,7 @@ const Hero = () => {
                   >
                     {slide.subtitle}
                   </span>
-                </h1>
+                </h2>
                 <p className="text-base md:text-xl text-gray-200 font-light tracking-wide uppercase">
                   {slide.description}
                 </p>

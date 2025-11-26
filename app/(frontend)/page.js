@@ -1,8 +1,8 @@
 import HomeClient from "./HomeClient";
 
 export const metadata = {
-  title: "Creativemark - Expert Business Solutions for Startups in Saudi Arabia",
-  description: "Empower your startup with Creativemark's comprehensive business solutions including company formation in Saudi Arabia, branding, and growth strategies. Get expert guidance today.",
+  title: "Creativemark - Business Services for Companies in Saudi Arabia",
+  description: "Learn about comprehensive business services for companies in Saudi Arabia, including company formation, branding, and growth strategies. Get expert guidance today.",
   keywords: [
     "Creativemark",
     "startup solutions",
@@ -32,8 +32,8 @@ export const metadata = {
     "setting up companies in saudi arabia"
   ],
   openGraph: {
-    title: "Creativemark - Your Startup Success Partner in Saudi Arabia",
-    description: "Transform your business idea into reality with expert company formation in Saudi Arabia, branding, and growth strategies.",
+    title: "Creativemark - Business Solutions for Startups in Saudi Arabia",
+    description: "Learn about comprehensive business services for companies in Saudi Arabia, including company formation, branding, and growth strategies.",
     url: "https://www.creativemaark.com",
     siteName: "Creativemark",
     images: [
@@ -49,8 +49,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Creativemark - Startup Business Solutions in Saudi Arabia",
-    description: "Expert company formation in Saudi Arabia, branding, and growth strategies for entrepreneurs.",
+    title: "Creativemark - Business Solutions for Startups in Saudi Arabia",
+    description: "Learn about business services for companies in Saudi Arabia, including company formation, branding, and growth strategies.",
     images: ["https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png"],
     site: "@creativemark7",
   },
