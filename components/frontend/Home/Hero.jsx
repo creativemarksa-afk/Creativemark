@@ -125,7 +125,7 @@ const Hero = () => {
 
         {/* Content */}
         <div className="relative z-30 mt-14 md:mt-10 flex flex-col items-center justify-center h-full text-white">
-          <h1 className="sr-only">Creativemark - Business Services for Companies in Saudi Arabia</h1>
+          <h1 className="sr-only">Business Services for Companies in Saudi Arabia | Creativemark</h1>
           <div className="text-center space-y-8 max-w-5xl mx-auto px-4">
             {slides.map((slide, index) => (
               <div
