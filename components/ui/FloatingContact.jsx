@@ -56,7 +56,7 @@ export default function FloatingContact() {
         }`}
         style={{ transitionDelay: open ? "100ms" : "0ms" }}
       >
-        <span className="bg-white/90 backdrop-blur-sm text-gray-800 text-sm font-medium px-3 py-1.5 rounded-lg shadow-lg border border-gray-100">
+        <span className="bg-[#ffd17a] backdrop-blur-sm text-gray-800 text-sm font-medium px-3 py-1.5 shadow-lg border border-gray-100">
           Chat on WhatsApp
         </span>
         <a
@@ -78,7 +78,7 @@ export default function FloatingContact() {
         }`}
         style={{ transitionDelay: open ? "50ms" : "0ms" }}
       >
-        <span className="bg-white/90 backdrop-blur-sm text-gray-800 text-sm font-medium px-3 py-1.5 rounded-lg shadow-lg border border-gray-100">
+        <span className="bg-[#ffd17a] backdrop-blur-sm text-gray-800 text-sm font-medium px-3 py-1.5 shadow-lg border border-gray-100">
           Call Support
         </span>
         <a
