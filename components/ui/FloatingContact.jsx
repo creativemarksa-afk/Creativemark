@@ -60,7 +60,7 @@ export default function FloatingContact() {
           Chat on WhatsApp
         </span>
         <a
-          href="https://wa.me/+966539683334"
+          href="https://wa.me/+966575270141"
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => pushGtmEvent("whatsapp_chat", "WhatsApp Chat")}
