@@ -10,12 +10,10 @@ export const metadata = {
   keywords: [
     "Creativemark",
     "company formation",
-    "brand development",
     "business growth",
     "startup support",
     "entrepreneur solutions",
     "business registration",
-    "creative agency",
   ],
   authors: [{ name: "Creativemark Team", url: "https://www.creativemaark.com/" }],
   creator: "Creativemark",
@@ -92,7 +90,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en">
+    <html lang="ar">
       <head>
         {/* PWA Manifest */}
         <link rel="manifest" href="/manifest.json" />

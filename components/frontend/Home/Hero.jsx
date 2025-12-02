@@ -20,24 +20,14 @@ const Hero = () => {
     subtitle: t("businessConsultingSubtitle"),
     description: t("businessConsultingDescription")
   },
-  {
-    image: 'https://res.cloudinary.com/do5garmht/image/upload/v1757755756/riyadh_2-min_slbxxs.png',
-    title: t("creativeDesignTitle"),
-    subtitle: t("creativeDesignSubtitle"),
-    description: t("creativeDesignDescription")
-  },
+ 
   {
     image: 'https://res.cloudinary.com/do5garmht/image/upload/v1757755927/riyadh_3-min_mx99ri.png',
     title: t("feasibilityStudiesTitle"),
     subtitle: t("feasibilityStudiesSubtitle"),
     description: t("feasibilityStudiesDescription")
   },
-  {
-    image: 'https://res.cloudinary.com/do5garmht/image/upload/v1757756599/riyadh_4-min_fe5bbx.png',
-    title: t("digitalMarketingTitle"),
-    subtitle: t("digitalMarketingSubtitle"),
-    description: t("digitalMarketingDescription")
-  },
+ 
   {
     image: 'https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png',
     title: t("customizedSolutionsTitle"),

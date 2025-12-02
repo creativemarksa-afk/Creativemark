@@ -3,7 +3,11 @@ import React from 'react'
 
 const CompanyFormationPage = () => {
   return (
-    <><CompanyFormationSaudiPage/></>
+    <>
+    
+    <CompanyFormationSaudiPage/>
+    
+    </>
   )
 }
 
