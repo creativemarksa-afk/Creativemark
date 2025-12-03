@@ -75,7 +75,7 @@ const mapEmbedUrl = "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3625.
                   <div className="p-4 rounded-full bg-[#ffd17a]/20 text-[#ffd17a]"><Phone size={24} /></div>
                   <div>
                     <h4 className="text-xl font-semibold mb-1">{t("phone")}</h4>
-                    <p className="text-gray-300"><a href="tel:+966539683334" className="hover:underline">+966 53 9683334</a></p>
+                    <p className="text-gray-300"><a href="tel:+966575270141" className="hover:underline">+966 57 5270141</a></p>
                   </div>
                 </div>
 

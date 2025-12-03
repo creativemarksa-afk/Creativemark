@@ -89,7 +89,7 @@ const ContactSection = () => {
             <div className="space-y-8">
               {[
                 { icon: <Mail size={24} />, title: t("email"), value: "info@creativemark1", link: "mailto:info@creativemark1" },
-                { icon: <Phone size={24} />, title: t("phone"), value: "+966 539683334", link: "tel:+966539683334" },
+                { icon: <Phone size={24} />, title: t("phone"), value: "+966 575270141", link: "tel:+966575270141" },
                 { icon: <MapPin size={24} />, title: t("our-location"), value: "Al Olaya, Shuraih Al Qadi, Riyadh, 9386", link: "https://maps.app.goo.gl/1hxVe5YzttHCwWUk9?g_st=aw" }
               ].map((item, index) => (
                 <div className="flex items-start gap-6" key={index}>
