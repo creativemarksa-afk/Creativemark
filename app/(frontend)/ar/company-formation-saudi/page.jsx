@@ -1,10 +1,10 @@
 import React from 'react'
-import CompanyFormation from '@/components/frontend/CompanyFormation/CompanyFormation';
+import CompanyFormationComponent from '@/components/frontend/CompanyFormation/CompanyFormation';
 
 const CompanyFormation = () => {
   return (
     <>
-    <CompanyFormation/>
+    <CompanyFormationComponent/>
     </>
   )
 }

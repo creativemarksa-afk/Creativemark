@@ -7,7 +7,19 @@ module.exports = {
   priority: 0.7,
 
   // Exclude sensitive or admin pages
-  exclude: ["/admin/*", "/login"],
+  exclude: ["/admin", "/admin/*", "/login"],
+
+  // Additional paths to include
+  additionalPaths: async (config) => {
+    return [
+      {
+        loc: '/ar/projects',
+        changefreq: 'weekly',
+        priority: 0.7,
+        lastmod: new Date().toISOString(),
+      },
+    ];
+  },
 
   // Note: Dynamic blog routes will be automatically included by next-sitemap
   // when the pages are crawled. For better control, consider using
