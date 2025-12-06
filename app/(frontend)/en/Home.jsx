@@ -1,0 +1,29 @@
+"use client";
+
+import Hero from "../../../components/frontend/Home/Hero";
+import VisionSection from "../../../components/frontend/Home/VisionSection";
+import ServiceSection from "../../../components/frontend/Home/ServiceSection";
+import FeaturedProjects from "../../../components/frontend/Home/FeaturedProjects";
+import CountryFlagsSection from "../../../components/frontend/Home/CountryFlagsSection";
+import ClientReviewsSection from "../../../components/frontend/Home/ClientReviewsSection";
+import ContactSection from "../../../components/frontend/Home/ContactSection";
+
+import { usePathname } from 'next/navigation';
+
+export default function Home() {
+  const pathname = usePathname();
+  const isArabic = pathname.startsWith('/ar');
+
+
+  return (
+    <div className={`min-h-screen ${isArabic ? "rtl" : "ltr"}`}>
+      <Hero />
+      <VisionSection/>
+      <ServiceSection  />
+      <FeaturedProjects />
+      <CountryFlagsSection />
+      <ClientReviewsSection />
+      <ContactSection />
+    </div>
+  );
+}

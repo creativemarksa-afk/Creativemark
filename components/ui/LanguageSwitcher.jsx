@@ -1,47 +1,51 @@
 "use client";
 
-import { useEffect } from "react";
-import { useTranslation } from "react-i18next";
+import { usePathname, useRouter } from "next/navigation";
+import { useCallback } from "react";
 
 export default function LanguageSwitcher() {
-  const { i18n } = useTranslation();
-  const isArabic = i18n.language === "ar";
-  const buttonDir = isArabic ? "rtl" : "ltr";
+  const pathname = usePathname();
+  const router = useRouter();
 
-  // Reload page when language changes
-  useEffect(() => {
-    const handleLanguageChange = () => {
-      window.location.reload();
-    };
+  const isArabic = pathname.startsWith("/ar");
 
-    i18n.on("languageChanged", handleLanguageChange);
+  const toggleLanguage = useCallback(() => {
+    let newPath;
 
-    return () => {
-      i18n.off("languageChanged", handleLanguageChange);
-    };
-  }, [i18n]);
+    if (isArabic) {
+      newPath = pathname.replace("/ar", "/en");
+    } else {
+      newPath = "/ar" + pathname;
+      if (!pathname.startsWith("/en") && pathname !== "/") {
+        // Keep same structure when switching from root pages
+        newPath = "/ar" + pathname;
+      }
+      if (pathname === "/") newPath = "/ar";
+    }
+
+    router.push(newPath);
+  }, [pathname, router, isArabic]);
 
   return (
-    <div className="z-50">
-      <button
-        onClick={() => i18n.changeLanguage(isArabic ? "en" : "ar")}
-        className="
-          inline-block
-          px-6 py-2 
-          bg-white/10 
-          backdrop-blur-sm 
-          text-[#ffd17a] 
-          text-sm font-bold 
-          shadow-lg 
-          hover:bg-[#ffd17a] 
-          hover:text-white
-          transition-all 
-          duration-300
-        "
-        dir={buttonDir}
-      >
-        {isArabic ? "English" : "العربية"}
-      </button>
-    </div>
+    <button
+      onClick={toggleLanguage}
+      className="
+        inline-block
+        px-6 py-2
+        bg-white/10
+        backdrop-blur-sm
+        text-[#ffd17a]
+        text-sm font-bold
+        shadow-lg
+        hover:bg-[#ffd17a]
+        hover:text-black
+        transition-all
+        duration-300
+        z-50
+      "
+      dir={isArabic ? "rtl" : "ltr"}
+    >
+      {isArabic ? "English" : "العربية"}
+    </button>
   );
 }

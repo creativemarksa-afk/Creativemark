@@ -1,56 +1,56 @@
 "use client";
 import "../globals.css";
 import Script from "next/script";
-import { useEffect } from "react";
 import Header from "../../components/frontend/Home/Header";
 import Footer from "../../components/frontend/Home/Footer";
-import { I18nextProvider } from "react-i18next";
-import i18n, { updateDirection } from "../../lib/i18n";
 import FloatingContact from "@/components/ui/FloatingContact";
+import { usePathname } from "next/navigation";
+import LenisProvider from "@/components/ui/LenisProvider";
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export default function Layout({ children }) {
-  useEffect(() => {
-    updateDirection(i18n.language); // Set initial direction
-    const handleLanguageChange = (lng) => updateDirection(lng);
-    i18n.on("languageChanged", handleLanguageChange);
-    return () => i18n.off("languageChanged", handleLanguageChange);
-  }, []);
+  const pathname = usePathname();
+  const isArabic = pathname?.startsWith("/ar");
 
   return (
-    <I18nextProvider i18n={i18n}>
-      {/* Google Analytics */}
-      {GA_MEASUREMENT_ID && (
-        <>
-          <Script
-            strategy="afterInteractive"
-            src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          />
-          <Script
-            id="google-analytics"
-            strategy="afterInteractive"
-            dangerouslySetInnerHTML={{
-              __html: `
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${GA_MEASUREMENT_ID}', { page_path: window.location.pathname });
-              `,
-            }}
-          />
-        </>
-      )}
+    <html lang={isArabic ? "ar" : "en"} dir={isArabic ? "rtl" : "ltr"}>
+      <body className={`${isArabic ? "rtl" : "ltr"} bg-gray-50 dark:bg-gray-900`}>
+        {/* Google Analytics */}
+        {GA_MEASUREMENT_ID && (
+          <>
+            <Script
+              strategy="afterInteractive"
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+            />
+            <Script
+              id="google-analytics"
+              strategy="afterInteractive"
+              dangerouslySetInnerHTML={{
+                __html: `
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+                  gtag('config', '${GA_MEASUREMENT_ID}', { page_path: window.location.pathname });
+                `,
+              }}
+            />
+          </>
+        )}
 
-      
+        {/* Global UI */}
+        <Header isArabic={isArabic} />
 
-      {/* Main content */}
-      <div className="relative z-10 min-h-screen font-sans bg-gray-50 dark:bg-gray-900">
-        <Header />
-        <main>{children}</main>
-       <FloatingContact/>
-        <Footer />
-      </div>
-    </I18nextProvider>
+        <main className="min-h-screen">
+          <LenisProvider>
+          {children}
+          </LenisProvider>
+        </main>
+
+        <FloatingContact />
+
+        <Footer isArabic={isArabic} />
+      </body>
+    </html>
   );
 }
