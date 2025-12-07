@@ -6,8 +6,8 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY
 );
 
-export async function generateMetadata({ params }) {
-  const { slug, locale } = params;
+export async function generateMetadata(props) {
+  const { slug, locale } = await props.params;
 
   try {
     const { data } = await supabase
@@ -73,8 +73,8 @@ export async function generateMetadata({ params }) {
   }
 }
 
-export default async function BlogDetailsPage({ params }) {
-  const { slug } = params;
+export default async function BlogDetailsPage(props) {
+  const { slug } = await props.params;
 
   try {
     const { data } = await supabase
