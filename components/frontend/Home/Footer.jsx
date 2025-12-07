@@ -95,29 +95,38 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Map */}
-          <div>
-            <h3 className="footer-title">{text.findUs}</h3>
-            <div className="mt-4 border-t border-gray-700 pt-6">
-              <div className="w-full h-[160px] overflow-hidden rounded-lg border border-gray-700">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3625.34309142068!2d46.69795!3d24.68073"
-                  width="100%"
-                  height="100%"
-                  loading="lazy"
-                ></iframe>
-              </div>
-              <p className="flex items-center gap-2 text-gray-400 text-sm mt-4">
-                <MapPin size={16} /> Riyadh, Saudi Arabia
-              </p>
-              <a
-                href="https://maps.app.goo.gl/ZYhMnAbW2eoxxQwP6"
-                className="footer-link"
-              >
-                {text.getDirection} →
-              </a>
-            </div>
-          </div>
+         {/* Map */}
+<div>
+  <h3 className="footer-title">{text.findUs}</h3>
+
+  <div className="mt-4 border-t border-gray-700 pt-6">
+    <div className="w-full h-[180px] overflow-hidden rounded-lg border border-gray-700">
+      <iframe
+        title="CreativeMark Office Location"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3625.358961531625!2d46.6970229!3d24.6801842!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f03982336d88d%3A0x52fe447395db3d5f!2z2LnZhNin2YXYqSDYpdio2K_Yp9i52YrYqSAtIENyZWF0aXZlbWFyaw!5e0!3m2!1sen!2ssa!4v1765101559633!5m2!1sen!2ssa"
+        className="w-full h-full"
+        style={{ border: 0 }}
+        allowFullScreen=""
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+
+    <p className="flex items-center gap-2 text-gray-400 text-sm mt-4">
+      <MapPin size={16} /> Riyadh, Saudi Arabia
+    </p>
+
+    <a
+      href="https://maps.app.goo.gl/BNdByFF1qgbddRqU8"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="footer-link"
+    >
+      {text.getDirection} →
+    </a>
+  </div>
+</div>
+
 
           {/* Contact */}
           <div>
