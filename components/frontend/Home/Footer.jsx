@@ -133,7 +133,7 @@ const Footer = () => {
             <h3 className="footer-title">{text.contactUs}</h3>
             <ul className="space-y-3 text-gray-400">
               <li>{text.email}: <a href="mailto:info@creativemark1">info@creativemark1</a></li>
-              <li>{text.phone}: <a href="tel:+966539683334">+966 53 9683334</a></li>
+              <li>{text.phone}: <a href="tel:+966575270141">+966 575270141</a></li>
               <li>{text.address}</li>
             </ul>
           </div>
