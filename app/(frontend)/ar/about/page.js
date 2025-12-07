@@ -1,72 +1,27 @@
+import Script from "next/script";
 import AboutClient from "./AboutClient";
 
 export const metadata = {
-  title: "معلومات عن كرييتيف مارك - حلول الأعمال في السعودية",
-  description: "تعرف على كرييتيف مارك، شريكك الموثوق لحلول الأعمال في المملكة العربية السعودية. نحن متخصصون في تأسيس الشركات، العلامات التجارية، ودعم ريادة الأعمال لمساعدة الشركات الناشئة على النجاح.",
+  title: "من نحن | كرييتيف مارك لخدمات الأعمال في السعودية",
+  description:
+    "تعرف على كرييتيف مارك، شركاؤك في تأسيس الشركات وتطوير الأعمال في السعودية. خبرة في دعم المستثمرين ورواد الأعمال لبناء نجاحهم في السوق السعودي.",
   keywords: [
-    "about creativemark",
-    "business solutions saudi arabia",
-    "company formation experts",
-    "startup consulting saudi",
-    "entrepreneur support ksa",
-    "business development saudi",
-    "company formation in saudi arabia",
-    "business setup in saudi arabia",
-    "start a business in saudi arabia",
-    "company registration in saudi arabia",
-    "business license in saudi arabia",
-    "company setup in saudi arabia",
-    "business setup in saudi",
-    "business setup in ksa",
-    "saudi trade license",
-    "commercial registration in saudi arabia",
-    "commercial register saudi arabia",
-    "saudi company register",
-    "commercial activity license ksa",
-    "commercial registration ksa",
-    "commercial license saudi arabia",
-    "commercial activity license saudi arabia",
-    "commercial registration saudi",
-    "setting up companies in saudi arabia",
-    "تأسيس شركات في السعودية",
-    "فتح شركة في السعودية",
-    "تأسيس شركة في الرياض",
-    "شركة استشارات أعمال",
-    "استشارات تأسيس شركات",
-    "خدمات تأسيس شركات",
-    "إنشاء شركة في السعودية",
-    "تسجيل شركة جديدة",
-    "تأسيس شركة فردية",
-    "تأسيس منشأة للأجانب",
-    "ترخيص مستثمر أجنبي",
-    "خبراء تأسيس شركات",
-    "فتح شركة للأجانب في السعودية",
-    "خدمات تأسيس شركات بالرياض",
-    "فتح سجل تجاري جديد",
-    "تجديد السجل التجاري",
-    "استخراج سجل تجاري",
-    "فتح سجل تجاري في الرياض",
-    "فتح سجل تجاري اونلاين",
-    "تعديل السجل التجاري",
-    "تعديلات السجل التجاري",
-    "خدمة السجل التجاري",
-    "خدمات السجل التجاري",
-    "استخراج سجل تجاري وزارة التجارة",
-    "تجديد سجل تجاري اونلاين",
-    "الاستثمار في السعودية للأجانب",
-    "الحصول على ترخيص مستثمر أجنبي",
-    "إجراءات تأسيس شركات للأجانب",
-    "فرص استثمارية في السعودية",
-    "شركات الاستثمار الأجنبية",
-    "استشارات أعمال في السعودية",
-    "استشارات مشاريع جديدة",
-    "إعداد دراسة جدوى مشاريع",
-    "مكاتب دراسة جدوى في السعودية",
-    "خدمات تطوير الأعمال"
+    "من نحن كرييتيف مارك",
+    "شركة كرييتيف مارك",
+    "معلومات عن كرييتيف مارك",
+    "شركة خدمات أعمال في السعودية",
+    "خبراء تأسيس الشركات",
+    "مستشارو أعمال في الرياض",
+    "قيم كرييتيف مارك",
+    "رؤية كرييتيف مارك",
+    "رسالة كرييتيف مارك"
   ],
+  robots: { index: true, follow: true },
+
   openGraph: {
-    title: "معلومات عن كرييتيف مارك - حلول الأعمال في السعودية",
-    description: "اكتشف مهمة كرييتيف مارك في تمكين رواد الأعمال بحلول أعمال شاملة بما في ذلك تأسيس الشركات في السعودية واستشارات الشركات الناشئة.",
+    title: "من نحن | كرييتيف مارك لخدمات الأعمال",
+    description:
+      "خبراء في تأسيس الشركات، الاستثمار، وخدمات الأعمال في السعودية. نساعدك على الانطلاقة الصحيحة والنمو بثقة.",
     url: "https://www.creativemaark.com/ar/about",
     siteName: "Creativemark",
     images: [
@@ -74,28 +29,107 @@ export const metadata = {
         url: "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
         width: 1200,
         height: 630,
-        alt: "معلومات عن حلول الأعمال كرييتيف مارك",
+        alt: "من نحن - كرييتيف مارك",
       },
     ],
     locale: "ar_SA",
     type: "website",
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "معلومات عن كرييتيف مارك - حلول الأعمال في السعودية",
-    description: "تعرف على كيفية مساعدة كرييتيف مارك لرواد الأعمال على النجاح بتأسيس الشركات الخبراء في السعودية ودعم الأعمال الشامل.",
-    images: ["https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png"],
+    title: "من نحن | كرييتيف مارك لخدمات الأعمال",
+    description:
+      "كرييتيف مارك - شريكك الموثوق لحلول تأسيس الشركات والاستثمار في السعودية.",
+    images: [
+      "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
+    ],
     site: "@creativemark7",
   },
+
   alternates: {
     canonical: "https://www.creativemaark.com/ar/about",
     languages: {
-      'en': 'https://www.creativemaark.com/en/about',
-      'ar': 'https://www.creativemaark.com/ar/about',
+      en: "https://www.creativemaark.com/en/about",
+      ar: "https://www.creativemaark.com/ar/about",
     },
   },
 };
 
+
 export default function AboutPage() {
-  return <AboutClient />;
+  return (
+    <>
+      <Script
+        id="local-business-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Creativemark Business Services",
+            "url": "https://www.creativemaark.com",
+            "telephone": "+966575270141",
+            "logo": "/images/CreativemarkFavicon.png",
+            "image": "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Riyadh",
+              "addressRegion": "Riyadh",
+              "addressCountry": "SA"
+            },
+            "sameAs": [
+              "https://www.creativemaark.com"
+            ]
+          })
+        }}
+      />
+      <Script
+        id="organization-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Creativemark Business Services",
+            "url": "https://www.creativemaark.com",
+            "logo": "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+966575270141",
+              "contactType": "customer service"
+            },
+            "sameAs": [
+              "https://www.creativemaark.com"
+            ]
+          })
+        }}
+      />
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "الرئيسية",
+                "item": "https://www.creativemaark.com/ar"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "من نحن | كرييتيف مارك لخدمات الأعمال في السعودية",
+                "item": "https://www.creativemaark.com/ar/about"
+              }
+            ]
+          })
+        }}
+      />
+      <AboutClient />
+    </>
+  );
 }

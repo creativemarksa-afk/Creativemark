@@ -1,62 +1,29 @@
-import ProjectsClient from "../../en/projects/ProjectsClient";
-
-async function getProjects() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL}/api/projects`, { cache: "no-store" });
-  const { data } = await res.json();
-  return data;
-}
+import Script from "next/script";
+import Projects from '@/components/frontend/Projects/Projects'
+import React from 'react'
 
 export const metadata = {
-  title: "مشاريعنا - المحفظة ودراسات الحالة | كرييتيف مارك",
-  description: "استكشف مشاريعنا الأعمال الناجحة ودراسات الحالة. شاهد كيف ساعدنا الشركات الناشئة ورواد الأعمال على تحقيق أهدافهم من خلال حلول مبتكرة واستشارات استراتيجية.",
+  title: "مشاريعنا | كرييتيف مارك - قصص نجاح ودراسات حالة",
+  description:
+    "استكشف مشاريع كرييتيف مارك الناجحة ودراسات الحالة التي توضح كيف نساعد الشركات ورواد الأعمال في السعودية على تحقيق نمو حقيقي ونتائج ملموسة.",
   keywords: [
-    "business projects",
-    "case studies",
-    "portfolio",
-    "startup success stories",
-    "business consulting projects",
-    "company formation projects",
-    "branding projects",
-    "Creativemark portfolio",
-    "تأسيس شركات في السعودية",
-    "فتح شركة في السعودية",
-    "تأسيس شركة في الرياض",
-    "شركة استشارات أعمال",
-    "استشارات تأسيس شركات",
-    "خدمات تأسيس شركات",
-    "إنشاء شركة في السعودية",
-    "تسجيل شركة جديدة",
-    "تأسيس شركة فردية",
-    "تأسيس منشأة للأجانب",
-    "ترخيص مستثمر أجنبي",
-    "خبراء تأسيس شركات",
-    "فتح شركة للأجانب في السعودية",
-    "خدمات تأسيس شركات بالرياض",
-    "فتح سجل تجاري جديد",
-    "تجديد السجل التجاري",
-    "استخراج سجل تجاري",
-    "فتح سجل تجاري في الرياض",
-    "فتح سجل تجاري اونلاين",
-    "تعديل السجل التجاري",
-    "تعديلات السجل التجاري",
-    "خدمة السجل التجاري",
-    "خدمات السجل التجاري",
-    "استخراج سجل تجاري وزارة التجارة",
-    "تجديد سجل تجاري اونلاين",
-    "الاستثمار في السعودية للأجانب",
-    "الحصول على ترخيص مستثمر أجنبي",
-    "إجراءات تأسيس شركات للأجانب",
-    "فرص استثمارية في السعودية",
-    "شركات الاستثمار الأجنبية",
-    "استشارات أعمال في السعودية",
-    "استشارات مشاريع جديدة",
-    "إعداد دراسة جدوى مشاريع",
-    "مكاتب دراسة جدوى في السعودية",
-    "خدمات تطوير الأعمال"
+    "مشاريع كرييتيف مارك",
+    "قصص نجاح",
+    "دراسات حالة",
+    "محفظة الأعمال",
+    "مشاريع استشارات الأعمال",
+    "مشاريع تأسيس الشركات",
+    "مشاريع العلامات التجارية",
+    "نجاحات الشركات الناشئة",
+    "نماذج أعمال ناجحة",
+    "حالات نجاح العملاء"
   ],
+  robots: { index: true, follow: true },
+
   openGraph: {
-    title: "مشاريع الأعمال وقصص النجاح | كرييتيف مارك",
-    description: "اكتشف محفظتنا من مشاريع الأعمال الناجحة ودراسات الحالة التي تظهر خبرتنا في تأسيس الشركات، العلامات التجارية، واستراتيجيات النمو.",
+    title: "مشاريعنا | قصص نجاح ودراسات حالة - كرييتيف مارك",
+    description:
+      "شاهد كيف ساعدنا الشركات الناشئة ورواد الأعمال على بناء هويات قوية وتأسيس أعمال ناجحة في السعودية.",
     url: "https://www.creativemaark.com/ar/projects",
     siteName: "Creativemark",
     images: [
@@ -64,29 +31,88 @@ export const metadata = {
         url: "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
         width: 1200,
         height: 630,
-        alt: "محفظة مشاريع الأعمال كرييتيف مارك",
+        alt: "مشاريع كرييتيف مارك",
       },
     ],
     locale: "ar_SA",
     type: "website",
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "محفظة مشاريع الأعمال | كرييتيف مارك",
-    description: "استكشف مشاريعنا الأعمال الناجحة ودراسات الحالة.",
-    images: ["https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png"],
+    title: "مشاريع أعمال ناجحة | كرييتيف مارك",
+    description:
+      "اكتشف نماذج أعمال ومشاريع ناجحة ساعدنا في تطويرها داخل السعودية.",
+    images: [
+      "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
+    ],
     site: "@creativemark7",
   },
+
   alternates: {
     canonical: "https://www.creativemaark.com/ar/projects",
     languages: {
-      'en': 'https://www.creativemaark.com/en/projects',
-      'ar': 'https://www.creativemaark.com/ar/projects',
+      en: "https://www.creativemaark.com/en/projects",
+      ar: "https://www.creativemaark.com/ar/projects",
     },
   },
 };
 
-export default async function ProjectsAR() {
-  const initialProjects = await getProjects();
-  return <ProjectsClient initialProjects={initialProjects} />;
+
+const ProjectsPage = () => {
+  return (
+    <>
+      <Script
+        id="local-business-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Creativemark Business Services",
+            "url": "https://www.creativemaark.com",
+            "telephone": "+966575270141",
+            "logo": "/images/CreativemarkFavicon.png",
+            "image": "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Riyadh",
+              "addressRegion": "Riyadh",
+              "addressCountry": "SA"
+            },
+            "sameAs": [
+              "https://www.creativemaark.com"
+            ]
+          })
+        }}
+      />
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "الرئيسية",
+                "item": "https://www.creativemaark.com/ar"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "مشاريعنا - المحفظة ودراسات الحالة | كرييتيف مارك",
+                "item": "https://www.creativemaark.com/ar/projects"
+              }
+            ]
+          })
+        }}
+      />
+      <Projects/>
+    </>
+  )
 }
+
+export default ProjectsPage

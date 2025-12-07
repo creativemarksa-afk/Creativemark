@@ -1,80 +1,28 @@
 import HomeClient from "./HomeClient";
+import Script from "next/script";
 
 export const metadata = {
-  title: "كرييتيف مارك — خدمات الأعمال في السعودية",
-  description: "تعرف على خدمات الأعمال الشاملة للشركات في المملكة العربية السعودية، بما في ذلك تأسيس الشركات، العلامات التجارية، واستراتيجيات النمو. احصل على إرشادات الخبراء اليوم.",
+  title: "تأسيس الشركات في السعودية | إصدار سجل تجاري خلال 24 ساعة | كرييتيف مارك",
+  description:
+    "نؤسس شركتك في السعودية بسرعة واحترافية. إصدار السجل التجاري، ترخيص مستثمر أجنبي، وخدمات برو في الرياض. تواصل معنا لبدء شركتك اليوم!",
   keywords: [
-    "Creativemark",
-    "startup solutions",
-    "company formation",
-    "business branding",
-    "entrepreneur support",
-    "business growth",
-    "Saudi Arabia business",
-    "startup consulting",
-    "company formation in saudi arabia",
-    "business setup in saudi arabia",
-    "start a business in saudi arabia",
-    "company registration in saudi arabia",
-    "business license in saudi arabia",
-    "company setup in saudi arabia",
-    "business setup in saudi",
-    "business setup in ksa",
-    "saudi trade license",
-    "commercial registration in saudi arabia",
-    "commercial register saudi arabia",
-    "saudi company register",
-    "commercial activity license ksa",
-    "commercial registration ksa",
-    "commercial license saudi arabia",
-    "commercial activity license saudi arabia",
-    "commercial registration saudi",
-    "setting up companies in saudi arabia",
-    "تأسيس شركات في السعودية",
-    "فتح شركة في السعودية",
-    "تأسيس شركة في الرياض",
-    "شركة استشارات أعمال",
-    "استشارات تأسيس شركات",
-    "خدمات تأسيس شركات",
-    "إنشاء شركة في السعودية",
-    "تسجيل شركة جديدة",
-    "تأسيس شركة فردية",
-    "تأسيس منشأة للأجانب",
+    "تأسيس شركة في السعودية",
+    "تأسيس شركات في الرياض",
+    "إصدار سجل تجاري",
+    "تجديد سجل تجاري",
     "ترخيص مستثمر أجنبي",
-    "خبراء تأسيس شركات",
-    "فتح شركة للأجانب في السعودية",
-    "خدمات تأسيس شركات بالرياض",
-    "فتح سجل تجاري جديد",
-    "تجديد السجل التجاري",
-    "استخراج سجل تجاري",
-    "فتح سجل تجاري في الرياض",
-    "فتح سجل تجاري اونلاين",
-    "تعديل السجل التجاري",
-    "تعديلات السجل التجاري",
-    "خدمة السجل التجاري",
-    "خدمات السجل التجاري",
-    "استخراج سجل تجاري وزارة التجارة",
-    "تجديد سجل تجاري اونلاين",
-    "الاستثمار في السعودية للأجانب",
-    "الحصول على ترخيص مستثمر أجنبي",
-    "إجراءات تأسيس شركات للأجانب",
-    "فرص استثمارية في السعودية",
-    "شركات الاستثمار الأجنبية",
-    "استشارات أعمال في السعودية",
-    "استشارات مشاريع جديدة",
-    "إعداد دراسة جدوى مشاريع",
-    "مكاتب دراسة جدوى في السعودية",
-    "خدمات تطوير الأعمال"
+    "خدمات برو الرياض",
+    "الاستثمار في السعودية",
+    "بدء نشاط تجاري في السعودية",
+    "شركة استشارات أعمال",
+    "إجراءات تأسيس الشركات"
   ],
-  authors: [{ name: "Creativemark Team", url: "https://www.creativemaark.com/" }],
-  creator: "Creativemark",
-  publisher: "Creativemark",
-  category: "Business Services",
-  classification: "Business, Branding, Startups, Growth",
-  robots: { index: true, follow: true, nocache: false },
+  robots: { index: true, follow: true },
+
   openGraph: {
-    title: "خدمات الأعمال للشركات في السعودية | كرييتيف مارك",
-    description: "تعرف على خدمات الأعمال الشاملة للشركات في المملكة العربية السعودية، بما في ذلك تأسيس الشركات، العلامات التجارية، واستراتيجيات النمو.",
+    title: "تأسيس الشركات في السعودية | إصدار سجل تجاري خلال 24 ساعة",
+    description:
+      "نساعدك في تأسيس شركتك بالسعودية بخطوات سهلة وسريعة. اتصل بنا الآن لبدء الإجراءات فوراً!",
     url: "https://www.creativemaark.com/ar",
     siteName: "Creativemark",
     images: [
@@ -82,29 +30,92 @@ export const metadata = {
         url: "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
         width: 1200,
         height: 630,
-        alt: "حلول الأعمال كرييتيف مارك",
+        alt: "تأسيس الشركات في السعودية - كرييتيف مارك",
       },
     ],
     locale: "ar_SA",
     type: "website",
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "خدمات الأعمال للشركات في السعودية | كرييتيف مارك",
-    description: "تعرف على خدمات الأعمال للشركات في السعودية، بما في ذلك تأسيس الشركات، العلامات التجارية، واستراتيجيات النمو.",
-    images: ["https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png"],
+    title: "تأسيس الشركات في السعودية | كرييتيف مارك",
+    description:
+      "ابدأ شركتك في السعودية مع خبراء تأسيس الشركات في الرياض. خدمة عملاء عبر الواتساب!",
+    images: [
+      "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
+    ],
     site: "@creativemark7",
-    creator: "@creativemark7",
   },
+
+  geo: {
+    region: "SA",
+    placename: "Riyadh",
+  },
+
+  authors: [
+    {
+      name: "Creativemark Team",
+      url: "https://www.creativemaark.com/",
+    },
+  ],
+
   alternates: {
     canonical: "https://www.creativemaark.com/ar",
     languages: {
-      'en': 'https://www.creativemaark.com/en',
-      'ar': 'https://www.creativemaark.com/ar',
+      en: "https://www.creativemaark.com/en",
+      ar: "https://www.creativemaark.com/ar",
     },
   },
 };
 
 export default function HomePage() {
-  return <HomeClient />;
+  return (
+    <>
+      <HomeClient />
+
+     <Script
+       id="local-business-schema"
+       type="application/ld+json"
+       dangerouslySetInnerHTML={{
+         __html: JSON.stringify({
+           "@context": "https://schema.org",
+           "@type": "LocalBusiness",
+           "name": "Creativemark Business Services",
+           "url": "https://www.creativemaark.com",
+           "telephone": "+966575270141",
+           "logo": "/images/CreativemarkFavicon.png",
+           "image": "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
+           "address": {
+             "@type": "PostalAddress",
+             "addressLocality": "Riyadh",
+             "addressRegion": "Riyadh",
+             "addressCountry": "SA"
+           },
+           "sameAs": [
+             "https://www.creativemaark.com"
+           ]
+         })
+       }}
+     />
+     <Script
+       id="breadcrumb-schema"
+       type="application/ld+json"
+       dangerouslySetInnerHTML={{
+         __html: JSON.stringify({
+           "@context": "https://schema.org",
+           "@type": "BreadcrumbList",
+           "itemListElement": [
+             {
+               "@type": "ListItem",
+               "position": 1,
+               "name": "الرئيسية",
+               "item": "https://www.creativemaark.com/ar"
+             }
+           ]
+         })
+       }}
+     />
+    </>
+  );
 }

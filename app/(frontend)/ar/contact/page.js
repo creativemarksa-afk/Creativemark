@@ -1,71 +1,28 @@
+import Script from "next/script";
 import ContactClient from "./ContactClient";
 
 export const metadata = {
-  title: "اتصل بنا | كرييتيف مارك",
-  description: "تواصل مع كرييتيف مارك لحلول الأعمال الخبراء بما في ذلك تأسيس الشركات في السعودية. اتصل بنا اليوم لاستشارات الشركات الناشئة ودعم ريادة الأعمال.",
+  title: "اتصل بنا | كرييتيف مارك لخدمات الأعمال",
+  description:
+    "تواصل مع كرييتيف مارك للحصول على استشارة مجانية حول تأسيس الشركات وخدمات الأعمال في السعودية. فريقنا جاهز لمساعدتك عبر الهاتف أو الواتساب.",
   keywords: [
-    "contact creativemark",
-    "business solutions saudi arabia",
-    "company formation contact",
-    "startup consulting saudi",
-    "entrepreneur support ksa",
-    "company formation in saudi arabia",
-    "business setup in saudi arabia",
-    "start a business in saudi arabia",
-    "company registration in saudi arabia",
-    "business license in saudi arabia",
-    "company setup in saudi arabia",
-    "business setup in saudi",
-    "business setup in ksa",
-    "saudi trade license",
-    "commercial registration in saudi arabia",
-    "commercial register saudi arabia",
-    "saudi company register",
-    "commercial activity license ksa",
-    "commercial registration ksa",
-    "commercial license saudi arabia",
-    "commercial activity license saudi arabia",
-    "commercial registration saudi",
-    "setting up companies in saudi arabia",
-    "تأسيس شركات في السعودية",
-    "فتح شركة في السعودية",
-    "تأسيس شركة في الرياض",
-    "شركة استشارات أعمال",
-    "استشارات تأسيس شركات",
-    "خدمات تأسيس شركات",
-    "إنشاء شركة في السعودية",
-    "تسجيل شركة جديدة",
-    "تأسيس شركة فردية",
-    "تأسيس منشأة للأجانب",
-    "ترخيص مستثمر أجنبي",
-    "خبراء تأسيس شركات",
-    "فتح شركة للأجانب في السعودية",
-    "خدمات تأسيس شركات بالرياض",
-    "فتح سجل تجاري جديد",
-    "تجديد السجل التجاري",
-    "استخراج سجل تجاري",
-    "فتح سجل تجاري في الرياض",
-    "فتح سجل تجاري اونلاين",
-    "تعديل السجل التجاري",
-    "تعديلات السجل التجاري",
-    "خدمة السجل التجاري",
-    "خدمات السجل التجاري",
-    "استخراج سجل تجاري وزارة التجارة",
-    "تجديد سجل تجاري اونلاين",
-    "الاستثمار في السعودية للأجانب",
-    "الحصول على ترخيص مستثمر أجنبي",
-    "إجراءات تأسيس شركات للأجانب",
-    "فرص استثمارية في السعودية",
-    "شركات الاستثمار الأجنبية",
-    "استشارات أعمال في السعودية",
-    "استشارات مشاريع جديدة",
-    "إعداد دراسة جدوى مشاريع",
-    "مكاتب دراسة جدوى في السعودية",
-    "خدمات تطوير الأعمال"
+    "اتصل بنا كرييتيف مارك",
+    "رقم كرييتيف مارك",
+    "موقع كرييتيف مارك في الرياض",
+    "تواصل مع كرييتيف مارك",
+    "مكتب كرييتيف مارك",
+    "استشارة تأسيس شركات",
+    "رقم شركة تأسيس شركات في السعودية",
+    "محادثة واتساب كرييتيف مارك",
+    "عنوان كرييتيف مارك الرياض",
+    "خدمات أعمال في السعودية تواصل"
   ],
+  robots: { index: true, follow: true },
+
   openGraph: {
-    title: "اتصل بكرييتيف مارك - حلول الأعمال في السعودية",
-    description: "تواصل مع كرييتيف مارك لخدمات الأعمال الشاملة بما في ذلك تأسيس الشركات في السعودية واستشارات الشركات الناشئة.",
+    title: "اتصل بنا | كرييتيف مارك",
+    description:
+      "تواصل معنا اليوم عبر الاتصال أو الواتساب للحصول على حلول أعمال احترافية في السعودية.",
     url: "https://www.creativemaark.com/ar/contact",
     siteName: "Creativemark",
     images: [
@@ -73,28 +30,92 @@ export const metadata = {
         url: "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
         width: 1200,
         height: 630,
-        alt: "اتصل بحلول الأعمال كرييتيف مارك",
+        alt: "اتصل بنا - كرييتيف مارك",
       },
     ],
     locale: "ar_SA",
     type: "website",
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "اتصل بنا - حلول الأعمال في السعودية | كرييتيف مارك",
-    description: "احصل على حلول الأعمال الخبراء بما في ذلك تأسيس الشركات في السعودية. اتصل بكرييتيف مارك اليوم.",
-    images: ["https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png"],
+    title: "اتصل بكرييتيف مارك لخدمات الأعمال",
+    description:
+      "استشارة مجانية لتأسيس الشركات وخدمات الأعمال. اتصل الآن بخبرائنا في الرياض.",
+    images: [
+      "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
+    ],
     site: "@creativemark7",
   },
+
   alternates: {
     canonical: "https://www.creativemaark.com/ar/contact",
     languages: {
-      'en': 'https://www.creativemaark.com/en/contact',
-      'ar': 'https://www.creativemaark.com/ar/contact',
+      en: "https://www.creativemaark.com/en/contact",
+      ar: "https://www.creativemaark.com/ar/contact",
     },
   },
 };
 
+
 export default function ContactPage() {
-  return <ContactClient />;
+  return (
+    <>
+      <Script
+        id="local-business-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Creativemark Business Services",
+            "url": "https://www.creativemaark.com",
+            "telephone": "+966575270141",
+            "logo": "/images/CreativemarkFavicon.png",
+            "image": "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Riyadh",
+              "addressRegion": "Riyadh",
+              "addressCountry": "SA"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+966575270141",
+              "contactType": "customer service",
+              "availableLanguage": "Arabic"
+            },
+            "sameAs": [
+              "https://www.creativemaark.com"
+            ]
+          })
+        }}
+      />
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "الرئيسية",
+                "item": "https://www.creativemaark.com/ar"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "اتصل بنا | كرييتيف مارك لخدمات الأعمال",
+                "item": "https://www.creativemaark.com/ar/contact"
+              }
+            ]
+          })
+        }}
+      />
+      <ContactClient />
+    </>
+  );
 }

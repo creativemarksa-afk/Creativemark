@@ -1,74 +1,30 @@
+import Script from "next/script";
 import AboutClient from "./AboutClient";
 
 export const metadata = {
-  title: "About CreativeMark - Business Solutions in Saudi Arabia",
-  description: "Learn about CreativeMark, your trusted partner for business solutions in the Kingdom of Saudi Arabia. We specialize in company formation, branding, and growth strategies to help startups succeed.",
+  title: "About CreativeMark | Business Setup Experts in Saudi Arabia",
+  description:
+    "CreativeMark is a leading business solutions provider in Saudi Arabia, helping startups and investors with company formation, PRO services, and long-term business growth.",
   keywords: [
-    "about creativemark",
-    "business solutions saudi arabia",
-    "company formation experts",
-    "startup consulting saudi",
-    "entrepreneur support ksa",
-    "business development saudi",
-    "company formation in saudi arabia",
-    "business setup in saudi arabia",
-    "start a business in saudi arabia",
-    "company registration in saudi arabia",
-    "business license in saudi arabia",
-    "company setup in saudi arabia",
-    "business setup in saudi",
-    "business setup in ksa",
-    "saudi trade license",
-    "commercial registration in saudi arabia",
-    "commercial register saudi arabia",
-    "saudi company register",
-    "commercial activity license ksa",
-    "commercial registration ksa",
-    "commercial license saudi arabia",
-    "commercial activity license saudi arabia",
-    "commercial registration saudi",
-    "setting up companies in saudi arabia",
-    "company formation saudi arabia",
-    "start company saudi arabia",
-    "company formation riyadh",
-    "business consulting company",
-    "company formation consulting",
-    "company formation services",
-    "establish company saudi arabia",
-    "register new company",
-    "establish sole proprietorship",
-    "establish facility for foreigners",
-    "foreign investor license",
-    "company formation experts",
-    "start company for foreigners saudi arabia",
-    "company formation services riyadh",
-    "open new commercial register",
-    "renew commercial register",
-    "extract commercial register",
-    "open commercial register riyadh",
-    "open commercial register online",
-    "modify commercial register",
-    "commercial register modifications",
-    "commercial register service",
-    "commercial register services",
-    "extract commercial register ministry of commerce",
-    "renew commercial register online",
-    "investment in saudi arabia for foreigners",
-    "obtain foreign investor license",
-    "company formation procedures for foreigners",
-    "investment opportunities saudi arabia",
-    "foreign investment companies",
-    "business consulting saudi arabia",
-    "new project consulting",
-    "prepare project feasibility study",
-    "feasibility study offices saudi arabia",
-    "business development services"
+    "About CreativeMark",
+    "business setup consultants Saudi Arabia",
+    "startup support Saudi Arabia",
+    "company formation experts in Riyadh",
+    "business consulting in Saudi Arabia",
+    "trusted business solutions provider KSA",
+    "who we are CreativeMark",
+    "CreativeMark mission and vision",
+    "why choose CreativeMark",
+    "business setup company Saudi Arabia"
   ],
+  robots: { index: true, follow: true },
+
   openGraph: {
-    title: "About CreativeMark - Business Solutions in Saudi Arabia",
-    description: "Discover CreativeMark's mission to empower entrepreneurs with comprehensive business solutions including company formation in Saudi Arabia and startup consulting.",
+    title: "About CreativeMark | Business Setup Experts in Saudi Arabia",
+    description:
+      "Learn how CreativeMark supports entrepreneurs and investors with professional company formation and business services across Saudi Arabia.",
     url: "https://www.creativemaark.com/en/about",
-    siteName: "Creativemark",
+    siteName: "CreativeMark",
     images: [
       {
         url: "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
@@ -80,22 +36,101 @@ export const metadata = {
     locale: "en_US",
     type: "website",
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "About CreativeMark - Business Solutions in Saudi Arabia",
-    description: "Learn how CreativeMark helps entrepreneurs succeed with expert company formation in Saudi Arabia and comprehensive business support.",
-    images: ["https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png"],
+    title: "About CreativeMark | Business Solutions in Saudi Arabia",
+    description:
+      "Your trusted partner in company formation and business services in Saudi Arabia.",
+    images: [
+      "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png"
+    ],
     site: "@creativemark7",
   },
+
   alternates: {
     canonical: "https://www.creativemaark.com/en/about",
     languages: {
-      'en': 'https://www.creativemaark.com/en/about',
-      'ar': 'https://www.creativemaark.com/ar/about',
+      en: "https://www.creativemaark.com/en/about",
+      ar: "https://www.creativemaark.com/ar/about",
     },
   },
 };
 
+
 export default function AboutPage() {
-  return <AboutClient />;
+  return (
+    <>
+      <Script
+        id="local-business-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Creativemark Business Services",
+            "url": "https://www.creativemaark.com",
+            "telephone": "+966575270141",
+            "logo": "/images/CreativemarkFavicon.png",
+            "image": "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Riyadh",
+              "addressRegion": "Riyadh",
+              "addressCountry": "SA"
+            },
+            "sameAs": [
+              "https://www.creativemaark.com"
+            ]
+          })
+        }}
+      />
+      <Script
+        id="organization-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Creativemark Business Services",
+            "url": "https://www.creativemaark.com",
+            "logo": "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+966575270141",
+              "contactType": "customer service"
+            },
+            "sameAs": [
+              "https://www.creativemaark.com"
+            ]
+          })
+        }}
+      />
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.creativemaark.com/en"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "About CreativeMark | Business Setup Experts in Saudi Arabia",
+                "item": "https://www.creativemaark.com/en/about"
+              }
+            ]
+          })
+        }}
+      />
+      <AboutClient />
+    </>
+  );
 }

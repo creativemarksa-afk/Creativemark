@@ -1,48 +1,28 @@
+import Script from "next/script";
 import ServicesClient from "./ServicesClient";
 
 export const metadata = {
-  title: "خدمات الأعمال في السعودية | كرييتيف مارك",
-  description: "اكتشف خدماتنا الأعمال الشاملة بما في ذلك تأسيس الشركات في السعودية، العلامات التجارية، استراتيجيات التسويق، واستشارات ريادة الأعمال. إرشادات الخبراء للشركات الناشئة والأعمال.",
+  title: "خدمات كرييتيف مارك للأعمال في السعودية",
+  description:
+    "مجموعة متكاملة من خدمات الأعمال في السعودية تشمل تأسيس الشركات، خدمات برو، التراخيص الاستثمارية، المحاسبة والضرائب، واستشارات النمو. فريق خبراء لمساعدتك في كل خطوة.",
   keywords: [
-    "تأسيس شركات في السعودية",
-    "فتح شركة في السعودية",
-    "تأسيس شركة في الرياض",
-    "شركة استشارات أعمال",
-    "استشارات تأسيس شركات",
-    "خدمات تأسيس شركات",
-    "إنشاء شركة في السعودية",
-    "تسجيل شركة جديدة",
-    "تأسيس شركة فردية",
-    "تأسيس منشأة للأجانب",
-    "ترخيص مستثمر أجنبي",
-    "خبراء تأسيس شركات",
-    "فتح شركة للأجانب في السعودية",
-    "خدمات تأسيس شركات بالرياض",
-    "فتح سجل تجاري جديد",
-    "تجديد السجل التجاري",
-    "استخراج سجل تجاري",
-    "فتح سجل تجاري في الرياض",
-    "فتح سجل تجاري اونلاين",
-    "تعديل السجل التجاري",
-    "تعديلات السجل التجاري",
-    "خدمة السجل التجاري",
+    "خدمات الأعمال في السعودية",
+    "خدمات تأسيس الشركات",
+    "خدمات برو",
+    "الترخيص الاستثماري للأجانب",
+    "خدمات محاسبية",
+    "استشارات أعمال",
+    "محاسب قانوني في الرياض",
     "خدمات السجل التجاري",
-    "استخراج سجل تجاري وزارة التجارة",
-    "تجديد سجل تجاري اونلاين",
-    "الاستثمار في السعودية للأجانب",
-    "الحصول على ترخيص مستثمر أجنبي",
-    "إجراءات تأسيس شركات للأجانب",
-    "فرص استثمارية في السعودية",
-    "شركات الاستثمار الأجنبية",
-    "استشارات أعمال في السعودية",
-    "استشارات مشاريع جديدة",
-    "إعداد دراسة جدوى مشاريع",
-    "مكاتب دراسة جدوى في السعودية",
-    "خدمات تطوير الأعمال"
+    "خدمات الشركات في السعودية",
+    "استشارات نمو الأعمال"
   ],
+  robots: { index: true, follow: true },
+
   openGraph: {
-    title: "حلول الأعمال والاستشارات في السعودية | كرييتيف مارك",
-    description: "حلول أعمال شاملة بما في ذلك تأسيس الشركات في السعودية، العلامات التجارية، التسويق، والاستشارات الاستراتيجية لرواد الأعمال والشركات الناشئة.",
+    title: "خدمات كرييتيف مارك للأعمال في السعودية",
+    description:
+      "حلول أعمال احترافية تشمل تأسيس الشركات، خدمات برو، الاستثمار، والمحاسبة. تواصل معنا الآن لتعزيز نجاح عملك.",
     url: "https://www.creativemaark.com/ar/services",
     siteName: "Creativemark",
     images: [
@@ -50,28 +30,107 @@ export const metadata = {
         url: "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
         width: 1200,
         height: 630,
-        alt: "خدمات الأعمال كرييتيف مارك",
+        alt: "خدمات الأعمال في السعودية - كرييتيف مارك",
       },
     ],
     locale: "ar_SA",
     type: "website",
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "حلول الأعمال والاستشارات في السعودية | كرييتيف مارك",
-    description: "حلول أعمال الخبراء لتأسيس الشركات في السعودية، العلامات التجارية، واستراتيجيات النمو.",
-    images: ["https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png"],
+    title: "خدمات كرييتيف مارك للأعمال",
+    description:
+      "أفضل حلول وخدمات الأعمال في السعودية لتأسيس الشركات والمحاسبة وخدمات برو. فريق خبير لخدمتك.",
+    images: [
+      "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
+    ],
     site: "@creativemark7",
   },
+
   alternates: {
     canonical: "https://www.creativemaark.com/ar/services",
     languages: {
-      'en': 'https://www.creativemaark.com/en/services',
-      'ar': 'https://www.creativemaark.com/ar/services',
+      en: "https://www.creativemaark.com/en/services",
+      ar: "https://www.creativemaark.com/ar/services",
     },
   },
 };
 
 export default function ServicesPage() {
-  return <ServicesClient />;
+  return (
+    <>
+      <Script
+        id="local-business-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Creativemark Business Services",
+            "url": "https://www.creativemaark.com",
+            "telephone": "+966575270141",
+            "logo": "/images/CreativemarkFavicon.png",
+            "image": "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Riyadh",
+              "addressRegion": "Riyadh",
+              "addressCountry": "SA"
+            },
+            "sameAs": [
+              "https://www.creativemaark.com"
+            ]
+          })
+        }}
+      />
+      <Script
+        id="service-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "name": "خدمات الأعمال والاستشارات",
+            "description": "مجموعة متكاملة من خدمات الأعمال في السعودية تشمل تأسيس الشركات، خدمات برو، التراخيص الاستثمارية، المحاسبة والضرائب",
+            "provider": {
+              "@type": "LocalBusiness",
+              "name": "Creativemark Business Services",
+              "url": "https://www.creativemaark.com"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "Saudi Arabia"
+            },
+            "serviceType": "Business Consulting"
+          })
+        }}
+      />
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "الرئيسية",
+                "item": "https://www.creativemaark.com/ar"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "خدمات كرييتيف مارك للأعمال في السعودية",
+                "item": "https://www.creativemaark.com/ar/services"
+              }
+            ]
+          })
+        }}
+      />
+      <ServicesClient />
+    </>
+  );
 }
