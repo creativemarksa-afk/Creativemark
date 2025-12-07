@@ -142,6 +142,11 @@ const Navbar = () => {
               </Link>
             ))}
           </nav>
+
+          {/* Language Switcher */}
+          <div className="mt-8">
+            <LanguageSwitcher />
+          </div>
         </div>
       </div>
     </>
