@@ -1,348 +1,276 @@
 "use client";
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useCallback } from 'react';
 import { Briefcase, Globe, Landmark, DollarSign, Users, TrendingUp, Award, Home, ArrowRight, ArrowLeft } from 'lucide-react';
 import { usePathname } from "next/navigation";
 
-// Assign relevant images and icons based on the service category
+// Data
 const servicesDataRaw = [
   {
     id: "establishing-companies",
-    title: {
-      ar: "تأسيس الشركات للمواطنين والخليجيين والمستثمرين الأجانب",
-      en: "Establishing Companies for Citizens, GCC Nationals & Foreign Investors"
-    },
-    description: {
-      ar: "خدمات شاملة لتأسيس الشركات في المملكة العربية السعودية للمواطنين والخليجيين والمستثمرين الأجانب.",
-      en: "Comprehensive services for establishing companies in Saudi Arabia for citizens, GCC nationals, and foreign investors."
-    },
+    title: { ar: "تأسيس الشركات", en: "Company Formation" },
+    subtitle: { ar: "للمواطنين والمستثمرين الأجانب", en: "For Citizens & Foreign Investors" },
+    description: { ar: "خدمات شاملة لتأسيس الشركات في المملكة بمهنية عالية.", en: "Comprehensive formation services in the Kingdom with high professionalism." },
     image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950788/Establish_Company-min_yaotoi.png",
     icon: Briefcase,
     category: "01"
   },
   {
-    id: "acquiring-foreign-companies",
-    title: {
-      ar: "الاستحواذ على الشركات الأجنبية",
-      en: "Acquiring Foreign Companies"
-    },
-    description: {
-      ar: "مساعدتك في الاستحواذ على شركات أجنبية في 10 دول مختلفة.",
-      en: "Assisting you with acquiring foreign companies in 10 different countries."
-    },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950785/Acquiring_comoany-min_sakhad.png",
-    icon: Globe,
-    category: "04" 
-  },
-  {
     id: "establishing-saudi-companies",
-    title: {
-      ar: "تأسيس الشركات السعودية في الإمارات",
-      en: "Establishing Saudi Companies in the UAE"
-    },
-    description: {
-      ar: "تسهيل تأسيس الشركات السعودية في دولة الإمارات العربية المتحدة.",
-      en: "Facilitating the establishment of Saudi companies in the United Arab Emirates."
-    },
+    title: { ar: "شركات سعودية بالإمارات", en: "Saudi Companies in UAE" },
+    subtitle: { ar: "توسع إقليمي", en: "Regional Expansion" },
+    description: { ar: "جسر التواصل لتأسيس شركتك السعودية في الأسواق الإماراتية.", en: "Bridging the gap to establish your Saudi company in UAE markets." },
     image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950788/Companu_in_uae-min_vgglaa.png",
     icon: Landmark,
     category: "02" 
   },
   {
-    id: "taxes-and-budgets",
-    title: { 
-      ar: "الضرائب والميزانيات",
-      en: "Taxes and Budgets"
-    },
-    description: { 
-      ar: "كل ما يتعلق بالضرائب والميزانيات.",
-      en: "Everything related to taxes and budgets."
-    },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950786/taxes-min_auuzxe.png",
-    icon: DollarSign,
-    category: "07" 
-  },
-  {
-    id: "human-resources-and-auditing",
-    title: {
-      ar: "الموارد البشرية والتدقيق",
-      en: "Human Resources and Auditing"
-    },
-    description: {
-      ar: "خدمات الموارد البشرية والتدقيق.",
-      en: "Human resources and auditing services."
-    },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950789/human_resources-min_xnwbhv.png",
-    icon: Users,
-    category: "05" 
-  },
-  {
-    id: "organizing-investment-tours",
-    title: {
-      ar: "تنظيم الجولات الاستثمارية",
-      en: "Organizing Investment Tours"
-    },
-    description: {
-      ar: "تنظيم جولات استثمارية للمستثمرين.",
-      en: "Organizing investment tours for investors."
-    },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950788/invester-min_lyv0ok.png",
-    icon: TrendingUp,
-    category: "08" 
-  },
-  {
     id: "quality-certificates",
-    title: {
-      ar: "شهادات الجودة (ISO وغيرها)",
-      en: "Quality Certificates (ISO and others)"
-    },
-    description: {
-      ar: "المساعدة في الحصول على شهادات الجودة مثل ISO وغيرها.",
-      en: "Assisting with obtaining quality certificates such as ISO and others."
-    },
+    title: { ar: "شهادات الجودة", en: "Quality Certificates" },
+    subtitle: { ar: "ISO واعتمادات", en: "ISO & Accreditations" },
+    description: { ar: "نؤهلك للحصول على أعلى معايير الجودة العالمية.", en: "Qualifying you to obtain the highest international quality standards." },
     image: "https://res.cloudinary.com/do5garmht/image/upload/v1757951527/certificates-min_jzglwz.png",
     icon: Award,
     category: "03" 
   },
   {
+    id: "acquiring-foreign-companies",
+    title: { ar: "الاستحواذ الدولي", en: "Intl. Acquisition" },
+    subtitle: { ar: "في 10 دول", en: "In 10 Countries" },
+    description: { ar: "حلول ذكية للاستحواذ على كيانات تجارية حول العالم.", en: "Smart solutions for acquiring business entities around the world." },
+    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950785/Acquiring_comoany-min_sakhad.png",
+    icon: Globe,
+    category: "04" 
+  },
+  {
+    id: "human-resources-and-auditing",
+    title: { ar: "الموارد البشرية", en: "HR & Auditing" },
+    subtitle: { ar: "تنظيم وهيكلة", en: "Structure & Audit" },
+    description: { ar: "ضبط وتدقيق العمليات الداخلية لضمان الكفاءة.", en: "Auditing internal operations to ensure maximum efficiency." },
+    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950789/human_resources-min_xnwbhv.png",
+    icon: Users,
+    category: "05" 
+  },
+  {
+    id: "taxes-and-budgets",
+    title: { ar: "الضرائب والميزانيات", en: "Tax & Budgeting" },
+    subtitle: { ar: "امتثال مالي", en: "Financial Compliance" },
+    description: { ar: "إدارة الملفات الضريبية والميزانيات بدقة متناهية.", en: "Managing tax files and budgets with extreme precision." },
+    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950786/taxes-min_auuzxe.png",
+    icon: DollarSign,
+    category: "07" 
+  },
+  {
+    id: "organizing-investment-tours",
+    title: { ar: "الجولات الاستثمارية", en: "Investment Tours" },
+    subtitle: { ar: "استكشاف الفرص", en: "Opportunity Scouting" },
+    description: { ar: "جولات ميدانية لاكتشاف الفرص الواعدة في السوق.", en: "Field tours to discover promising market opportunities." },
+    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950788/invester-min_lyv0ok.png",
+    icon: TrendingUp,
+    category: "08" 
+  },
+  {
     id: "providing-suitable-headquarters",
-    title: {
-      ar: "توفير مقرات مناسبة",
-      en: "Providing Suitable Headquarters"
-    },
-    description: {
-      ar: "توفير مقرات مكتبية مناسبة للشركات.",
-      en: "Providing suitable office headquarters for companies."
-    },
+    title: { ar: "توفير المقرات", en: "Office Solutions" },
+    subtitle: { ar: "مساحات عمل", en: "Workspaces" },
+    description: { ar: "نبحث لك عن الموقع الأمثل الذي يعكس هوية شركتك.", en: "Finding the optimal location that reflects your company identity." },
     image: "https://res.cloudinary.com/do5garmht/image/upload/v1757951527/headquarter-min_fipxyp.png",
     icon: Home,
     category: "10" 
   }
 ];
 
-// Sort the data based on the category number (01, 02, 03, 04, 05, 06...)
+// Sort
 const servicesDataSorted = servicesDataRaw.sort((a, b) => 
   parseInt(a.category, 10) - parseInt(b.category, 10)
 );
 
-
-const ServicesSection = () => {
+export default function ServicesSection() {
   const pathname = usePathname();
   const isArabic = pathname.startsWith("/ar");
   const isRTL = isArabic;
+  
+  const [activeIndex, setActiveIndex] = useState(0);
+  const count = servicesDataSorted.length;
 
-  // State to track the active (focused) card index
-  const [activeIndex, setActiveIndex] = useState(0); 
+  // Handle Rotation Logic
+  const handleNext = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % count);
+  }, [count]);
 
-  const totalCards = servicesDataSorted.length;
+  const handlePrev = useCallback(() => {
+    setActiveIndex((prev) => (prev - 1 + count) % count);
+  }, [count]);
 
-  const goToNext = () => {
-    setActiveIndex((prevIndex) => (prevIndex === totalCards - 1 ? 0 : prevIndex + 1));
-  };
+  // Determine styles dynamically without heavy recalculations
+  const getCardStyle = (index) => {
+    // Calculate circular distance
+    let offset = (index - activeIndex) % count;
+    if (offset < 0) offset += count;
+    if (offset > count / 2) offset -= count;
 
-  const goToPrev = () => {
-    setActiveIndex((prevIndex) => (prevIndex === 0 ? totalCards - 1 : prevIndex - 1));
-  };
+    const isActive = offset === 0;
+    const isNext = offset === 1;
+    const isPrev = offset === -1;
+    const isVisible = Math.abs(offset) <= 1;
 
-  // Helper to get the correct card data for display order (circular loop)
-  const getCardPosition = (index) => {
-    let position = index - activeIndex;
+    // Base Transformations
+    let xTrans = '0%';
+    let scale = 0.8;
+    let opacity = 0;
+    let zIndex = 0;
 
-    // Handle wrap-around for the carousel effect
-    if (position < -Math.floor(totalCards / 2)) {
-      position += totalCards;
-    } else if (position > Math.ceil(totalCards / 2)) {
-      position -= totalCards;
+    if (isActive) {
+      xTrans = '0%';
+      scale = 1;
+      opacity = 1;
+      zIndex = 20;
+    } else if (isNext) {
+      xTrans = isRTL ? '-105%' : '105%'; // Tight grouping
+      scale = 0.85;
+      opacity = 0.4; // Fade out non-active
+      zIndex = 10;
+    } else if (isPrev) {
+      xTrans = isRTL ? '105%' : '-105%';
+      scale = 0.85;
+      opacity = 0.4;
+      zIndex = 10;
     }
-    
-    return position;
+
+    return {
+      transform: `translateX(${xTrans}) scale(${scale})`,
+      opacity: isVisible ? opacity : 0,
+      zIndex,
+      pointerEvents: isActive ? 'auto' : 'none',
+    };
   };
-
-  // Memoize the transformed cards to apply the styles
-  const transformedCards = useMemo(() => {
-    return servicesDataSorted.map((service, index) => {
-      const position = getCardPosition(index);
-      const isFocused = position === 0;
-
-      // Define CSS transformations based on position
-      let transform, zIndex, opacity, pointerEvents;
-      let blur = 'blur(0px)';
-
-      if (isFocused) {
-        // Center/Active card
-        transform = 'translateX(0) scale(1.15)';
-        zIndex = 20;
-        opacity = 1;
-        pointerEvents = 'auto';
-      } else if (position === -1) {
-        // Left (or Right in RTL) card
-        transform = isRTL 
-          ? 'translateX(280px) scale(0.9) rotateY(-15deg)' // Shift Right for RTL
-          : 'translateX(-280px) scale(0.9) rotateY(15deg)'; // Shift Left for LTR
-        zIndex = 10;
-        opacity = 0.5;
-        blur = 'blur(2px)';
-        pointerEvents = 'none';
-      } else if (position === 1) {
-        // Right (or Left in RTL) card
-        transform = isRTL 
-          ? 'translateX(-280px) scale(0.9) rotateY(15deg)' // Shift Left for RTL
-          : 'translateX(280px) scale(0.9) rotateY(-15deg)'; // Shift Right for LTR
-        zIndex = 10;
-        opacity = 0.5;
-        blur = 'blur(2px)';
-        pointerEvents = 'none';
-      } else {
-        // Off-screen cards
-        transform = 'scale(0.8)';
-        zIndex = 5;
-        opacity = 0;
-        pointerEvents = 'none';
-      }
-      
-      // Only show the three main visible cards
-      const isVisible = Math.abs(position) <= 1;
-
-      return {
-        ...service,
-        isFocused,
-        position,
-        isVisible,
-        style: {
-          transform,
-          zIndex,
-          opacity: isVisible ? opacity : 0, // Force hide off-screen cards
-          filter: blur,
-          pointerEvents,
-          // Use 'visibility: hidden' for truly off-screen items to prevent rendering issues, but opacity: 0 handles it fine
-        }
-      };
-    });
-  }, [activeIndex, totalCards, isRTL]);
-
-
-  // Helper to render the Card component (matching the image's structure)
-  const Card = ({ service, style }) => {
-    const IconComponent = service.icon;
-    const isFocused = service.isFocused;
-
-    // Determine content text based on focus state (full description only on focused card)
-    const title = isArabic ? service.title.ar : service.title.en;
-    const description = isArabic ? service.description.ar : service.description.en;
-
-    return (
-      <div
-        key={service.id}
-        className={`absolute top-0 left-1/2 -translate-x-1/2 w-[300px] md:w-[450px] lg:w-[480px] h-[350px] bg-[#242021] border border-gray-800 
-          rounded-md shadow-2xl transition-all duration-700 ease-in-out origin-center p-6 ${isFocused ? 'shadow-[#ffd17a]/30' : 'shadow-black/50'}`}
-        style={style}
-      >
-        <div className="flex flex-col h-full text-white">
-
-          {/* Top Row: Image, Category Number, Icon */}
-          <div className={`flex ${isRTL ? 'flex-row-reverse' : 'flex-row'} items-start justify-between mb-4`}>
-            
-            {/* Image Thumbnail */}
-            <div className={`relative w-24 h-24 overflow-hidden rounded-lg border-2 ${isFocused ? 'border-[#ffd17a]' : 'border-gray-700'} flex-shrink-0`}>
-                <img 
-                    src={service.image} 
-                    alt={title} 
-                    className="w-full h-full object-cover transition-transform duration-500" 
-                />
-            </div>
-
-            {/* Category Number & Icon (Positioned Right/Left of Image) */}
-            <div className={`flex flex-col ${isRTL ? 'items-start' : 'items-end'}`}>
-                {/* Icon in Gold Box */}
-                <div className="p-2 bg-[#ffd17a] rounded-lg mb-2">
-                    <IconComponent size={20} className="text-black" />
-                </div>
-                {/* Category Number */}
-                <span className={`text-3xl font-extrabold ${isFocused ? 'text-[#ffd17a]' : 'text-gray-500'} transition-colors duration-500`}>
-                    {service.category}
-                </span>
-            </div>
-          </div>
-          
-          {/* Content Area */}
-          <h3 className={`text-lg md:text-2xl font-bold mb-3 ${isFocused ? 'text-white' : 'text-gray-300'} line-clamp-2`}>
-            {title}
-          </h3>
-          
-          {/* Description (Only show on focused card, or small preview on others if needed) */}
-          <p className={`text-xs text-gray-400 leading-relaxed transition-opacity duration-300 ${isFocused ? 'block' : 'hidden'}`}>
-            {description}
-          </p>
-
-        
-        </div>
-      </div>
-    );
-  };
-
 
   return (
-    <section className="relative w-full pt-32 pb-48 px-6 bg-[#1a1a1a] min-h-[90vh] overflow-hidden" dir={isRTL ? "rtl" : "ltr"}>
+    <section className="relative w-full py-24 bg-[#121212] overflow-hidden" dir={isRTL ? "rtl" : "ltr"}>
       
-      {/* Background Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-[#1a1a1a] to-[#1a1a1a] z-10"></div>
+      {/* Background Ambience (No Blur, just Gradient) */}
+      <div className="absolute top-0 left-0 w-full h-[500px] bg-gradient-to-b from-black via-[#171717] to-[#121212] z-0" />
 
-      <div className="relative z-20 w-full max-w-7xl mx-auto text-white">
-        
-        {/* Header and Controls */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-24">
-          <div className='mb-8 lg:mb-0'>
-            <h2 className="text-5xl md:text-7xl font-extrabold uppercase tracking-tight">
-              {isArabic ? "خدماتنا" : "Our Services"}
-              <span className='text-[#ffd17a]'>.</span>
-            </h2>
-            <h3 className='text-3xl font-bold text-gray-400 mt-2'>
-                {isArabic ? "اختيارات متعددة" : "Multiple Choices"}
-            </h3>
-          </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-6 mb-12 flex flex-col md:flex-row items-end justify-between gap-6">
+        <div>
+          <h2 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tight">
+            {isArabic ? "خدماتنا" : "Our Services"}
+            <span className="text-[#ffd17a]">.</span>
+          </h2>
+          <p className="mt-4 text-gray-400 max-w-lg font-light text-sm md:text-base">
+            {isArabic 
+              ? "مجموعة متكاملة من الحلول المصممة خصيصاً لنمو أعمالك." 
+              : "A comprehensive suite of solutions tailored for your business growth."}
+          </p>
+        </div>
 
-          {/* Navigation Controls (Arrows and Dots) */}
-          <div className={`flex items-center space-x-4 ${isRTL ? 'space-x-reverse' : ''}`}>
-            {/* Arrows */}
-            <button 
-              onClick={goToPrev} 
-              className="p-3 rounded-full bg-white/10 hover:bg-[#ffd17a] transition-colors duration-300 group"
-              aria-label={isArabic ? "السابق" : "Previous"}
-            >
-              <ArrowLeft size={20} className={`text-white group-hover:text-black ${isRTL ? 'transform rotate-180' : ''}`} />
-            </button>
-
-            {/* Dots */}
-            {servicesDataSorted.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setActiveIndex(index)}
-                className={`w-3 h-3 rounded-full transition-colors duration-300 ${
-                  activeIndex === index ? 'bg-[#ffd17a]' : 'bg-white/30 hover:bg-white/50'
-                }`}
-                aria-label={`${isArabic ? "انتقال إلى الخدمة رقم" : "Go to service"} ${index + 1}`}
-              />
-            ))}
-
-            <button 
-              onClick={goToNext} 
-              className="p-3 rounded-full bg-white/10 hover:bg-[#ffd17a] transition-colors duration-300 group"
-              aria-label={isArabic ? "التالي" : "Next"}
-            >
-              <ArrowRight size={20} className={`text-white group-hover:text-black ${isRTL ? 'transform rotate-180' : ''}`} />
-            </button>
-          </div>
+        {/* Navigation Arrows */}
+        <div className="flex items-center gap-3">
+           <button 
+             onClick={handlePrev}
+             className="w-12 h-12 rounded-full border border-[#333] flex items-center justify-center text-white hover:bg-[#ffd17a] hover:text-black hover:border-[#ffd17a] transition-all duration-300"
+             aria-label="Previous"
+           >
+             <ArrowLeft className={`w-5 h-5 ${isRTL ? 'rotate-180' : ''}`} />
+           </button>
+           <button 
+             onClick={handleNext}
+             className="w-12 h-12 rounded-full border border-[#333] flex items-center justify-center text-white hover:bg-[#ffd17a] hover:text-black hover:border-[#ffd17a] transition-all duration-300"
+             aria-label="Next"
+           >
+             <ArrowRight className={`w-5 h-5 ${isRTL ? 'rotate-180' : ''}`} />
+           </button>
         </div>
       </div>
 
-      {/* 3D Carousel Container */}
-      <div className="relative w-full h-[400px] mt-10 z-20" style={{ perspective: '1200px' }}>
-        {transformedCards.map((service) => (
-          <Card key={service.id} service={service} style={service.style} />
+      {/* The Carousel Area */}
+      <div className="relative w-full h-[450px] md:h-[500px] flex items-center justify-center perspective-1000">
+        
+        {servicesDataSorted.map((service, index) => {
+          const style = getCardStyle(index);
+          const isActive = index === activeIndex;
+          const Icon = service.icon;
+
+          return (
+            <div
+              key={service.id}
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] md:w-[400px] aspect-[4/5] bg-[#1a1a1a] rounded-xl border border-[#333] will-change-transform"
+              style={{
+                ...style,
+                transition: "all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1)", // Premium 'Ease-Out' feel
+              }}
+            >
+               {/* Card Content */}
+               <div className="relative w-full h-full p-6 flex flex-col justify-between overflow-hidden">
+                 
+                 {/* Decorative Big Number */}
+                 <span className={`absolute top-0 ${isRTL ? 'left-4' : 'right-4'} text-[8rem] font-bold leading-none opacity-[0.03] select-none pointer-events-none`}>
+                   {service.category}
+                 </span>
+
+                 {/* Top: Icon & Status */}
+                 <div className="relative z-10 flex justify-between items-start">
+                   <div className={`p-3 rounded-lg ${isActive ? 'bg-[#ffd17a] text-black' : 'bg-[#252525] text-gray-500'} transition-colors duration-500`}>
+                     <Icon size={24} />
+                   </div>
+                   {isActive && (
+                     <div className="px-3 py-1 bg-white/5 rounded-full border border-white/10">
+                       <span className="text-[10px] uppercase tracking-wider text-[#ffd17a]">
+                         {isArabic ? "مختار" : "Selected"}
+                       </span>
+                     </div>
+                   )}
+                 </div>
+
+                 {/* Middle: Image (Circle Crop) */}
+                 <div className="relative z-10 self-center my-4">
+                    <div className={`w-32 h-32 rounded-full p-1 border border-dashed ${isActive ? 'border-[#ffd17a]' : 'border-gray-700'} transition-colors duration-500`}>
+                      <div className="w-full h-full rounded-full overflow-hidden bg-black">
+                        <img 
+                          src={service.image} 
+                          alt="Service" 
+                          className={`w-full h-full object-cover transition-transform duration-700 ${isActive ? 'scale-110' : 'scale-100 grayscale'}`} 
+                        />
+                      </div>
+                    </div>
+                 </div>
+
+                 {/* Bottom: Texts */}
+                 <div className="relative z-10 text-center">
+                   <h4 className="text-[#ffd17a] text-xs font-bold uppercase tracking-widest mb-2 opacity-80">
+                      {isArabic ? service.subtitle.ar : service.subtitle.en}
+                   </h4>
+                   <h3 className={`text-xl md:text-2xl font-bold text-white mb-3 transition-colors duration-300 ${isActive ? 'text-white' : 'text-gray-500'}`}>
+                     {isArabic ? service.title.ar : service.title.en}
+                   </h3>
+                   <p className={`text-sm text-gray-400 leading-relaxed line-clamp-2 transition-opacity duration-500 ${isActive ? 'opacity-100' : 'opacity-0'}`}>
+                     {isArabic ? service.description.ar : service.description.en}
+                   </p>
+                 </div>
+
+                 {/* Active Border Glow */}
+                 {isActive && (
+                    <div className="absolute inset-0 rounded-xl border-2 border-[#ffd17a]/20 pointer-events-none" />
+                 )}
+               </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Progress Bar (Dots) */}
+      <div className="flex justify-center gap-2 mt-4">
+        {servicesDataSorted.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setActiveIndex(i)}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              i === activeIndex ? 'w-8 bg-[#ffd17a]' : 'w-2 bg-[#333] hover:bg-[#555]'
+            }`}
+            aria-label={`Go to slide ${i + 1}`}
+          />
         ))}
       </div>
     </section>
   );
-};
-
-export default ServicesSection;
+}

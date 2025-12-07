@@ -10,17 +10,16 @@ import {
   BadgeCheck,
 } from "lucide-react";
 
-// Updated Steps with unique short descriptions
 const steps = [
   {
     no: "01",
     ar: {
-      title: "الاستشارة وتحديد النشاط التجاري",
-      desc: "نناقش فكرتك ونساعدك في اختيار النشاط المناسب وفق الأنظمة السعودية.",
+      title: "الاستشارة والتحديد",
+      desc: "نناقش فكرتك ونساعدك في اختيار النشاط المناسب وفق الأنظمة.",
     },
     en: {
-      title: "Consultation & Business Activity Selection",
-      desc: "We help you select the right activity aligned with Saudi business laws.",
+      title: "Consultation",
+      desc: "We discuss your idea and select the right activity per Saudi laws.",
     },
     icon: PhoneCall,
   },
@@ -28,10 +27,10 @@ const steps = [
     no: "02",
     ar: {
       title: "حجز الاسم التجاري",
-      desc: "اختيار اسم فريد وتسجيله رسميًا لحماية هوية العلامة التجارية.",
+      desc: "اختيار اسم فريد وتسجيله رسميًا لحماية هويتك.",
     },
     en: {
-      title: "Trade Name Reservation",
+      title: "Name Reservation",
       desc: "Selecting a unique business name and securing it legally.",
     },
     icon: FileCheck,
@@ -43,44 +42,44 @@ const steps = [
       desc: "إتمام جميع المتطلبات الحكومية حسب نوع النشاط.",
     },
     en: {
-      title: "Licensing & Approvals",
-      desc: "We obtain the needed approvals based on your business activity.",
+      title: "Approvals",
+      desc: "Obtaining all necessary government approvals for your activity.",
     },
     icon: ShieldCheck,
   },
   {
     no: "04",
     ar: {
-      title: "إصدار السجل التجاري",
+      title: "السجل التجاري",
       desc: "إصدار السجل التجاري رسميًا والبدء قانونيًا.",
     },
     en: {
-      title: "Commercial Registration (CR)",
-      desc: "We issue your CR so you can legally operate in Saudi Arabia.",
+      title: "CR Issuance",
+      desc: "Officially issuing your Commercial Registration to operate.",
     },
     icon: FileText,
   },
   {
     no: "05",
     ar: {
-      title: "المقر والحساب البنكي",
-      desc: "نوفر لك عنوانًا تجاريًا رسميًا ونساعدك بفتح حساب بنكي.",
+      title: "المقر والبنك",
+      desc: "توفير عنوان رسمي والمساعدة في فتح حساب بنكي.",
     },
     en: {
-      title: "Office Address & Bank Account",
-      desc: "We provide a legal business address and assist with banking setup.",
+      title: "Office & Bank",
+      desc: "Providing a legal address and assisting with bank account setup.",
     },
     icon: Building2,
   },
   {
     no: "06",
     ar: {
-      title: "تسجيل ضريبة القيمة المضافة",
-      desc: "إكمال التسجيل الضريبي لضمان الامتثال للنظام المالي.",
+      title: "ضريبة القيمة المضافة",
+      desc: "التسجيل الضريبي لضمان الامتثال المالي الكامل.",
     },
     en: {
       title: "VAT Registration",
-      desc: "We complete tax registration to ensure regulatory compliance.",
+      desc: "Completing tax registration for full financial compliance.",
     },
     icon: BadgeCheck,
   },
@@ -92,23 +91,29 @@ export default function CompanyFormationProcess() {
 
   return (
     <section
-      className="w-full py-32 px-6 bg-[#171717] text-white"
+      className="w-full py-24 px-4 md:px-8 bg-[#171717] text-white overflow-hidden"
       dir={isArabic ? "rtl" : "ltr"}
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-[1400px] mx-auto">
         {/* Header */}
-        <h2 className="text-4xl md:text-6xl font-extrabold text-center mb-20">
-          {isArabic ? "خطوات تأسيس شركتك" : "Your Company Formation Journey"}
-          <span className="text-[#ffd17a]">.</span>
-        </h2>
+        <div className="text-center mb-24 space-y-4">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
+            {isArabic ? "رحلة تأسيس شركتك" : "Formation Journey"}
+            <span className="text-[#ffd17a]">.</span>
+          </h2>
+          <p className="text-gray-400 max-w-2xl mx-auto text-sm md:text-base font-light">
+            {isArabic
+              ? "خطوات مدروسة وسلسة لضمان انطلاقة قوية لأعمالك في المملكة."
+              : "A streamlined, step-by-step process to ensure a strong business launch in the Kingdom."}
+          </p>
+        </div>
 
-        {/* Timeline */}
-        <div className="relative flex flex-col md:flex-row md:justify-between gap-16 md:gap-6">
+        {/* Steps Grid */}
+        <div className="relative grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-y-12 gap-x-4">
+          
+          {/* Desktop Connecting Line (Hidden on Mobile) */}
+          <div className="hidden lg:block absolute top-[2.5rem] left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#ffd17a]/50 to-transparent z-0" />
 
-          {/* Gold Line */}
-          <div className="hidden md:block absolute left-0 right-0 top-7 h-[3px] bg-[#b59752]/40" />
-
-          {/* Steps */}
           {steps.map((step, i) => {
             const Icon = step.icon;
             const content = isArabic ? step.ar : step.en;
@@ -116,27 +121,41 @@ export default function CompanyFormationProcess() {
             return (
               <div
                 key={i}
-                className="relative text-center md:text-left flex flex-col items-center md:items-start transition-transform duration-300 hover:scale-105"
+                className="group relative flex flex-col items-center text-center"
               >
-                {/* Number Bubble */}
-                <div className="w-16 h-16 rounded-full bg-[#ffd17a] text-black font-extrabold text-xl grid place-items-center z-10 mb-4 shadow-lg">
-                  {step.no}
+                {/* Mobile Connecting Line (Vertical) */}
+                {i !== steps.length - 1 && (
+                  <div className="absolute top-12 bottom-[-3rem] w-[1px] bg-[#333] lg:hidden z-0" />
+                )}
+
+                {/* Number / Icon Bubble */}
+                <div className="relative z-10 w-20 h-20 mb-6 flex items-center justify-center rounded-full bg-[#171717] border border-[#333] group-hover:border-[#ffd17a] transition-all duration-500 ease-out">
+                  
+                  {/* Inner Fill Effect */}
+                  <div className="absolute inset-2 rounded-full bg-[#1e1e1e] group-hover:bg-[#ffd17a] transition-colors duration-500" />
+                  
+                  {/* Icon */}
+                  <Icon 
+                    size={28} 
+                    strokeWidth={1.5}
+                    className="relative z-20 text-[#ffd17a] group-hover:text-[#171717] transition-colors duration-500" 
+                  />
+
+                  {/* Tiny Step Number Badge */}
+                  <div className="absolute -top-2 bg-[#171717] px-2 py-0.5 rounded border border-[#333] group-hover:border-[#ffd17a] transition-colors duration-500">
+                    <span className="text-[10px] font-mono text-[#ffd17a]">{step.no}</span>
+                  </div>
                 </div>
 
-                {/* Icon */}
-                <div className="p-3 bg-[#1e1e1e] rounded-xl border border-gray-700 mb-4">
-                  <Icon size={28} className="text-[#ffd17a]" />
+                {/* Content Container */}
+                <div className="px-2 transition-transform duration-500 group-hover:-translate-y-1">
+                  <h3 className="text-lg font-bold text-white mb-3 group-hover:text-[#ffd17a] transition-colors duration-300">
+                    {content.title}
+                  </h3>
+                  <p className="text-sm text-gray-400 leading-relaxed font-light">
+                    {content.desc}
+                  </p>
                 </div>
-
-                {/* Title */}
-                <h3 className="text-lg md:text-xl font-bold mb-2 text-white">
-                  {content.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-sm text-gray-400 max-w-[230px] leading-relaxed">
-                  {content.desc}
-                </p>
               </div>
             );
           })}

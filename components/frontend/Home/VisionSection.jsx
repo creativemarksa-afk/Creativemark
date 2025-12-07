@@ -26,9 +26,10 @@ const VisionSection = () => {
     {
       id: 'Vision',
       title: isArabic ? "رؤيتنا" : "Our Vision",
+      subtitle: isArabic ? "صياغة المستقبل" : "Architecting the Future",
       description: isArabic
-        ? "لقد نمت كرييتف مارك مع السوق المتغير باستمرار، ووسعنا فريق الخبراء لدينا لنقدم مجموعة كاملة من الخدمات في ريادة الأعمال وتأسيس الشركات والاستثمار الأجنبي. نؤمن بأن ريادة الأعمال قوة قادرة على إحداث التغيير، ونحن ملتزمون بمساعدة عملائنا على تحقيق النجاح طويل الأمد بالأدوات والموارد والدعم المناسب."
-        : "Creative Mark has grown with the ever-changing market, expanding our team of experts to offer a full range of services in entrepreneurship, company formation, and foreign investment. We believe entrepreneurship is a powerful force for change, and we are committed to helping our clients achieve long-term success with the right tools, resources, and support.",
+        ? "نؤمن بأن ريادة الأعمال قوة قادرة على إحداث التغيير. مهمتنا هي مساعدة عملائنا على تحقيق النجاح طويل الأمد بالأدوات والموارد والدعم المناسبين."
+        : "We believe entrepreneurship is a powerful force for change. We are committed to helping our clients achieve long-term success with the right tools, resources, and expert support.",
       icon: TrendingUp,
       bgImage: 'https://res.cloudinary.com/do5garmht/image/upload/v1757755927/riyadh_3-min_mx99ri.png',
       iconColor: 'text-[#ffd17a]'
@@ -36,9 +37,10 @@ const VisionSection = () => {
     {
       id: 'Mission',
       title: isArabic ? "مهمتنا" : "Our Mission",
+      subtitle: isArabic ? "دعم النمو" : "Empowering Growth",
       description: isArabic
-        ? "في كرييتف مارك، ندعم رواد الأعمال من خلال فهم أهدافهم وتحدياتهم. نساعد الشركات على التكوّن والنمو والازدهار في سوق متغير. من الفكرة إلى إطلاق العلامة التجارية، نقدم استراتيجيات عملية وإبداعية للنجاح طويل الأمد، مع التركيز على ريادة الأعمال وتأسيس الشركات والاستثمار العالمي."
-        : "At Creative Mark, we support entrepreneurs by understanding their goals and challenges. We help businesses take shape, grow, and thrive in a changing market. From idea to brand launch, we provide creative, practical strategies for long-term success, specializing in entrepreneurship, company formation, and global investment.",
+        ? "في كرييتف مارك، ندعم رواد الأعمال من خلال فهم أهدافهم وتحدياتهم. نقدم استراتيجيات عملية وإبداعية للنجاح طويل الأمد في السوق السعودي والعالمي."
+        : "We support entrepreneurs by understanding their goals and challenges. We provide creative, practical strategies for long-term success in the dynamic Saudi and global markets.",
       icon: Users,
       bgImage: 'https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png',
       iconColor: 'text-[#ffd17a]'
@@ -46,9 +48,10 @@ const VisionSection = () => {
     {
       id: 'promise',
       title: isArabic ? "وعدنا" : "Our Promise",
+      subtitle: isArabic ? "حلول موجهة للنتائج" : "Results-Driven Solutions",
       description: isArabic
-        ? "في كرييتف مارك، نقدم حلولًا عملية مصممة خصيصًا لمساعدة عملائنا على تحويل الأفكار إلى مشاريع ناجحة. نعمل بشكل وثيق مع رواد الأعمال لفهم أهدافهم وتحدياتهم، مع ضمان أن تكون كل استراتيجية قابلة للتنفيذ وتركز على النتائج. من الفكرة إلى إطلاق العلامة التجارية، نقدم الإرشاد والدعم لتحقيق النمو والنجاح طويل الأمد."
-        : "At Creative Mark, we provide tailored, practical solutions that help our clients turn ideas into thriving businesses. We work closely with entrepreneurs to understand their goals and challenges, ensuring every strategy is actionable and results-driven. From concept to brand launch, we offer guidance, resources, and support to foster growth and long-term success.",
+        ? "نقدم حلولًا عملية مصممة خصيصًا لمساعدة عملائنا على تحويل الأفكار إلى مشاريع ناجحة، مع ضمان أن كل استراتيجية تركز على النتائج."
+        : "We provide tailored, practical solutions that help our clients turn ideas into thriving businesses, ensuring every strategy is actionable and purely results-driven.",
       icon: Target,
       bgImage: 'https://res.cloudinary.com/do5garmht/image/upload/v1757755082/skyscrapper_riyadh_x0uigf.png',
       iconColor: 'text-[#ffd17a]'
@@ -56,31 +59,40 @@ const VisionSection = () => {
   ];
 
   return (
-    <section className="relative w-full min-h-screen flex items-center py-24 px-6 overflow-hidden bg-[#242021]">
-      {/* Dynamic Background Layer */}
+    <section 
+      className="relative w-full min-h-screen flex items-center py-32 px-4 md:px-8 overflow-hidden bg-[#171717]" 
+      dir={isRTL ? "rtl" : "ltr"}
+    >
+      {/* Dynamic Background Layer (Smooth Transition) */}
       <div className="absolute inset-0 z-0">
         <div
-          className={`absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-in-out
+          className={`absolute inset-0 bg-cover bg-center transition-all duration-[1200ms] ease-in-out will-change-transform
             ${activeBg ? 'scale-105 opacity-100' : 'scale-100 opacity-0'}`}
           style={{ backgroundImage: activeBg ? `url(${activeBg})` : 'none' }}
         />
-        {/* Stronger gradient overlay for text readability against active images (Smooth transition) */}
-        <div className={`absolute inset-0 bg-gradient-to-t from-[#242021] via-[#242021]/80 to-black/60 z-10
-          transition-opacity duration-1000 ease-in-out ${activeBg ? 'opacity-100' : 'opacity-90'}`} />
+        {/* Dark Overlay for Readability (Stronger Flat look) */}
+        <div className={`absolute inset-0 bg-gradient-to-t from-[#171717] via-[#171717]/90 to-black/80 z-10 
+          transition-opacity duration-1000 ease-in-out opacity-100`} 
+        />
       </div>
 
       <div className="relative z-20 w-full max-w-7xl mx-auto">
-        {/* Header section with sharp separator */}
-        <div className={`text-center mb-20 ${isArabic ? 'rtl' : 'ltr'}`}>
-          <h2 className="text-6xl md:text-8xl font-extrabold mb-8 text-white tracking-tight uppercase">
-            {isArabic ? "من نحن" : "About Us"}
+        
+        {/* Header section */}
+        <div className="text-center mb-24">
+          <span className="block text-[#ffd17a] text-sm font-bold tracking-widest uppercase mb-2">
+            {isArabic ? "قيمنا الجوهرية" : "Our Core Values"}
+          </span>
+          <h2 className="text-5xl md:text-7xl font-black text-white tracking-tight uppercase">
+            {isArabic ? "قصتنا" : "Our Story"}
             <span className="text-[#ffd17a]">.</span>
           </h2>
-          {/* Sharp rectangular separator */}
-          <div className="w-32 h-1 bg-[#ffd17a] mx-auto transition-colors duration-500" />
+          {/* Sleek Underline */}
+          <div className="w-16 h-1 bg-[#ffd17a] mx-auto mt-4 rounded-full" />
         </div>
 
-        <div className={`grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16 ${isArabic ? 'rtl' : 'ltr'}`}>
+        {/* Vision Cards Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
           {visionData.map((card, index) => {
             const IconComponent = card.icon;
             const isActive = activeCardId === card.id;
@@ -88,48 +100,52 @@ const VisionSection = () => {
             return (
               <div
                 key={card.id}
-                className="group relative flex flex-col justify-start cursor-pointer transition-all duration-500 ease-out p-6 border-b border-gray-700 hover:border-[#ffd17a]"
+                className="group relative flex flex-col justify-start cursor-pointer transition-all duration-500 ease-out p-8 border border-transparent hover:border-[#333]"
                 onMouseEnter={() => handleMouseEnter(card.bgImage, card.id)}
                 onMouseLeave={handleMouseLeave}
               >
-                
-                {/* Sharp Vertical Accent Line (The creative focus) */}
-                <div className={`absolute top-0 bottom-0 w-1 bg-[#ffd17a] transition-all duration-700 ease-in-out
-                  ${isRTL ? 'right-0 origin-top' : 'left-0 origin-top'}
-                  ${isActive ? 'scale-y-100 opacity-100' : 'scale-y-0 opacity-30 group-hover:scale-y-75'}`}
+                {/* Active Card Inner Border Glow */}
+                <div className={`absolute inset-0  transition-all duration-500 pointer-events-none 
+                    ${isActive 
+                      ? 'border-2 border-[#ffd17a]/50 bg-white/5' 
+                      : 'border-2 border-transparent group-hover:border-white/5'
+                    }`}
                 />
 
-                {/* Content Container - Subtle geometric shift on active */}
-                <div className={`relative z-10 h-full flex flex-col transition-all duration-500 ease-out
-                  ${isRTL ? 'pr-8' : 'pl-8'}
-                  ${isActive 
-                    ? (isRTL ? 'translate-x-2' : '-translate-x-2') 
-                    : ''
-                  }
+                {/* Geometric Corner Accents */}
+                <div className={`absolute w-3 h-3 border-2 transition-all duration-700 ease-in-out pointer-events-none ${isRTL ? 'border-l-0 border-t-0 right-0 top-0' : 'border-r-0 border-t-0 left-0 top-0'} ${isActive ? 'border-[#ffd17a] scale-100' : 'border-[#333] scale-0'}`} />
+                <div className={`absolute w-3 h-3 border-2 transition-all duration-700 ease-in-out pointer-events-none ${isRTL ? 'border-r-0 border-b-0 left-0 bottom-0' : 'border-l-0 border-b-0 right-0 bottom-0'} ${isActive ? 'border-[#ffd17a] scale-100' : 'border-[#333] scale-0'}`} />
+                
+                {/* Content Container - Subtle lift on active */}
+                <div className={`relative z-10 h-full flex flex-col transition-transform duration-500 ease-out
+                  ${isActive ? 'translate-y-[-5px]' : ''}
                 `}>
-                  {/* Icon and Title grouped sharply */}
-                  <div className="mb-6">
+                  
+                  {/* Icon & Subtitle */}
+                  <div className="mb-4">
+                    <span className="block text-[#ffd17a] text-sm font-light tracking-wider uppercase mb-2">
+                      {isArabic ? card.subtitle.ar : card.subtitle.en}
+                    </span>
                     <IconComponent 
                         size={48} 
-                        className={`${card.iconColor} mb-3 transition-all duration-500 
-                        ${isActive ? 'opacity-100 scale-110' : 'opacity-80'}`} 
+                        strokeWidth={1.5}
+                        className={`${card.iconColor} transition-all duration-500 
+                        ${isActive ? 'scale-[1.02] opacity-100' : 'opacity-80'}`} 
                     />
-                    <h3 className="text-3xl lg:text-4xl font-extrabold text-white uppercase tracking-wider transition-colors duration-500">
-                      {card.title}
-                    </h3>
                   </div>
 
+                  {/* Title */}
+                  <h3 className="text-3xl font-extrabold text-white uppercase tracking-wide mb-4 transition-colors duration-500">
+                    {card.title}
+                  </h3>
+                  
+                  {/* Description */}
                   <p className={`text-base leading-relaxed font-light flex-grow transition-colors duration-500
                     ${isActive ? 'text-white' : 'text-gray-400'}`}
                   >
                     {card.description}
                   </p>
                   
-                  {/* Subtle Footer Accent */}
-                  <div className={`mt-4 h-0.5 bg-[#ffd17a] transition-all duration-700 ease-out
-                    ${isRTL ? 'origin-right' : 'origin-left'}
-                    ${isActive ? 'w-full' : 'w-1/4 group-hover:w-1/2'}`}
-                  />
                 </div>
               </div>
             );
