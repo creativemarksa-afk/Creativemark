@@ -5,28 +5,21 @@ import { usePathname } from "next/navigation";
 
 // Icons
 const PhoneIcon = (props) => (
-  <svg
-    {...props}
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 3.08 2h3a2 2 0 0 1 2 1.72 17.5 17.5 0 0 0 .84 4.14 1 1 0 0 1-.5 1.25l-2.15 1.83a17.44 17.44 0 0 0 6 6l1.83-2.15a1 1 0 0 1 1.25-.5 17.5 17.5 0 0 0 4.14.84A2 2 0 0 1 22 16.92z"></path>
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor"
+  strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07
+    19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-.07-8.63A2 2 0 0 1 3.08 2h3
+    a2 2 0 0 1 2 1.72 17.5 17.5 0 0 0 .84 4.14 1 1 0 0 1-.5 1.25L6.27
+    10.94a17.44 17.44 0 0 0 6 6l1.83-2.15a1 1 0 0 1 1.25-.5 17.5 17.5
+    0 0 0 4.14.84A2 2 0 0 1 22 16.92z"/>
   </svg>
 );
 
 const WhatsAppIcon = (props) => (
-  <svg
-    {...props}
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-  >
-    <path d="M12.032 2.0019c-5.503 0-9.969 4.4791-9.969 10.0001 0 1.7779.467 3.541 1.365 5.093l-1.428 5.253 5.432-1.411c1.558.844 3.284 1.285 5.228 1.285 5.504 0 9.97-4.478 9.97-10.0001s-4.466-10.0001-9.97-10.0001zm0 18.25c-1.583 0-3.158-.415-4.482-1.22l-.321-.192-3.327.865.885-3.259-.208-.328c-.846-1.332-1.287-2.88-1.287-4.475 0-4.524 3.702-8.212 8.217-8.212 2.2 0 4.288.855 5.836 2.399 1.55 1.543 2.38 3.627 2.38 5.827 0 4.526-3.702 8.214-8.216 8.214zm4.417-5.326c-.237-.118-.847-.414-.98-.465-.132-.052-.23-.078-.328.077-.098.155-.378.465-.465.558-.09.099-.186.101-.344.05-.157-.05-1.556-.576-2.977-1.83-1.107-.976-1.859-2.153-2.086-2.54-.227-.384-.025-.59.167-.775.17-.168.378-.413.566-.62.188-.207.25-.378.376-.632.126-.256.064-.478-.033-.675-.098-.198-.88-.225-1.206-.225-.316 0-.687.042-.942.316-.255.274-.972.943-.972 2.296 0 1.352.997 2.65 1.13 2.846.132.196 1.96 2.946 4.706 4.095 2.261.944 2.76.757 3.276.707.56-.05 1.706-.697 1.943-1.372.238-.675.238-1.25.166-1.375-.072-.125-.237-.198-.492-.323z" />
+  <svg {...props} xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12.032 2C6.52 2 2 6.48 2 12c0 1.78.46 3.54 1.36 5.09L2 22l4.63-1.33
+    C8.19 21.5 10.03 22 12.03 22c5.5 0 9.97-4.48 9.97-10S17.53 2 12.03 2z"/>
   </svg>
 );
 
@@ -35,91 +28,71 @@ export default function FloatingContact() {
   const isArabic = pathname?.startsWith("/ar");
 
   const [open, setOpen] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => setIsMounted(true), []);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return null;
 
-const pushGtmEvent = (eventName, label) => {
-  console.log(`GTM Event Triggered → event: ${eventName}, label: ${label}`);
-
-  if (typeof window !== "undefined" && window.dataLayer) {
-    window.dataLayer.push({
-      event: eventName,
-      button_name: label,
-    });
-    console.log("📌 Pushed to dataLayer:", {
-      event: eventName,
-      button_name: label,
-    });
-  } else {
-    console.warn("⚠️ dataLayer not found! Check GTM installation.");
-  }
-};
-
-
-  if (!isMounted) return null;
+  const pushGtmEvent = (eventName, label) => {
+    if (typeof window !== "undefined" && window.dataLayer)
+      window.dataLayer.push({ event: eventName, button_name: label });
+  };
 
   return (
-    <div
-      className={`fixed bottom-6 z-50 flex flex-col gap-4 pointer-events-none
-        ${isArabic ? "left-4 items-start" : "right-4 items-end"}
-        md:${isArabic ? "left-6" : "right-6"}
-      `}
-      dir={isArabic ? "rtl" : "ltr"}
-    >
-
-      {/* WhatsApp Button */}
+    <div className="fixed bottom-6 right-4 z-50 flex flex-col gap-4 pointer-events-none">
+      
+      {/* WhatsApp */}
       <div
-        className={`flex items-center gap-3 transition-all duration-300 transform ${
-          open ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-10 pointer-events-none"
+        className={`flex items-center justify-end gap-3 transition-all duration-300 ${
+          open ? "opacity-100 translate-y-0 pointer-events-auto"
+               : "opacity-0 translate-y-10 pointer-events-none"
         }`}
-        style={{ transitionDelay: open ? "100ms" : "0ms" }}
+        style={{transitionDelay: open ? "100ms" : "0ms"}}
       >
-        <span className="bg-[#ffd17a] text-gray-800 text-sm font-medium px-3 py-1.5 shadow-lg rounded border">
-          {isArabic ? "تحدث عبر واتساب" : "Chat on WhatsApp"}
-        </span>
-
         <a
           href="https://wa.me/+966575270141"
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => {
-            pushGtmEvent("whatsapp_click", "WhatsApp Contact");
-          }}
-          className="w-14 h-14 rounded-full bg-[#25D366] text-white shadow-xl hover:bg-[#20bd5a] hover:scale-110 flex items-center justify-center transition-all duration-300 pointer-events-auto"
+          onClick={() => pushGtmEvent("whatsapp_click", "WhatsApp Contact")}
+          className="w-14 h-14 bg-[#25D366] text-white rounded-full shadow-xl hover:scale-110 flex items-center justify-center transition"
         >
           <WhatsAppIcon className="w-7 h-7" />
         </a>
+
+        <span className="bg-[#ffd17a] text-gray-800 text-sm font-medium px-3 py-1.5 rounded shadow-lg whitespace-nowrap pointer-events-none">
+          {isArabic ? "تحدث عبر واتساب" : "Chat on WhatsApp"}
+        </span>
       </div>
 
-      {/* Phone Button */}
+      {/* Call */}
       <div
-        className={`flex items-center gap-3 transition-all duration-300 transform ${
-          open ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-10 pointer-events-none"
+        className={`flex items-center justify-end gap-3 transition-all duration-300 ${
+          open ? "opacity-100 translate-y-0 pointer-events-auto"
+               : "opacity-0 translate-y-10 pointer-events-none"
         }`}
       >
-        <span className="bg-[#ffd17a] text-gray-800 text-sm font-medium px-3 py-1.5 shadow-lg rounded border">
-          {isArabic ? "اتصل بنا" : "Call Support"}
-        </span>
-
         <a
           href="tel:+966575270141"
-          onClick={() => pushGtmEvent("contact_click", "Contact Support")} // unchanged ✔
-          className="w-14 h-14 rounded-full bg-orange-500 text-white shadow-xl hover:bg-orange-600 hover:scale-110 flex items-center justify-center transition-all duration-300 pointer-events-auto"
+          onClick={() => pushGtmEvent("contact_click", "Call Support")}
+          className="w-12 h-12 md:w-16 md:h-16 bg-orange-500 text-white rounded-full shadow-xl hover:scale-110 flex items-center justify-center transition"
         >
-          <PhoneIcon className="w-6 h-6" />
+          <PhoneIcon className="w-4 h-4 md:w-6 md:h-6" />
         </a>
+
+        <span className="bg-[#ffd17a] text-gray-800 text-sm font-medium px-3 py-1.5 rounded shadow-lg whitespace-nowrap pointer-events-none">
+          {isArabic ? "اتصل بنا" : "Call Support"}
+        </span>
       </div>
 
-      {/* Toggle Action Button */}
+      {/* Toggle Button */}
       <button
         onClick={() => setOpen(!open)}
-        className="pointer-events-auto relative w-16 h-16 md:w-20 md:h-20 flex items-center justify-center rounded-full bg-[#242021] border-2 border-[#ffd17a] text-white shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300"
-        aria-label="Toggle contact options"
+        className="pointer-events-auto w-12 h-12 md:w-20 md:h-20 flex items-center justify-center rounded-full bg-[#242021] text-white border-2 border-[#ffd17a] shadow-xl hover:scale-105 transition"
       >
-        {!open && <span className="absolute inset-0 rounded-full bg-[#ffd17a] opacity-20 animate-ping"></span>}
-        <Share className={`w-8 h-8 transition-transform duration-300 ${open ? "rotate-[135deg]" : "rotate-0"}`} />
+        {!open && <span className="absolute inset-0 bg-[#ffd17a] opacity-20 rounded-full animate-ping" />}
+        <Share className={`w-4 h-4 md:w-8 md:h-8 transition ${open ? "rotate-[135deg]" : ""}`} />
       </button>
+
     </div>
   );
 }
