@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-   images: {
+  images: {
     remotePatterns: [
       {
         protocol: 'https',
@@ -12,9 +12,14 @@ const nextConfig = {
         hostname: 'res.cloudinary.com',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'kskanwxagtoxlwgzkbns.supabase.co',
+        pathname: '/**', // Allow all paths under Supabase storage
+      },
     ],
   },
-  reactStrictMode: true,      // optional, good for dev
+  reactStrictMode: true,
 };
 
 export default nextConfig;

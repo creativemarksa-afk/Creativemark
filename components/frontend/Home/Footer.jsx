@@ -29,7 +29,7 @@ const Footer = () => {
     contactUs: isArabic ? "تواصل معنا" : "Contact Us",
     email: isArabic ? "البريد الإلكتروني" : "Email",
     phone: isArabic ? "رقم الهاتف" : "Phone",
-    address: "Al Olaya, Shuraih Al Qadi, Riyadh, 9386",
+    address: "Rifah Ibn Rafi Street, Al Olaya, Riyadh, 9386",
 
     copy: isArabic
       ? "جميع الحقوق محفوظة. كريتف مارك"

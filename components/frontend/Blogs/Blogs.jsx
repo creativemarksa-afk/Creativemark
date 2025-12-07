@@ -18,6 +18,7 @@ const Blogs = () => {
       try {
         const res = await fetch("/api/blogs", { method: "GET" });
         const data = await res.json();
+        console.log("Fetched blogs:", data);
         setBlogPosts(data.data || []);
       } catch (err) {
         console.error("Error fetching blogs:", err);

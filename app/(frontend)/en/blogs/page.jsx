@@ -1,4 +1,4 @@
-import BlogsClient from "./BlogsClient";
+import Blogs from "@/components/frontend/Blogs/Blogs";
 
 export const metadata = {
   title: "CreativeMark Blog | Business Insights & Startup Guides in Saudi Arabia",
@@ -58,5 +58,5 @@ export const metadata = {
 
 
 export default function BlogsPage() {
-  return <BlogsClient />;
+  return <Blogs />;
 }

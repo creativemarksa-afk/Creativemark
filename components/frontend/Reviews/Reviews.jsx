@@ -28,10 +28,12 @@ const ReviewsPage = () => {
       : "We’d love to hear your experience. Your feedback helps us improve.",
     yourName: isArabic ? "اسمك *" : "Your Name *",
     yourEmail: isArabic ? "البريد الإلكتروني" : "Email",
+    yourDesignation: isArabic ? "منصبك" : "Your Designation",
     yourRating: isArabic ? "تقييمك *" : "Your Rating *",
     yourReview: isArabic ? "مراجعتك *" : "Your Review *",
     placeholderName: isArabic ? "أدخل اسمك" : "Enter your name",
     placeholderEmail: isArabic ? "أدخل بريدك الإلكتروني" : "Enter your email",
+    placeholderDesignation: isArabic ? "أدخل منصبك" : "Enter your designation",
     placeholderReview: isArabic ? "أدخل رأيك" : "Write your review",
     submitReview: isArabic ? "إرسال التقييم" : "Submit Review",
     submitting: isArabic ? "جاري الإرسال..." : "Submitting...",
@@ -48,7 +50,7 @@ const ReviewsPage = () => {
   };
 
   const [reviewsData, setReviewsData] = useState([]);
-  const [formData, setFormData] = useState({ name: "", email: "", rating: 0, review: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", rating: 0, review: "", designation: "" });
   const [loading, setLoading] = useState(false);
   const [formErrors, setFormErrors] = useState({});
   const [hoveredRating, setHoveredRating] = useState(0);
@@ -117,7 +119,7 @@ const ReviewsPage = () => {
           confirmButtonColor: "#ffd17a",
         });
 
-        setFormData({ name: "", email: "", rating: 0, review: "" });
+        setFormData({ name: "", email: "", rating: 0, review: "", designation: "" });
         fetchReviews();
       } else throw new Error();
     } catch (err) {
@@ -211,6 +213,15 @@ const ReviewsPage = () => {
               value={formData.email}
               onChange={handleChange}
               placeholder={text.placeholderEmail}
+              className="w-full p-4 bg-[#1a1a1a] border border-gray-700 text-white"
+            />
+
+            {/* Designation */}
+            <input
+              name="designation"
+              value={formData.designation}
+              onChange={handleChange}
+              placeholder={text.placeholderDesignation}
               className="w-full p-4 bg-[#1a1a1a] border border-gray-700 text-white"
             />
 
