@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from 'react';
-import { Play } from 'lucide-react';
+import React, { useState, useMemo } from 'react';
+import { Briefcase, Globe, Landmark, DollarSign, Users, TrendingUp, Award, Home, ArrowRight, ArrowLeft } from 'lucide-react';
 import { usePathname } from "next/navigation";
 
+// Assign relevant images and icons based on the service category
 const servicesDataRaw = [
   {
     id: "establishing-companies",
@@ -16,6 +17,7 @@ const servicesDataRaw = [
       en: "Comprehensive services for establishing companies in Saudi Arabia for citizens, GCC nationals, and foreign investors."
     },
     image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950788/Establish_Company-min_yaotoi.png",
+    icon: Briefcase,
     category: "01"
   },
   {
@@ -29,7 +31,8 @@ const servicesDataRaw = [
       en: "Assisting you with acquiring foreign companies in 10 different countries."
     },
     image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950785/Acquiring_comoany-min_sakhad.png",
-    category: "02"
+    icon: Globe,
+    category: "04" 
   },
   {
     id: "establishing-saudi-companies",
@@ -42,7 +45,8 @@ const servicesDataRaw = [
       en: "Facilitating the establishment of Saudi companies in the United Arab Emirates."
     },
     image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950788/Companu_in_uae-min_vgglaa.png",
-    category: "03"
+    icon: Landmark,
+    category: "02" 
   },
   {
     id: "taxes-and-budgets",
@@ -55,7 +59,8 @@ const servicesDataRaw = [
       en: "Everything related to taxes and budgets."
     },
     image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950786/taxes-min_auuzxe.png",
-    category: "04"
+    icon: DollarSign,
+    category: "07" 
   },
   {
     id: "human-resources-and-auditing",
@@ -68,7 +73,8 @@ const servicesDataRaw = [
       en: "Human resources and auditing services."
     },
     image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950789/human_resources-min_xnwbhv.png",
-    category: "05"
+    icon: Users,
+    category: "05" 
   },
   {
     id: "organizing-investment-tours",
@@ -81,7 +87,8 @@ const servicesDataRaw = [
       en: "Organizing investment tours for investors."
     },
     image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950788/invester-min_lyv0ok.png",
-    category: "08"
+    icon: TrendingUp,
+    category: "08" 
   },
   {
     id: "quality-certificates",
@@ -94,7 +101,8 @@ const servicesDataRaw = [
       en: "Assisting with obtaining quality certificates such as ISO and others."
     },
     image: "https://res.cloudinary.com/do5garmht/image/upload/v1757951527/certificates-min_jzglwz.png",
-    category: "09"
+    icon: Award,
+    category: "03" 
   },
   {
     id: "providing-suitable-headquarters",
@@ -107,162 +115,231 @@ const servicesDataRaw = [
       en: "Providing suitable office headquarters for companies."
     },
     image: "https://res.cloudinary.com/do5garmht/image/upload/v1757951527/headquarter-min_fipxyp.png",
-    category: "10"
+    icon: Home,
+    category: "10" 
   }
 ];
+
+// Sort the data based on the category number (01, 02, 03, 04, 05, 06...)
+const servicesDataSorted = servicesDataRaw.sort((a, b) => 
+  parseInt(a.category, 10) - parseInt(b.category, 10)
+);
+
 
 const ServicesSection = () => {
   const pathname = usePathname();
   const isArabic = pathname.startsWith("/ar");
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-
-  const carouselRef = useRef(null);
-  const intervalRef = useRef(null);
-  
-  const [isDragging, setIsDragging] = useState(false);
-  const [dragStartX, setDragStartX] = useState(0);
-  const [dragDelta, setDragDelta] = useState(0);
-
-  const totalCards = servicesDataRaw.length;
   const isRTL = isArabic;
 
-  const startAutoSlide = () => {
-    if (isPlaying) {
-      intervalRef.current = setInterval(() => {
-        setActiveIndex((prev) => prev + 1);
-      }, 4000);
-    }
+  // State to track the active (focused) card index
+  const [activeIndex, setActiveIndex] = useState(0); 
+
+  const totalCards = servicesDataSorted.length;
+
+  const goToNext = () => {
+    setActiveIndex((prevIndex) => (prevIndex === totalCards - 1 ? 0 : prevIndex + 1));
   };
 
-  const stopAutoSlide = () => clearInterval(intervalRef.current);
+  const goToPrev = () => {
+    setActiveIndex((prevIndex) => (prevIndex === 0 ? totalCards - 1 : prevIndex - 1));
+  };
 
-  useEffect(() => {
-    stopAutoSlide();
-    startAutoSlide();
-    return () => stopAutoSlide();
-  }, [isPlaying, isRTL]);
+  // Helper to get the correct card data for display order (circular loop)
+  const getCardPosition = (index) => {
+    let position = index - activeIndex;
 
-  useEffect(() => {
-    if (activeIndex >= totalCards) {
-      setTimeout(() => {
-        carouselRef.current && (carouselRef.current.style.transition = 'none');
-        setActiveIndex(0);
-      }, 700);
+    // Handle wrap-around for the carousel effect
+    if (position < -Math.floor(totalCards / 2)) {
+      position += totalCards;
+    } else if (position > Math.ceil(totalCards / 2)) {
+      position -= totalCards;
     }
-  }, [activeIndex]);
-
-  const getTransformValue = () => {
-    const cardElement = carouselRef.current?.querySelector('.service-card');
-    if (!cardElement) return 'translateX(0)';
     
-    const cardWidth = cardElement.offsetWidth;
-    const gap = 32;
-    const base = isRTL ? (activeIndex * (cardWidth + gap)) : -(activeIndex * (cardWidth + gap));
-    
-    return `translateX(${base + dragDelta}px)`;
+    return position;
   };
 
-  const handleDragStart = (e) => {
-    stopAutoSlide();
-    setIsDragging(true);
-    setDragStartX(e.touches?.[0].clientX ?? e.clientX);
-    carouselRef.current && (carouselRef.current.style.transition = 'none');
+  // Memoize the transformed cards to apply the styles
+  const transformedCards = useMemo(() => {
+    return servicesDataSorted.map((service, index) => {
+      const position = getCardPosition(index);
+      const isFocused = position === 0;
+
+      // Define CSS transformations based on position
+      let transform, zIndex, opacity, pointerEvents;
+      let blur = 'blur(0px)';
+
+      if (isFocused) {
+        // Center/Active card
+        transform = 'translateX(0) scale(1.15)';
+        zIndex = 20;
+        opacity = 1;
+        pointerEvents = 'auto';
+      } else if (position === -1) {
+        // Left (or Right in RTL) card
+        transform = isRTL 
+          ? 'translateX(280px) scale(0.9) rotateY(-15deg)' // Shift Right for RTL
+          : 'translateX(-280px) scale(0.9) rotateY(15deg)'; // Shift Left for LTR
+        zIndex = 10;
+        opacity = 0.5;
+        blur = 'blur(2px)';
+        pointerEvents = 'none';
+      } else if (position === 1) {
+        // Right (or Left in RTL) card
+        transform = isRTL 
+          ? 'translateX(-280px) scale(0.9) rotateY(15deg)' // Shift Left for RTL
+          : 'translateX(280px) scale(0.9) rotateY(-15deg)'; // Shift Right for LTR
+        zIndex = 10;
+        opacity = 0.5;
+        blur = 'blur(2px)';
+        pointerEvents = 'none';
+      } else {
+        // Off-screen cards
+        transform = 'scale(0.8)';
+        zIndex = 5;
+        opacity = 0;
+        pointerEvents = 'none';
+      }
+      
+      // Only show the three main visible cards
+      const isVisible = Math.abs(position) <= 1;
+
+      return {
+        ...service,
+        isFocused,
+        position,
+        isVisible,
+        style: {
+          transform,
+          zIndex,
+          opacity: isVisible ? opacity : 0, // Force hide off-screen cards
+          filter: blur,
+          pointerEvents,
+          // Use 'visibility: hidden' for truly off-screen items to prevent rendering issues, but opacity: 0 handles it fine
+        }
+      };
+    });
+  }, [activeIndex, totalCards, isRTL]);
+
+
+  // Helper to render the Card component (matching the image's structure)
+  const Card = ({ service, style }) => {
+    const IconComponent = service.icon;
+    const isFocused = service.isFocused;
+
+    // Determine content text based on focus state (full description only on focused card)
+    const title = isArabic ? service.title.ar : service.title.en;
+    const description = isArabic ? service.description.ar : service.description.en;
+
+    return (
+      <div
+        key={service.id}
+        className={`absolute top-0 left-1/2 -translate-x-1/2 w-[300px] md:w-[450px] lg:w-[480px] h-[350px] bg-[#242021] border border-gray-800 
+          rounded-md shadow-2xl transition-all duration-700 ease-in-out origin-center p-6 ${isFocused ? 'shadow-[#ffd17a]/30' : 'shadow-black/50'}`}
+        style={style}
+      >
+        <div className="flex flex-col h-full text-white">
+
+          {/* Top Row: Image, Category Number, Icon */}
+          <div className={`flex ${isRTL ? 'flex-row-reverse' : 'flex-row'} items-start justify-between mb-4`}>
+            
+            {/* Image Thumbnail */}
+            <div className={`relative w-24 h-24 overflow-hidden rounded-lg border-2 ${isFocused ? 'border-[#ffd17a]' : 'border-gray-700'} flex-shrink-0`}>
+                <img 
+                    src={service.image} 
+                    alt={title} 
+                    className="w-full h-full object-cover transition-transform duration-500" 
+                />
+            </div>
+
+            {/* Category Number & Icon (Positioned Right/Left of Image) */}
+            <div className={`flex flex-col ${isRTL ? 'items-start' : 'items-end'}`}>
+                {/* Icon in Gold Box */}
+                <div className="p-2 bg-[#ffd17a] rounded-lg mb-2">
+                    <IconComponent size={20} className="text-black" />
+                </div>
+                {/* Category Number */}
+                <span className={`text-3xl font-extrabold ${isFocused ? 'text-[#ffd17a]' : 'text-gray-500'} transition-colors duration-500`}>
+                    {service.category}
+                </span>
+            </div>
+          </div>
+          
+          {/* Content Area */}
+          <h3 className={`text-lg md:text-2xl font-bold mb-3 ${isFocused ? 'text-white' : 'text-gray-300'} line-clamp-2`}>
+            {title}
+          </h3>
+          
+          {/* Description (Only show on focused card, or small preview on others if needed) */}
+          <p className={`text-xs text-gray-400 leading-relaxed transition-opacity duration-300 ${isFocused ? 'block' : 'hidden'}`}>
+            {description}
+          </p>
+
+        
+        </div>
+      </div>
+    );
   };
 
-  const handleDragMove = (e) => {
-    if (!isDragging) return;
-    const currentX = e.touches?.[0].clientX ?? e.clientX;
-    setDragDelta(currentX - dragStartX);
-  };
-
-  const handleDragEnd = () => {
-    setIsDragging(false);
-    const threshold = 50;
-
-    if ((!isRTL && dragDelta < -threshold) || (isRTL && dragDelta > threshold)) {
-      setActiveIndex((prev) => prev + 1);
-    } else if ((!isRTL && dragDelta > threshold) || (isRTL && dragDelta < -threshold)) {
-      setActiveIndex((prev) => prev === 0 ? totalCards - 1 : prev - 1);
-    }
-
-    setDragDelta(0);
-    startAutoSlide();
-    carouselRef.current && (carouselRef.current.style.transition = 'transform 700ms ease-in-out');
-  };
 
   return (
-    <section className="relative w-full py-24 px-6 bg-[#1a1a1a] min-h-screen overflow-hidden" dir={isRTL ? "rtl" : "ltr"}>
+    <section className="relative w-full pt-32 pb-48 px-6 bg-[#1a1a1a] min-h-[90vh] overflow-hidden" dir={isRTL ? "rtl" : "ltr"}>
       
-      {/* Background image */}
-      <div className="absolute inset-0 bg-cover bg-center z-0 transition-all duration-1000 ease-out"
-        style={{ backgroundImage: `url(${servicesDataRaw[activeIndex % totalCards].image})` }} />
-      <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/70 to-black/60 z-10"></div>
+      {/* Background Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-[#1a1a1a] to-[#1a1a1a] z-10"></div>
 
       <div className="relative z-20 w-full max-w-7xl mx-auto text-white">
         
-        {/* Header */}
-        <div className="flex items-center justify-between mb-20">
-          <h2 className="text-4xl md:text-8xl font-bold uppercase tracking-tight" style={{ color: '#ffd17a' }}>
-            {isArabic ? "خدماتنا" : "Our Services"}
-          </h2>
-          <button onClick={() => setIsPlaying(!isPlaying)}
-            className="w-12 h-12 bg-[#ffd17a] text-black flex items-center justify-center hover:opacity-80">
-            <Play size={16} className={isPlaying ? 'animate-pulse' : ''} />
-          </button>
-        </div>
+        {/* Header and Controls */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-24">
+          <div className='mb-8 lg:mb-0'>
+            <h2 className="text-5xl md:text-7xl font-extrabold uppercase tracking-tight">
+              {isArabic ? "خدماتنا" : "Our Services"}
+              <span className='text-[#ffd17a]'>.</span>
+            </h2>
+            <h3 className='text-3xl font-bold text-gray-400 mt-2'>
+                {isArabic ? "اختيارات متعددة" : "Multiple Choices"}
+            </h3>
+          </div>
 
-        {/* Carousel */}
-        <div className="overflow-hidden w-full">
-          <div
-            ref={carouselRef}
-            className={`flex gap-8 transition-transform duration-700 ease-in-out`}
-            style={{ transform: getTransformValue() }}
-            onMouseDown={handleDragStart}
-            onMouseMove={handleDragMove}
-            onMouseUp={handleDragEnd}
-            onMouseLeave={handleDragEnd}
-            onTouchStart={handleDragStart}
-            onTouchMove={handleDragMove}
-            onTouchEnd={handleDragEnd}
-          >
-            {[...servicesDataRaw, ...servicesDataRaw].map((service, index) => (
-              <div key={service.id + index}
-                className="service-card flex-shrink-0 w-full md:w-[calc(50%-16px)] lg:w-[calc(25%-24px)] bg-[#242021] border border-gray-700 rounded-lg overflow-hidden cursor-pointer group">
-                
-                <div className="relative h-48">
-                  <img src={service.image} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-all duration-700" />
-                  <span className="absolute top-6 right-6 text-3xl text-[#ffd17a] font-bold opacity-80">{service.category}</span>
-                </div>
+          {/* Navigation Controls (Arrows and Dots) */}
+          <div className={`flex items-center space-x-4 ${isRTL ? 'space-x-reverse' : ''}`}>
+            {/* Arrows */}
+            <button 
+              onClick={goToPrev} 
+              className="p-3 rounded-full bg-white/10 hover:bg-[#ffd17a] transition-colors duration-300 group"
+              aria-label={isArabic ? "السابق" : "Previous"}
+            >
+              <ArrowLeft size={20} className={`text-white group-hover:text-black ${isRTL ? 'transform rotate-180' : ''}`} />
+            </button>
 
-                <div className="p-6">
-                  <p className="text-sm font-bold text-[#ffd17a] mb-1">
-                    {isArabic ? service.title.ar : service.title.en}
-                  </p>
-                  <p className="text-sm text-gray-300 line-clamp-3">
-                    {isArabic ? service.description.ar : service.description.en}
-                  </p>
-
-                  <div className="mt-4 border-t border-gray-600 pt-4">
-                    <button className="text-[#ffd17a] text-xs uppercase tracking-wider hover:opacity-80">
-                      {isArabic ? "عرض المزيد" : "Learn More →"}
-                    </button>
-                  </div>
-                </div>
-              </div>
+            {/* Dots */}
+            {servicesDataSorted.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setActiveIndex(index)}
+                className={`w-3 h-3 rounded-full transition-colors duration-300 ${
+                  activeIndex === index ? 'bg-[#ffd17a]' : 'bg-white/30 hover:bg-white/50'
+                }`}
+                aria-label={`${isArabic ? "انتقال إلى الخدمة رقم" : "Go to service"} ${index + 1}`}
+              />
             ))}
+
+            <button 
+              onClick={goToNext} 
+              className="p-3 rounded-full bg-white/10 hover:bg-[#ffd17a] transition-colors duration-300 group"
+              aria-label={isArabic ? "التالي" : "Next"}
+            >
+              <ArrowRight size={20} className={`text-white group-hover:text-black ${isRTL ? 'transform rotate-180' : ''}`} />
+            </button>
           </div>
         </div>
+      </div>
 
-        {/* Dots */}
-        <div className="flex justify-center mt-10 gap-3">
-          {servicesDataRaw.map((_, i) => (
-            <button key={i}
-              className={`rounded-full transition-all duration-300 ${activeIndex % totalCards === i ? "w-10 h-2 bg-[#ffd17a]" : "w-2 h-2 bg-gray-500"}`}
-              onClick={() => setActiveIndex(i)}
-            />
-          ))}
-        </div>
+      {/* 3D Carousel Container */}
+      <div className="relative w-full h-[400px] mt-10 z-20" style={{ perspective: '1200px' }}>
+        {transformedCards.map((service) => (
+          <Card key={service.id} service={service} style={service.style} />
+        ))}
       </div>
     </section>
   );

@@ -1,34 +1,39 @@
+"use client";
+
 import Script from "next/script";
-import React from 'react'
-import Reviews from '@/components/frontend/Reviews/Reviews'
+import Reviews from "@/components/frontend/Reviews/Reviews";
 
 export const metadata = {
-  title: "Client Reviews & Success Stories | CreativeMark Saudi Arabia",
+  title: "Client Reviews & Testimonials | Creativemark",
   description:
-    "See what clients say about CreativeMark’s business setup and consulting services in Saudi Arabia. Real reviews from entrepreneurs and investors we’ve helped succeed.",
+    "Read real reviews and testimonials from our satisfied clients about Creativemark's business setup and consulting services in Saudi Arabia.",
   keywords: [
-    "client reviews CreativeMark",
-    "business consulting testimonials",
-    "company formation reviews Riyadh",
-    "entrepreneur success stories Saudi Arabia",
-    "business setup testimonials KSA",
-    "customer feedback CreativeMark"
+    "Client reviews",
+    "Customer testimonials",
+    "Business setup reviews",
+    "Company formation reviews",
+    "Saudi business services feedback",
+    "Creativemark reviews",
+    "Corporate service testimonials",
+    "Client satisfaction",
+    "Success stories",
+    "Client opinions"
   ],
   robots: { index: true, follow: true },
 
   openGraph: {
-    title: "Client Reviews | Real Testimonials from Saudi Arabia Businesses",
+    title: "Client Reviews & Testimonials | Creativemark",
     description:
-      "Read real client testimonials about our business setup and advisory services across Saudi Arabia.",
-    url: "https://www.creativemaark.com/en/review",
-    siteName: "CreativeMark",
+      "Discover what our clients say about our company formation and business growth services in Saudi Arabia.",
+    url: "https://www.creativemaark.com/en/reviews",
+    siteName: "Creativemark",
     images: [
       {
         url: "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
         width: 1200,
         height: 630,
-        alt: "CreativeMark Client Reviews",
-      },
+        alt: "Client Reviews Creativemark",
+      }
     ],
     locale: "en_US",
     type: "website",
@@ -36,9 +41,9 @@ export const metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Client Reviews | CreativeMark",
+    title: "Client Reviews & Testimonials | Creativemark",
     description:
-      "Discover how CreativeMark supports successful business launches in Saudi Arabia through client testimonials.",
+      "See how clients rate our business setup support and consulting expertise.",
     images: [
       "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png"
     ],
@@ -46,20 +51,20 @@ export const metadata = {
   },
 
   alternates: {
-    canonical: "https://www.creativemaark.com/en/review",
+    canonical: "https://www.creativemaark.com/en/reviews",
     languages: {
-      en: "https://www.creativemaark.com/en/review",
-      ar: "https://www.creativemaark.com/ar/review",
+      en: "https://www.creativemaark.com/en/reviews",
+      ar: "https://www.creativemaark.com/ar/reviews",
     },
   },
 };
 
-
 const ReviewsPage = () => {
   return (
     <>
+      {/* Local Business Schema */}
       <Script
-        id="local-business-schema"
+        id="local-business-schema-en"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
@@ -84,11 +89,13 @@ const ReviewsPage = () => {
             "sameAs": [
               "https://www.creativemaark.com"
             ]
-          })
+          }),
         }}
       />
+
+      {/* Aggregate Rating Schema */}
       <Script
-        id="aggregate-rating-schema"
+        id="aggregate-rating-schema-en"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
@@ -101,11 +108,13 @@ const ReviewsPage = () => {
             "ratingValue": "4.9",
             "bestRating": "5",
             "reviewCount": "50"
-          })
+          }),
         }}
       />
+
+      {/* Breadcrumb Schema */}
       <Script
-        id="breadcrumb-schema"
+        id="breadcrumb-schema-en"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
@@ -116,21 +125,22 @@ const ReviewsPage = () => {
                 "@type": "ListItem",
                 "position": 1,
                 "name": "Home",
-                "item": "https://www.creativemaark.com/en"
+                "item": "https://www.creativemaark.com/en",
               },
               {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "Client Reviews & Success Stories | CreativeMark Saudi Arabia",
-                "item": "https://www.creativemaark.com/en/review"
+                "name": "Client Reviews & Testimonials",
+                "item": "https://www.creativemaark.com/en/reviews",
               }
             ]
-          })
+          }),
         }}
       />
-      <Reviews/>
-    </>
-  )
-}
 
-export default ReviewsPage
+      <Reviews />
+    </>
+  );
+};
+
+export default ReviewsPage;

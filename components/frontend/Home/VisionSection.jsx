@@ -7,6 +7,8 @@ import { usePathname } from 'next/navigation';
 const VisionSection = () => {
   const pathname = usePathname();
   const isArabic = pathname.startsWith("/ar");
+  const isRTL = isArabic;
+
   const [activeBg, setActiveBg] = useState(null);
   const [activeCardId, setActiveCardId] = useState(null);
 
@@ -54,60 +56,81 @@ const VisionSection = () => {
   ];
 
   return (
-    <section className="relative w-full min-h-screen flex items-center py-20 px-6 overflow-hidden">
-      <div className="absolute inset-0 bg-[#242021] z-0" />
+    <section className="relative w-full min-h-screen flex items-center py-24 px-6 overflow-hidden bg-[#242021]">
+      {/* Dynamic Background Layer */}
+      <div className="absolute inset-0 z-0">
+        <div
+          className={`absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-in-out
+            ${activeBg ? 'scale-105 opacity-100' : 'scale-100 opacity-0'}`}
+          style={{ backgroundImage: activeBg ? `url(${activeBg})` : 'none' }}
+        />
+        {/* Stronger gradient overlay for text readability against active images (Smooth transition) */}
+        <div className={`absolute inset-0 bg-gradient-to-t from-[#242021] via-[#242021]/80 to-black/60 z-10
+          transition-opacity duration-1000 ease-in-out ${activeBg ? 'opacity-100' : 'opacity-90'}`} />
+      </div>
 
-      <div
-        className={`absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-out z-0
-          ${activeBg ? 'scale-110 opacity-100' : 'scale-100 opacity-0'}`}
-        style={{ backgroundImage: activeBg ? `url(${activeBg})` : 'none' }}
-      />
-
-      <div className={`absolute inset-0 bg-gradient-to-br from-black/80 via-black/70 to-black/60 z-10
-        transition-opacity duration-1000 ${activeBg ? 'opacity-100' : 'opacity-0'}`} />
-
-      <div className="relative z-20 w-full max-w-7xl mx-auto text-white">
-        <div className="text-center mb-16">
-          <h2 className="text-5xl md:text-8xl md:font-bold mb-6 bg-[#ffd17a] bg-clip-text text-transparent">
+      <div className="relative z-20 w-full max-w-7xl mx-auto">
+        {/* Header section with sharp separator */}
+        <div className={`text-center mb-20 ${isArabic ? 'rtl' : 'ltr'}`}>
+          <h2 className="text-6xl md:text-8xl font-extrabold mb-8 text-white tracking-tight uppercase">
             {isArabic ? "من نحن" : "About Us"}
+            <span className="text-[#ffd17a]">.</span>
           </h2>
-          <div className="w-24 h-1 bg-[#ffd17a] mx-auto rounded-full" />
+          {/* Sharp rectangular separator */}
+          <div className="w-32 h-1 bg-[#ffd17a] mx-auto transition-colors duration-500" />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-6">
+        <div className={`grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16 ${isArabic ? 'rtl' : 'ltr'}`}>
           {visionData.map((card, index) => {
             const IconComponent = card.icon;
+            const isActive = activeCardId === card.id;
+
             return (
               <div
                 key={card.id}
-                className={`group relative p-8 lg:p-10 flex flex-col justify-between min-h-[400px]
-                  border border-white/20 transition-all duration-500 ease-out cursor-pointer
-                  ${activeCardId === card.id
-                    ? 'bg-[#242021]/10 scale-105 border-white/40 shadow-2xl shadow-white/20'
-                    : 'bg-[#242021]/5 hover:bg-white/8 hover:scale-102 hover:border-white/30'
-                  }`}
+                className="group relative flex flex-col justify-start cursor-pointer transition-all duration-500 ease-out p-6 border-b border-gray-700 hover:border-[#ffd17a]"
                 onMouseEnter={() => handleMouseEnter(card.bgImage, card.id)}
                 onMouseLeave={handleMouseLeave}
-                style={{ animationDelay: `${index * 0.2}s` }}
               >
-                <div className="relative z-10">
-                  <div className={`mb-6 transition-all duration-300 ${activeCardId === card.id ? 'scale-110' : ''}`}>
-                    <IconComponent size={48} className={card.iconColor} />
+                
+                {/* Sharp Vertical Accent Line (The creative focus) */}
+                <div className={`absolute top-0 bottom-0 w-1 bg-[#ffd17a] transition-all duration-700 ease-in-out
+                  ${isRTL ? 'right-0 origin-top' : 'left-0 origin-top'}
+                  ${isActive ? 'scale-y-100 opacity-100' : 'scale-y-0 opacity-30 group-hover:scale-y-75'}`}
+                />
+
+                {/* Content Container - Subtle geometric shift on active */}
+                <div className={`relative z-10 h-full flex flex-col transition-all duration-500 ease-out
+                  ${isRTL ? 'pr-8' : 'pl-8'}
+                  ${isActive 
+                    ? (isRTL ? 'translate-x-2' : '-translate-x-2') 
+                    : ''
+                  }
+                `}>
+                  {/* Icon and Title grouped sharply */}
+                  <div className="mb-6">
+                    <IconComponent 
+                        size={48} 
+                        className={`${card.iconColor} mb-3 transition-all duration-500 
+                        ${isActive ? 'opacity-100 scale-110' : 'opacity-80'}`} 
+                    />
+                    <h3 className="text-3xl lg:text-4xl font-extrabold text-white uppercase tracking-wider transition-colors duration-500">
+                      {card.title}
+                    </h3>
                   </div>
-                  <h3 className="text-3xl lg:text-4xl font-bold mb-6">
-                    {card.title}
-                  </h3>
-                  <p className="text-base leading-relaxed text-gray-200">
+
+                  <p className={`text-base leading-relaxed font-light flex-grow transition-colors duration-500
+                    ${isActive ? 'text-white' : 'text-gray-400'}`}
+                  >
                     {card.description}
                   </p>
+                  
+                  {/* Subtle Footer Accent */}
+                  <div className={`mt-4 h-0.5 bg-[#ffd17a] transition-all duration-700 ease-out
+                    ${isRTL ? 'origin-right' : 'origin-left'}
+                    ${isActive ? 'w-full' : 'w-1/4 group-hover:w-1/2'}`}
+                  />
                 </div>
-
-                <div className="absolute top-6 right-6 w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-sm font-bold">
-                  {index + 1}
-                </div>
-
-                <div className={`absolute bottom-0 left-0 h-1 bg-gradient-to-r ${card.iconColor.replace('text-', 'from-')} to-transparent
-                  transition-all duration-500 ${activeCardId === card.id ? 'w-full' : 'w-0'}`} />
               </div>
             );
           })}

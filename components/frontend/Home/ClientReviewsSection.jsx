@@ -141,7 +141,7 @@ const ClientReviewsSection = () => {
           >
             {reviewsData.map((review) => (
               <div key={review.id}
-                className="review-card flex-shrink-0 w-[90%] md:w-[48%] lg:w-[32%] p-8 bg-[#1a1a1a] border border-gray-700 rounded-xl shadow-xl"
+                className="review-card flex-shrink-0 w-[90%] md:w-[48%] lg:w-[32%] p-8 bg-[#1a1a1a] border border-gray-700 shadow-xl"
               >
                 <Quote size={35} className="text-[#ffd17a] opacity-70 mb-4" />
 

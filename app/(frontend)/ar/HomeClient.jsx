@@ -10,6 +10,8 @@ import ContactSection from "../../../components/frontend/Home/ContactSection";
 
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import WhyChooseUsSection from "@/components/frontend/Home/WhyChooseUs";
+import CompanyFormationProcess from "@/components/frontend/Home/CompanyFormationProcess";
 
 
 export default function HomeClient() {
@@ -21,7 +23,9 @@ export default function HomeClient() {
       <Hero />
       <VisionSection />
       <ServiceSection />
+      <WhyChooseUsSection />
       <FeaturedProjects />
+      <CompanyFormationProcess />
       <CountryFlagsSection />
       <ClientReviewsSection />
       <ContactSection />
