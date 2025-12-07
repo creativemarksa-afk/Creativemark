@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Image, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import CTASection from "@/components/ui/CTASection";
 
@@ -149,8 +150,11 @@ export default function Projects() {
             </button>
 
             {selectedProjectGallery.length > 0 && (
-              <img
+              <Image
                 src={selectedProjectGallery[currentImageIndex]}
+                alt={`Project gallery image ${currentImageIndex + 1}`}
+                width={800}
+                height={600}
                 className="max-h-[90vh] max-w-[90vw] object-contain"
               />
             )}

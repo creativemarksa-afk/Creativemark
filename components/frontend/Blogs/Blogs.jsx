@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 const Blogs = () => {
@@ -84,10 +85,11 @@ const Blogs = () => {
                 className="group bg-[#2a2a2a] border border-gray-700 hover:border-[#ffd17a] transition-all overflow-hidden"
               >
                 <div className="relative h-60">
-                  <img
+                  <Image
                     src={post.images?.[0] || "https://via.placeholder.com/400"}
                     alt={isArabic ? post.arb_title : post.eng_title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#2a2a2a] opacity-80" />
                 </div>

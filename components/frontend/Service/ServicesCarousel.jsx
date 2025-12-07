@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 
 const services = [
   {
@@ -134,7 +135,14 @@ export default function ServicesCards() {
               onMouseEnter={() => setActive(srv.img)}
               onMouseLeave={() => setActive(null)}
             >
-              <img src={srv.img} className="w-full h-40 object-cover mb-4" />
+              <div className="relative h-40 mb-4">
+                <Image
+                  src={srv.img}
+                  alt={isArabic ? srv.ar.title : srv.en.title}
+                  fill
+                  className="object-cover"
+                />
+              </div>
               <span className="block text-[#ffd17a] font-bold mb-1">{srv.cat}</span>
 
               <h3 className="text-xl font-semibold mb-2">

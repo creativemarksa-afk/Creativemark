@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Quote, Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 
 const ClientReviewsSection = () => {
   const pathname = usePathname();
@@ -151,8 +152,11 @@ const ClientReviewsSection = () => {
                 {/* Profile */}
                 <div className="flex items-center gap-4 mt-6 border-t border-gray-700 pt-6">
                   {review.avatar ? (
-                    <img
+                    <Image
                       src={review.avatar}
+                      alt={`${review.clientName || review.name} avatar`}
+                      width={56}
+                      height={56}
                       className="w-14 h-14 rounded-full object-cover border-2 border-[#ffd17a]/50"
                     />
                   ) : (

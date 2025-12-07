@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ChevronRight, TrendingUp } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import Image from 'next/image';
 
 const Hero = () => {
   const pathname = usePathname();
@@ -88,7 +89,12 @@ const Hero = () => {
               index === currentSlide ? 'opacity-100 scale-100' : 'opacity-0 scale-110'
             }`}
           >
-            <img src={slide.image} className="w-full h-full object-cover" alt="" />
+            <Image
+              src={slide.image}
+              fill
+              className="object-cover"
+              alt={slide.title}
+            />
           </div>
         ))}
       </div>
