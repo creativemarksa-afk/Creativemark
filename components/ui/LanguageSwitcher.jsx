@@ -8,19 +8,18 @@ export default function LanguageSwitcher() {
   const router = useRouter();
 
   const isArabic = pathname.startsWith("/ar");
+  const isEnglish = pathname.startsWith("/en");
 
   const toggleLanguage = useCallback(() => {
-    let newPath;
+    let newPath = pathname;
 
+    // Remove the existing locale prefix before applying the new one
     if (isArabic) {
-      newPath = pathname.replace("/ar", "/en");
+      newPath = pathname.replace(/^\/ar/, "");
+      newPath = "/en" + (newPath || "/");
     } else {
-      newPath = "/ar" + pathname;
-      if (!pathname.startsWith("/en") && pathname !== "/") {
-        // Keep same structure when switching from root pages
-        newPath = "/ar" + pathname;
-      }
-      if (pathname === "/") newPath = "/ar";
+      newPath = pathname.replace(/^\/en/, "");
+      newPath = "/ar" + (newPath || "/");
     }
 
     router.push(newPath);
