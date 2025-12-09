@@ -81,19 +81,48 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="footer-title">{text.quickLinks}</h3>
-            <ul className="footer-list">
-              <li><a href="/">{text.home}</a></li>
-              <li><a href="/services">{text.services}</a></li>
-              <li><a href="/projects">{text.projects}</a></li>
-              <li><a href="/about">{text.about}</a></li>
-              <li><a href="/blogs">{text.blogs}</a></li>
-              <li><a href="/contact">{text.contact}</a></li>
-              <li><a href="/privacy-policy">{text.privacy}</a></li>
-            </ul>
-          </div>
+        {/* Quick Links */}
+<div>
+  <h3 className="footer-title">{text.quickLinks}</h3>
+  <ul className="footer-list">
+    <li>
+      <a href={isArabic ? "/ar" : "/en"}>
+        {text.home}
+      </a>
+    </li>
+    <li>
+      <a href={isArabic ? "/ar/services" : "/en/services"}>
+        {text.services}
+      </a>
+    </li>
+    <li>
+      <a href={isArabic ? "/ar/projects" : "/en/projects"}>
+        {text.projects}
+      </a>
+    </li>
+    <li>
+      <a href={isArabic ? "/ar/about" : "/en/about"}>
+        {text.about}
+      </a>
+    </li>
+    <li>
+      <a href={isArabic ? "/ar/blogs" : "/en/blogs"}>
+        {text.blogs}
+      </a>
+    </li>
+    <li>
+      <a href={isArabic ? "/ar/contact" : "/en/contact"}>
+        {text.contact}
+      </a>
+    </li>
+    <li>
+      <a href={isArabic ? "/ar/privacy-policy" : "/en/privacy-policy"}>
+        {text.privacy}
+      </a>
+    </li>
+  </ul>
+</div>
+
 
          {/* Map */}
 <div>
