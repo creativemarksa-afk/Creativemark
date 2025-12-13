@@ -16,10 +16,10 @@ const Hero = () => {
 
   // Define a set of subtle gradient colors for creative background transitions
   const gradientColors = [
-    'from-black/70 via-black/50 to-black/80', // Default
-    'from-gray-900/70 via-gray-900/50 to-black/80',
-    'from-neutral-900/70 via-black/50 to-neutral-900/80',
-    'from-black/70 via-gray-900/40 to-black/70',
+    'from-black/40 via-black/20 to-black/50', // Default
+    'from-gray-900/40 via-gray-900/20 to-black/50',
+    'from-neutral-900/40 via-black/20 to-neutral-900/50',
+    'from-black/40 via-gray-900/20 to-black/40',
   ];
 
   const slides = [
