@@ -11,6 +11,7 @@ import ContactSection from "../../../components/frontend/Home/ContactSection";
 import { usePathname } from 'next/navigation';
 import WhyChooseUsSection from "@/components/frontend/Home/WhyChooseUs";
 import CompanyFormationProcess from "@/components/frontend/Home/CompanyFormationProcess";
+import FAQSection from "@/components/frontend/Home/FAQs";
 
 export default function Home() {
   const pathname = usePathname();
@@ -28,6 +29,7 @@ export default function Home() {
       <CountryFlagsSection />
       <ClientReviewsSection />
       <ContactSection />
+      <FAQSection/>
     </div>
   );
 }

@@ -12,6 +12,7 @@ import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import WhyChooseUsSection from "@/components/frontend/Home/WhyChooseUs";
 import CompanyFormationProcess from "@/components/frontend/Home/CompanyFormationProcess";
+import FAQSection from "@/components/frontend/Home/FAQs";
 
 
 export default function HomeClient() {
@@ -29,6 +30,7 @@ export default function HomeClient() {
       <CountryFlagsSection />
       <ClientReviewsSection />
       <ContactSection />
+      <FAQSection/>
     </div>
   );
 }
