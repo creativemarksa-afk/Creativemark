@@ -1,32 +1,33 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, X, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import CTASection from "@/components/ui/CTASection";
 
 export default function Projects() {
   const pathname = usePathname();
-  const isArabic = pathname.startsWith("/ar");
+  const isArabic = pathname?.startsWith("/ar");
 
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  // Background State
   const [activeBg, setActiveBg] = useState(null);
-  const [activeProject, setActiveProject] = useState(null);
+  
+  // Gallery State
   const [galleryOpen, setGalleryOpen] = useState(false);
-  const [selectedProjectGallery, setSelectedProjectGallery] = useState([]);
+  const [selectedProject, setSelectedProject] = useState(null); 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  const titleText = isArabic ? "أعمالنا المميزة" : "Featured Projects";
-
-  // 👇 Fetch API Route Client-Side
+  // Fetch Data
   useEffect(() => {
     async function fetchProjects() {
       try {
         const res = await fetch("/api/projects");
         const { data } = await res.json();
+        console.log("Fetched Projects:", data);
         setProjects(data || []);
       } catch (error) {
         console.error("Error fetching projects:", error);
@@ -34,158 +35,246 @@ export default function Projects() {
         setLoading(false);
       }
     }
-
     fetchProjects();
   }, []);
 
+  // Handlers
   const handleMouseEnter = (project) => {
     setActiveBg(project.mainImage);
-    setActiveProject(project.id);
   };
 
   const handleMouseLeave = () => {
     setActiveBg(null);
-    setActiveProject(null);
   };
 
   const handleCardClick = (project) => {
-    setSelectedProjectGallery(project.gallery || []);
-    setGalleryOpen(true);
+    setSelectedProject(project);
     setCurrentImageIndex(0);
+    setGalleryOpen(true);
   };
 
-  // 🔄 Loading State
+  const closeGallery = () => {
+    setGalleryOpen(false);
+    setSelectedProject(null);
+  };
+
+  const nextImage = (e) => {
+    e?.stopPropagation();
+    if (selectedProject?.gallery) {
+      setCurrentImageIndex((prev) => (prev + 1) % selectedProject.gallery.length);
+    }
+  };
+
+  const prevImage = (e) => {
+    e?.stopPropagation();
+    if (selectedProject?.gallery) {
+      setCurrentImageIndex((prev) => (prev === 0 ? selectedProject.gallery.length - 1 : prev - 1));
+    }
+  };
+
   if (loading) {
     return (
-      <div className="w-full h-screen flex justify-center items-center text-white text-3xl">
-        Loading...
+      <div className="w-full h-screen flex flex-col justify-center items-center bg-[#0d0d0d] gap-4">
+        <div className="w-12 h-[1px] bg-[#ffd17a] animate-pulse"></div>
+        <p className="text-[#ffd17a] text-sm tracking-widest uppercase font-mono">Loading...</p>
       </div>
     );
   }
 
   return (
     <>
-      <section className="relative w-full min-h-screen py-20 px-6 overflow-hidden">
-        <div className="absolute inset-0 bg-[#242021] z-0" />
-
-        {activeBg && (
-          <>
-            <div
-              className="absolute inset-0 bg-cover bg-center z-0 transition-all duration-1000 opacity-100 scale-110"
-              style={{ backgroundImage: `url(${activeBg})` }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/70 to-black/60 z-10" />
-          </>
-        )}
-
-        <div className="relative z-20 text-white max-w-7xl mx-auto">
-          <div className="text-center mb-16 mt-20">
-            <h2 className="text-5xl md:text-8xl font-bold mb-6 bg-[#ffd17a] bg-clip-text text-transparent">
-              {titleText}
-            </h2>
-            <div className="w-24 h-1 bg-[#ffd17a] mx-auto rounded-full" />
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-6">
-            {projects.map((project, index) => (
-              <div
-                key={project.id}
-                dir={isArabic ? "rtl" : "ltr"}
-                className={`group relative p-10 flex flex-col justify-between min-h-[380px]
-                  border border-white/20 overflow-hidden cursor-pointer transition-all duration-500
-                  ${
-                    activeProject === project.id
-                      ? "scale-105 border-white/40 shadow-2xl shadow-white/20"
-                      : "hover:scale-102 hover:border-white/30"
-                  }`}
-                onMouseEnter={() => handleMouseEnter(project)}
-                onMouseLeave={handleMouseLeave}
-                onClick={() => handleCardClick(project)}
-                style={{
-                  backgroundImage: `url(${project.mainImage})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
+      <section 
+        className="relative w-full min-h-screen py-24 px-4 md:px-8 bg-[#0d0d0d] overflow-hidden"
+        dir={isArabic ? "rtl" : "ltr"}
+      >
+        
+        {/* === BACKGROUND ATMOSPHERE === */}
+        <div className="fixed inset-0 z-0 pointer-events-none">
+            <div className="absolute inset-0 bg-[#0d0d0d]" />
+            <div 
+                className="absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-[cubic-bezier(0.25,1,0.5,1)] opacity-20 scale-110 blur-sm grayscale"
+                style={{ 
+                    backgroundImage: activeBg ? `url(${activeBg})` : "none",
                 }}
-              >
-                <div className="absolute inset-0 bg-black/60 z-0"></div>
-
-                <div
-                  className={`relative z-10 h-full flex flex-col justify-between ${
-                    isArabic ? "text-right" : "text-left"
-                  }`}
-                >
-                  <Image size={48} className="text-[#ffd17a] mb-6" />
-
-                  <h3 className="text-2xl md:text-3xl font-bold mb-4">
-                    {isArabic ? project.arb_title : project.eng_title}
-                  </h3>
-
-                  <p className="text-sm uppercase tracking-wider text-gray-400 mb-6">
-                    {isArabic ? project.category_arb : project.category_eng}
-                  </p>
-
-                  <p className="text-base md:text-lg text-gray-300 leading-relaxed">
-                    {isArabic
-                      ? project.arb_description
-                      : project.eng_description}
-                  </p>
-                </div>
-
-                <div className="absolute bottom-0 left-0 w-0 h-1 bg-gradient-to-r from-[#ffd17a] to-transparent group-hover:w-full transition-all duration-500" />
-              </div>
-            ))}
-          </div>
-
-          <CTASection />
+            />
+            <div className="absolute inset-0 bg-[#0d0d0d]/80" />
         </div>
 
-        {/* GALLERY MODAL */}
-        {galleryOpen && (
-          <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex justify-center items-center">
-            <button
-              onClick={() => setGalleryOpen(false)}
-              className="absolute top-4 right-4 text-white bg-white/10 p-2 rounded-full"
-            >
-              <X size={26} />
-            </button>
+        {/* === MAIN CONTENT === */}
+        <div className="relative z-10 w-full max-w-[1400px] mx-auto">
+          
+          {/* Header */}
+          <div className="mb-24 md:mb-32 border-b border-white/10 pb-8 flex flex-col md:flex-row justify-between items-end gap-6">
+            <h2 className="text-5xl md:text-8xl font-light text-white uppercase tracking-tighter leading-none">
+              {isArabic ? "أعمالنا" : "Featured"} <br />
+              <span className="text-[#ffd17a]">{isArabic ? "المميزة" : "Work."}</span>
+            </h2>
+            <p className="text-white/40 text-sm md:max-w-xs leading-relaxed mb-2">
+                {isArabic 
+                    ? "نحول الأفكار إلى واقع رقمي ملموس من خلال التصميم والبرمجة."
+                    : "Turning abstract ideas into tangible digital realities through design and code."}
+            </p>
+          </div>
 
-            {selectedProjectGallery.length > 0 && (
-              <Image
-                src={selectedProjectGallery[currentImageIndex]}
-                alt={`Project gallery image ${currentImageIndex + 1}`}
-                width={800}
-                height={600}
-                className="max-h-[90vh] max-w-[90vw] object-contain"
-              />
-            )}
+          {/* Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-20 mb-32">
+            {projects.map((project, index) => {
+                const number = (index + 1).toString().padStart(2, '0');
+                // Ensure fallbacks for text
+                const title = (isArabic ? project.arbTitle : project.engTitle) || "Project Title";
+                const desc = (isArabic ? project.arbDescription : project.engDescription) || "";
+                const cat = (isArabic ? project.category_arb : project.category_eng) || "Company Formation";
+                
+                return (
+                  <div
+                    key={project.id}
+                    className="group relative cursor-pointer"
+                    onMouseEnter={() => handleMouseEnter(project)}
+                    onMouseLeave={handleMouseLeave}
+                    onClick={() => handleCardClick(project)}
+                  >
+                    {/* 1. IMAGE BLOCK */}
+                    <div className="relative w-full aspect-[4/3] bg-[#161616] mb-8 border-l border-white/5 group-hover:border-[#ffd17a] transition-colors duration-500 overflow-hidden">
+                        
+                        {/* Image */}
+                        <div className="relative w-full h-full overflow-hidden">
+                            <Image
+                                src={project.mainImage}
+                                alt={title} // Fixed: Uses the 'title' variable which has a fallback
+                                fill
+                                className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 grayscale group-hover:grayscale-0"
+                            />
+                        </div>
 
-            {selectedProjectGallery.length > 1 && (
-              <>
-                <button
-                  className="absolute left-4 top-1/2 -translate-y-1/2"
-                  onClick={() =>
-                    setCurrentImageIndex((prev) =>
-                      prev === 0
-                        ? selectedProjectGallery.length - 1
-                        : prev - 1
-                    )
-                  }
-                >
-                  <ChevronLeft className="text-white" size={32} />
-                </button>
+                        {/* Hover Overlay Text */}
+                        <div className="absolute inset-0 bg-[#ffd17a]/90 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center z-10">
+                             <span className="text-black text-lg font-medium tracking-widest uppercase flex items-center gap-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">
+                                {isArabic ? "عرض المشروع" : "View Project"}
+                                <ArrowUpRight size={20} />
+                             </span>
+                        </div>
+                    </div>
 
-                <button
-                  className="absolute right-4 top-1/2 -translate-y-1/2"
-                  onClick={() =>
-                    setCurrentImageIndex(
-                      (prev) => (prev + 1) % selectedProjectGallery.length
-                    )
-                  }
-                >
-                  <ChevronRight className="text-white" size={32} />
-                </button>
-              </>
-            )}
+                    {/* 2. TEXT BLOCK */}
+                    <div className="relative">
+                        {/* Top Meta Line */}
+                        <div className="flex justify-between items-center mb-4 border-b border-white/10 pb-4 group-hover:border-[#ffd17a]/30 transition-colors duration-500">
+                             <span className="text-[#ffd17a] font-mono text-xs tracking-widest opacity-60">
+                                /{number}
+                             </span>
+                             <span className="text-[10px] text-white/40 uppercase tracking-[0.2em]">
+                                {cat}
+                             </span>
+                        </div>
+
+                        {/* Title */}
+                        <h3 className="text-2xl md:text-3xl text-white font-light group-hover:text-[#ffd17a] transition-colors duration-300 mb-3">
+                            {title}
+                        </h3>
+
+                        {/* Description */}
+                        <p className="text-white/50 text-sm leading-relaxed line-clamp-2 group-hover:text-white/70 transition-colors duration-300">
+                             {desc}
+                        </p>
+                    </div>
+                  </div>
+                );
+            })}
+          </div>
+
+          <div className="border-t border-white/10 pt-20">
+             <CTASection />
+          </div>
+        </div>
+
+        {/* === CREATIVE GALLERY MODAL === */}
+        {galleryOpen && selectedProject && (
+          <div className="fixed inset-0 z-50 bg-[#0d0d0d] flex flex-col animate-in fade-in duration-500">
+            
+            {/* Toolbar */}
+            <div className="absolute top-0 left-0 w-full p-6 flex justify-between items-center z-30 mix-blend-difference">
+               <div className="text-white/70 text-xs font-mono tracking-widest">
+                  GALLERY MODE / {currentImageIndex + 1} — {selectedProject.gallery?.length || 1}
+               </div>
+               <button
+                  onClick={closeGallery}
+                  className="group flex items-center gap-2 text-white hover:text-[#ffd17a] transition-colors"
+               >
+                  <span className="text-xs uppercase tracking-widest font-bold hidden md:block">
+                      {isArabic ? "إغلاق" : "Close"}
+                  </span>
+                  <div className="border border-white/20 p-2 group-hover:border-[#ffd17a]">
+                      <X size={20} />
+                  </div>
+               </button>
+            </div>
+
+            {/* Main Image Area */}
+            <div className="relative flex-1 w-full h-full">
+               
+               {/* Image */}
+               <div className="absolute inset-0 flex items-center justify-center p-0 md:p-10">
+                   {selectedProject.gallery?.length > 0 && (
+                      <div className="relative w-full h-full max-w-[90vw] max-h-[85vh]">
+                        <Image
+                          src={selectedProject.gallery[currentImageIndex]}
+                          alt={selectedProject.eng_title || "Gallery Image"} // Added fallback here too
+                          fill
+                          className="object-contain"
+                          priority
+                        />
+                      </div>
+                   )}
+               </div>
+
+               {/* === CREATIVE CAPTION OVERLAY === */}
+               <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black via-black/80 to-transparent pt-32 pb-10 px-6 md:px-12 z-20">
+                   <div className="max-w-4xl mx-auto border-l-2 border-[#ffd17a] pl-6 md:pl-8">
+                       <span className="text-[#ffd17a] text-xs tracking-[0.2em] uppercase block mb-2">
+                           {isArabic ? selectedProject.category_arb : selectedProject.category_eng}
+                       </span>
+                       <h3 className="text-3xl md:text-5xl text-white font-light mb-4">
+                           {isArabic ? selectedProject.arb_title : selectedProject.eng_title}
+                       </h3>
+                       <p className="text-white/60 text-sm md:text-base leading-relaxed max-w-2xl font-light">
+                           {isArabic ? selectedProject.arb_description : selectedProject.eng_description}
+                       </p>
+                   </div>
+               </div>
+
+               {/* Navigation Zones (Invisible Click Areas) */}
+               {selectedProject.gallery?.length > 1 && (
+                 <>
+                   <div 
+                        onClick={prevImage}
+                        className="absolute left-0 top-0 h-full w-[15%] z-20 cursor-w-resize group hidden md:flex items-center justify-start pl-6"
+                   >
+                        <div className="p-4 border border-white/10 bg-black/20 backdrop-blur-sm text-white opacity-0 group-hover:opacity-100 transition-all duration-300 hover:border-[#ffd17a]">
+                           <ChevronLeft size={32} />
+                        </div>
+                   </div>
+
+                   <div 
+                        onClick={nextImage}
+                        className="absolute right-0 top-0 h-full w-[15%] z-20 cursor-e-resize group hidden md:flex items-center justify-end pr-6"
+                   >
+                        <div className="p-4 border border-white/10 bg-black/20 backdrop-blur-sm text-white opacity-0 group-hover:opacity-100 transition-all duration-300 hover:border-[#ffd17a]">
+                           <ChevronRight size={32} />
+                        </div>
+                   </div>
+                   
+                   {/* Mobile Nav Buttons (Visible) */}
+                   <div className="absolute bottom-32 right-6 flex gap-4 md:hidden z-30">
+                        <button onClick={prevImage} className="p-3 bg-white/10 text-white rounded-none border border-white/20">
+                            <ChevronLeft size={24} />
+                        </button>
+                        <button onClick={nextImage} className="p-3 bg-white/10 text-white rounded-none border border-white/20">
+                            <ChevronRight size={24} />
+                        </button>
+                   </div>
+                 </>
+               )}
+            </div>
           </div>
         )}
       </section>
