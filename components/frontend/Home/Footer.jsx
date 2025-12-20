@@ -22,6 +22,9 @@ const Footer = () => {
     blogs: isArabic ? "المدونة" : "Blogs",
     contact: isArabic ? "اتصل بنا" : "Contact",
     privacy: isArabic ? "سياسة الخصوصية" : "Privacy Policy",
+    terms: isArabic ? " الشروط والأحكام" : "Terms & Conditions",
+    disclaimer: isArabic ? "تنصل" : "Disclaimer",
+
 
     findUs: isArabic ? "موقعنا" : "Find Us",
     getDirection: isArabic ? "الاتجاهات" : "Get Direction",
@@ -118,6 +121,16 @@ const Footer = () => {
     <li>
       <a href={isArabic ? "/ar/privacy-policy" : "/en/privacy-policy"}>
         {text.privacy}
+      </a>
+    </li>
+     <li>
+      <a href={isArabic ? "/ar/terms-conditions" : "/en/terms-conditions"}>
+        {text.terms}
+      </a>
+    </li>
+    <li>
+      <a href={isArabic ? "/ar/disclaimer" : "/en/disclaimer"}>
+        {text.disclaimer}
       </a>
     </li>
   </ul>
