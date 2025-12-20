@@ -5,7 +5,7 @@ import LenisProvider from "@/components/ui/LenisProvider";
 
 export const metadata = {
   metadataBase: new URL("https://www.creativemaark.com"),
-  title: { default: "Creativemark", template: "%s | Creativemark" },
+  title: { default: "Creative Mark", template: "%s | Creativemark" },
   description:
     "Creativemark empowers startups with company formation, branding, and business growth strategies, offering expert guidance and creative support.",
   keywords: [
@@ -17,15 +17,15 @@ export const metadata = {
     "business registration",
   ],
   authors: [{ name: "Creativemark Team", url: "https://www.creativemaark.com/" }],
-  creator: "Creativemark",
-  publisher: "Creativemark",
+  creator: "Creative Mark",
+  publisher: "Creative Mark",
   generator: "Next.js 15",
-  applicationName: "Creativemark",
+  applicationName: "Creative Mark",
   viewport: { width: "device-width", initialScale: 1 },
   robots: { index: true, follow: true, nocache: false },
   alternates: { canonical: "https://www.creativemaark.com" },
   openGraph: {
-    title: "Creativemark",
+    title: "Creative Mark",
     description:
       "Creativemark provides expert solutions for company formation, branding, and business growth for startups and entrepreneurs.",
     url: "https://www.creativemaark.com/",
@@ -43,7 +43,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Creativemark",
+    title: "Creative Mark",
     description:
       "Company formation, branding, and growth solutions tailored for startups and entrepreneurs.",
     images: [
@@ -61,7 +61,7 @@ export default function RootLayout({ children }) {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Creativemark",
+    name: "Creative Mark",
     url: "https://www.creativemaark.com",
     logo: "https://res.cloudinary.com/do5garmht/image/upload/v1757756598/riyadh_5-min_os0nnh.png",
     sameAs: [
@@ -81,7 +81,7 @@ export default function RootLayout({ children }) {
   const websiteStructuredData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Creativemark",
+    name: "Creative Mark",
     url: "https://www.creativemaark.com",
     potentialAction: {
       "@type": "SearchAction",
