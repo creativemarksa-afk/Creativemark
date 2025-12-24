@@ -11,7 +11,7 @@ const servicesDataRaw = [
     title: { ar: "تأسيس الشركات", en: "Company Formation" },
     subtitle: { ar: "للمواطنين والمستثمرين الأجانب", en: "For Citizens & Foreign Investors" },
     description: { ar: "خدمات شاملة لتأسيس الشركات في المملكة بمهنية عالية.", en: "Comprehensive formation services in the Kingdom with high professionalism." },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950788/Establish_Company-min_yaotoi.png",
+    image: "https://res.cloudinary.com/ddpamvx3l/image/upload/v1766591254/investementTours_onewgi.png",
     icon: Briefcase,
     category: "01"
   },
@@ -20,7 +20,7 @@ const servicesDataRaw = [
     title: { ar: "شركات سعودية بالإمارات", en: "Saudi Companies in UAE" },
     subtitle: { ar: "توسع إقليمي", en: "Regional Expansion" },
     description: { ar: "جسر التواصل لتأسيس شركتك السعودية في الأسواق الإماراتية.", en: "Bridging the gap to establish your Saudi company in UAE markets." },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950788/Companu_in_uae-min_vgglaa.png",
+    image: "https://res.cloudinary.com/ddpamvx3l/image/upload/v1766591254/companyinUAE_wn1e0c.png",
     icon: Landmark,
     category: "02" 
   },
@@ -29,7 +29,7 @@ const servicesDataRaw = [
     title: { ar: "شهادات الجودة", en: "Quality Certificates" },
     subtitle: { ar: "ISO واعتمادات", en: "ISO & Accreditations" },
     description: { ar: "نؤهلك للحصول على أعلى معايير الجودة العالمية.", en: "Qualifying you to obtain the highest international quality standards." },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757951527/certificates-min_jzglwz.png",
+    image: "https://res.cloudinary.com/ddpamvx3l/image/upload/v1766591255/ISO_thdwml.png",
     icon: Award,
     category: "03" 
   },
@@ -38,7 +38,7 @@ const servicesDataRaw = [
     title: { ar: "الاستحواذ الدولي", en: "Intl. Acquisition" },
     subtitle: { ar: "في 10 دول", en: "In 10 Countries" },
     description: { ar: "حلول ذكية للاستحواذ على كيانات تجارية حول العالم.", en: "Smart solutions for acquiring business entities around the world." },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950785/Acquiring_comoany-min_sakhad.png",
+    image: "https://res.cloudinary.com/ddpamvx3l/image/upload/v1766591254/Aquiring_ipvmz4.png",
     icon: Globe,
     category: "04" 
   },
@@ -47,7 +47,7 @@ const servicesDataRaw = [
     title: { ar: "الموارد البشرية", en: "HR & Auditing" },
     subtitle: { ar: "تنظيم وهيكلة", en: "Structure & Audit" },
     description: { ar: "ضبط وتدقيق العمليات الداخلية لضمان الكفاءة.", en: "Auditing internal operations to ensure maximum efficiency." },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950789/human_resources-min_xnwbhv.png",
+    image: "https://res.cloudinary.com/ddpamvx3l/image/upload/v1766591257/HR_xosbyt.png",
     icon: Users,
     category: "05" 
   },
@@ -56,7 +56,7 @@ const servicesDataRaw = [
     title: { ar: "الضرائب والميزانيات", en: "Tax & Budgeting" },
     subtitle: { ar: "امتثال مالي", en: "Financial Compliance" },
     description: { ar: "إدارة الملفات الضريبية والميزانيات بدقة متناهية.", en: "Managing tax files and budgets with extreme precision." },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950786/taxes-min_auuzxe.png",
+    image: "https://res.cloudinary.com/ddpamvx3l/image/upload/v1766591255/Tax_gyfvsn.jpg",
     icon: DollarSign,
     category: "07" 
   },
@@ -65,7 +65,7 @@ const servicesDataRaw = [
     title: { ar: "الجولات الاستثمارية", en: "Investment Tours" },
     subtitle: { ar: "استكشاف الفرص", en: "Opportunity Scouting" },
     description: { ar: "جولات ميدانية لاكتشاف الفرص الواعدة في السوق.", en: "Field tours to discover promising market opportunities." },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950788/invester-min_lyv0ok.png",
+    image: "https://res.cloudinary.com/ddpamvx3l/image/upload/v1766591254/investementTours_onewgi.png",
     icon: TrendingUp,
     category: "08" 
   },
@@ -74,7 +74,7 @@ const servicesDataRaw = [
     title: { ar: "توفير المقرات", en: "Office Solutions" },
     subtitle: { ar: "مساحات عمل", en: "Workspaces" },
     description: { ar: "نبحث لك عن الموقع الأمثل الذي يعكس هوية شركتك.", en: "Finding the optimal location that reflects your company identity." },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757951527/headquarter-min_fipxyp.png",
+    image: "https://res.cloudinary.com/ddpamvx3l/image/upload/v1766591255/headquarters_ro9itw.png",
     icon: Home,
     category: "10" 
   }

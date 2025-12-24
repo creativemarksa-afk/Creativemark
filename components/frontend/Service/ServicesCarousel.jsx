@@ -16,7 +16,7 @@ const servicesDataRaw = [
       ar: "خدمات شاملة لتأسيس الشركات في المملكة العربية السعودية للمواطنين والخليجيين والمستثمرين الأجانب.",
       en: "Comprehensive services for establishing companies in Saudi Arabia for citizens, GCC nationals, and foreign investors."
     },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950788/Establish_Company-min_yaotoi.png",
+    image: "https://res.cloudinary.com/ddpamvx3l/image/upload/v1766591254/companyFormation_ml5nlq.png",
     icon: Briefcase,
     category: "01"
   },
@@ -30,7 +30,7 @@ const servicesDataRaw = [
       ar: "مساعدتك في الاستحواذ على شركات أجنبية في 10 دول مختلفة.",
       en: "Assisting you with acquiring foreign companies in 10 different countries."
     },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950785/Acquiring_comoany-min_sakhad.png",
+    image: "https://res.cloudinary.com/ddpamvx3l/image/upload/v1766591254/Aquiring_ipvmz4.png",
     icon: Globe,
     category: "04" // Updated category number based on image layout flow
   },
@@ -44,7 +44,7 @@ const servicesDataRaw = [
       ar: "تسهيل تأسيس الشركات السعودية في دولة الإمارات العربية المتحدة.",
       en: "Facilitating the establishment of Saudi companies in the United Arab Emirates."
     },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950788/Companu_in_uae-min_vgglaa.png",
+    image: "https://res.cloudinary.com/ddpamvx3l/image/upload/v1766591254/companyinUAE_wn1e0c.png",
     icon: Landmark,
     category: "02" // Updated category number based on image layout flow
   },
@@ -58,7 +58,7 @@ const servicesDataRaw = [
       ar: "كل ما يتعلق بالضرائب والميزانيات.",
       en: "Everything related to taxes and budgets."
     },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950786/taxes-min_auuzxe.png",
+    image: "https://res.cloudinary.com/ddpamvx3l/image/upload/v1766591255/Tax_gyfvsn.jpg",
     icon: DollarSign,
     category: "07" // Updated category number based on image layout flow
   },
@@ -72,7 +72,7 @@ const servicesDataRaw = [
       ar: "خدمات الموارد البشرية والتدقيق.",
       en: "Human resources and auditing services."
     },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950789/human_resources-min_xnwbhv.png",
+    image: "https://res.cloudinary.com/ddpamvx3l/image/upload/v1766591257/HR_xosbyt.png",
     icon: Users,
     category: "05" // Updated category number based on image layout flow
   },
@@ -86,7 +86,7 @@ const servicesDataRaw = [
       ar: "تنظيم جولات استثمارية للمستثمرين.",
       en: "Organizing investment tours for investors."
     },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757950788/invester-min_lyv0ok.png",
+    image: "https://res.cloudinary.com/ddpamvx3l/image/upload/v1766591254/investementTours_onewgi.png",
     icon: TrendingUp,
     category: "08" // Retained category number
   },
@@ -100,7 +100,7 @@ const servicesDataRaw = [
       ar: "المساعدة في الحصول على شهادات الجودة مثل ISO وغيرها.",
       en: "Assisting with obtaining quality certificates such as ISO and others."
     },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757951527/certificates-min_jzglwz.png",
+    image: "https://res.cloudinary.com/ddpamvx3l/image/upload/v1766591255/ISO_thdwml.png",
     icon: Award,
     category: "03" // New Placeholder: Used to fill the grid layout
   },
@@ -114,7 +114,7 @@ const servicesDataRaw = [
       ar: "توفير مقرات مكتبية مناسبة للشركات.",
       en: "Providing suitable office headquarters for companies."
     },
-    image: "https://res.cloudinary.com/do5garmht/image/upload/v1757951527/headquarter-min_fipxyp.png",
+    image: "https://res.cloudinary.com/ddpamvx3l/image/upload/v1766591255/headquarters_ro9itw.png",
     icon: Home,
     category: "10" // Retained category number
   }
