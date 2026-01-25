@@ -2,6 +2,7 @@
 import GTMScript from "@/components/GTM";
 import "./globals.css";
 import LenisProvider from "@/components/ui/LenisProvider";
+import GoogleConversion from "@/components/googleConversion";
 
 export const metadata = {
   metadataBase: new URL("https://www.creativemaark.com"),
@@ -97,6 +98,7 @@ export default function RootLayout({ children }) {
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#1a73e8" />
         <GTMScript/>
+        <GoogleConversion/>
 
       </head>
       <body className="antialiased text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900">
